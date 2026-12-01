@@ -10,7 +10,7 @@ Die Dateien lassen sich direkt bei jedem Hoster hochladen (z. B. GitHub Pages od
 ## Struktur
 
 ```
-index.html            Startseite mit Projekt-Raster
+index.html            Startseite (Projekt-Raster vorerst entfernt, siehe Git-Verlauf)
 buero.html            Über uns / Team
 kontakt.html          Kontakt
 impressum.html        Impressum und darunter die Datenschutzerklärung
