@@ -29,22 +29,22 @@
            <img class="portrait" src="assets/img/team/NAME.jpg" alt="Porträt Vorname Nachname"> -->
       <ul class="people-grid mt-m">
         <li class="person-card">
-          <a href="#gilbert">
-            <div class="ph ph--tall"></div>
-            <h2>Jérôme R. Gilbert</h2>
-            <span class="person-more">Lebenslauf und Portfolio ↓</span>
-          </a>
-        </li>
-        <li class="person-card">
           <a href="#usslar">
-            <div class="ph ph--tall"></div>
+            <img class="portrait" src="assets/img/team/usslar.jpg" alt="Porträt Jakob von Usslar" width="800" height="1067" loading="lazy">
             <h2>Jakob von Usslar</h2>
             <span class="person-more">Lebenslauf und Portfolio ↓</span>
           </a>
         </li>
         <li class="person-card">
+          <a href="#gilbert">
+            <img class="portrait" src="assets/img/team/gilbert.jpg" alt="Porträt Jérôme R. Gilbert" width="800" height="1067" loading="lazy">
+            <h2>Jérôme R. Gilbert</h2>
+            <span class="person-more">Lebenslauf und Portfolio ↓</span>
+          </a>
+        </li>
+        <li class="person-card">
           <a href="#tomschin">
-            <div class="ph ph--tall"></div>
+            <img class="portrait" src="assets/img/team/tomschin.jpg" alt="Porträt Philipp A. Tomschin" width="800" height="1067" loading="lazy">
             <h2>Philipp A. Tomschin</h2>
             <span class="person-more">Lebenslauf und Portfolio ↓</span>
           </a>
@@ -54,66 +54,6 @@
 
     <!-- PERSON: Jede Person ist ein <article class="member"> mit Kontakt, Lebenslauf und Portfolios.
          Lebenslauf: pro Station eine Zeile <dt>Zeitraum</dt><dd>Station <span>Ort</span></dd> -->
-
-    <!-- ============================== GILBERT ============================== -->
-    <article class="wrap member" id="gilbert" aria-labelledby="gilbert-name">
-      <div class="member-side">
-        <h2 id="gilbert-name">Jérôme R. Gilbert</h2>
-        <dl class="contact">
-          <div><dt class="label">E-Mail</dt><dd><a href="mailto:gilbert@gut-studio.de">gilbert@gut-studio.de</a></dd></div>
-          <div><dt class="label">Telefon</dt><dd>PLATZHALTER</dd></div>
-          <div><dt class="label">Instagram</dt><dd><a href="#">@PLATZHALTER</a></dd></div>
-        </dl>
-        <a class="back" href="#gilbert-portfolio">Portfolio ansehen ↓</a>
-      </div>
-
-      <div class="member-cv">
-        <section class="cv-block">
-          <h3 class="label">Ausbildung</h3>
-          <dl class="cv">
-            <dt>seit 2025</dt><dd>Bachelor Architektur <span>PLATZHALTER Hochschule, Ort</span></dd>
-            <dt>2024</dt><dd>Abitur <span>PLATZHALTER Schule, Ort</span></dd>
-          </dl>
-        </section>
-        <section class="cv-block">
-          <h3 class="label">Praxis</h3>
-          <dl class="cv">
-            <dt>2025</dt><dd>Praktikum <span>PLATZHALTER Büro, Ort</span></dd>
-          </dl>
-        </section>
-        <section class="cv-block">
-          <h3 class="label">Wettbewerbe und Auszeichnungen</h3>
-          <dl class="cv">
-            <dt>2026</dt><dd>PLATZHALTER <span>Ort</span></dd>
-          </dl>
-        </section>
-        <section class="cv-block">
-          <h3 class="label">Kenntnisse</h3>
-          <ul class="skills">
-            <li>PLATZHALTER</li><li>Rhino</li><li>Archicad</li><li>Adobe InDesign</li><li>Modellbau</li>
-          </ul>
-        </section>
-      </div>
-
-      <section class="member-portfolio" id="gilbert-portfolio" aria-labelledby="gilbert-pf-titel">
-        <div class="pf-head">
-          <h3 class="label" id="gilbert-pf-titel">Portfolio</h3>
-          <div class="pf-tabs" role="tablist" aria-label="Portfolios Jérôme R. Gilbert">
-          <button type="button" role="tab" id="gilbert-tab-1" aria-selected="true" aria-controls="gilbert-pf-1">Portfolio 1</button>
-          <button type="button" role="tab" id="gilbert-tab-2" aria-selected="false" aria-controls="gilbert-pf-2" tabindex="-1">Portfolio 2</button>
-          </div>
-        </div>
-        <!-- PORTFOLIO: Seiten als 01.jpg, 02.jpg … nach assets/portfolios/gilbert/NAME/ legen,
-             dann beim Viewer data-base="assets/portfolios/gilbert/NAME/" data-ext="jpg" ergänzen,
-             data-pages anpassen und den Reiter-Text (Portfolio 1/2) ersetzen. -->
-        <div role="tabpanel" id="gilbert-pf-1" aria-labelledby="gilbert-tab-1">
-          <div class="pv" data-title="Portfolio 1, Jérôme R. Gilbert" data-pages="16"></div>
-        </div>
-        <div role="tabpanel" id="gilbert-pf-2" aria-labelledby="gilbert-tab-2" hidden>
-          <div class="pv" data-title="Portfolio 2, Jérôme R. Gilbert" data-pages="16"></div>
-        </div>
-      </section>
-    </article>
 
     <!-- ============================== USSLAR =============================== -->
     <article class="wrap member" id="usslar" aria-labelledby="usslar-name">
@@ -171,6 +111,66 @@
         </div>
         <div role="tabpanel" id="usslar-pf-2" aria-labelledby="usslar-tab-2" hidden>
           <div class="pv" data-title="Portfolio 2, Jakob von Usslar" data-pages="16"></div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ============================== GILBERT ============================== -->
+    <article class="wrap member" id="gilbert" aria-labelledby="gilbert-name">
+      <div class="member-side">
+        <h2 id="gilbert-name">Jérôme R. Gilbert</h2>
+        <dl class="contact">
+          <div><dt class="label">E-Mail</dt><dd><a href="mailto:gilbert@gut-studio.de">gilbert@gut-studio.de</a></dd></div>
+          <div><dt class="label">Telefon</dt><dd>PLATZHALTER</dd></div>
+          <div><dt class="label">Instagram</dt><dd><a href="#">@PLATZHALTER</a></dd></div>
+        </dl>
+        <a class="back" href="#gilbert-portfolio">Portfolio ansehen ↓</a>
+      </div>
+
+      <div class="member-cv">
+        <section class="cv-block">
+          <h3 class="label">Ausbildung</h3>
+          <dl class="cv">
+            <dt>seit 2025</dt><dd>Bachelor Architektur <span>PLATZHALTER Hochschule, Ort</span></dd>
+            <dt>2024</dt><dd>Abitur <span>PLATZHALTER Schule, Ort</span></dd>
+          </dl>
+        </section>
+        <section class="cv-block">
+          <h3 class="label">Praxis</h3>
+          <dl class="cv">
+            <dt>2025</dt><dd>Praktikum <span>PLATZHALTER Büro, Ort</span></dd>
+          </dl>
+        </section>
+        <section class="cv-block">
+          <h3 class="label">Wettbewerbe und Auszeichnungen</h3>
+          <dl class="cv">
+            <dt>2026</dt><dd>PLATZHALTER <span>Ort</span></dd>
+          </dl>
+        </section>
+        <section class="cv-block">
+          <h3 class="label">Kenntnisse</h3>
+          <ul class="skills">
+            <li>PLATZHALTER</li><li>Rhino</li><li>Archicad</li><li>Adobe InDesign</li><li>Modellbau</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="member-portfolio" id="gilbert-portfolio" aria-labelledby="gilbert-pf-titel">
+        <div class="pf-head">
+          <h3 class="label" id="gilbert-pf-titel">Portfolio</h3>
+          <div class="pf-tabs" role="tablist" aria-label="Portfolios Jérôme R. Gilbert">
+          <button type="button" role="tab" id="gilbert-tab-1" aria-selected="true" aria-controls="gilbert-pf-1">Portfolio 1</button>
+          <button type="button" role="tab" id="gilbert-tab-2" aria-selected="false" aria-controls="gilbert-pf-2" tabindex="-1">Portfolio 2</button>
+          </div>
+        </div>
+        <!-- PORTFOLIO: Seiten als 01.jpg, 02.jpg … nach assets/portfolios/gilbert/NAME/ legen,
+             dann beim Viewer data-base="assets/portfolios/gilbert/NAME/" data-ext="jpg" ergänzen,
+             data-pages anpassen und den Reiter-Text (Portfolio 1/2) ersetzen. -->
+        <div role="tabpanel" id="gilbert-pf-1" aria-labelledby="gilbert-tab-1">
+          <div class="pv" data-title="Portfolio 1, Jérôme R. Gilbert" data-pages="16"></div>
+        </div>
+        <div role="tabpanel" id="gilbert-pf-2" aria-labelledby="gilbert-tab-2" hidden>
+          <div class="pv" data-title="Portfolio 2, Jérôme R. Gilbert" data-pages="16"></div>
         </div>
       </section>
     </article>
