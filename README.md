@@ -13,8 +13,7 @@ Die Dateien lassen sich direkt bei jedem Hoster hochladen (z. B. GitHub Pages od
 index.html            Startseite mit Projekt-Raster
 buero.html            Über uns / Team
 kontakt.html          Kontakt
-impressum.html        Pflichtangaben (vor dem Veröffentlichen ausfüllen!)
-datenschutz.html      Datenschutzerklärung
+impressum.html        Impressum und darunter die Datenschutzerklärung
 projekte/
   vorlage.html        Vorlage für eine Projektseite
 assets/
@@ -57,7 +56,7 @@ durch `<img class="portrait" src="assets/img/team/tomschin.jpg" alt="Porträt Ph
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=2` und `portfolio-viewer.js?v=2`. Wer `style.css` oder
+Alle Seiten laden `style.css?v=3` und `portfolio-viewer.js?v=2`. Wer `style.css` oder
 `portfolio-viewer.js` ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

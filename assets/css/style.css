@@ -477,6 +477,12 @@ main { flex: 1; }
 .pf-tabs [role="tab"][aria-selected="true"] { color: var(--fg); border-bottom-color: var(--fg); }
 .pf-tabs [role="tab"]:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
 
+/* Datenschutz klein und grau unter dem Impressum */
+.legal-small { font-size: var(--text-xs); color: var(--muted); line-height: 1.55; }
+.legal-small p + p { margin-top: 0.8em; }
+.legal-small h2.label { margin: 0 0 1em; font-size: var(--text-xs); font-weight: 400; }
+#datenschutz { scroll-margin-top: 24px; }
+
 /* --- Footer -------------------------------------------------------------- */
 .site-footer { border-top: 1px solid var(--line); margin-top: var(--section); }
 .site-footer .wrap {
