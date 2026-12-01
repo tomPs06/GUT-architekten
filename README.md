@@ -47,13 +47,13 @@ Portfolio einbinden (Seiten 21 × 21 cm):
    je Portfolio ein Unterordner, z. B. `assets/portfolios/tomschin/sose26/`.
 3. In `team.html` beim Viewer der Person ergänzen bzw. anpassen:
    ```html
-   <div class="pv" data-title="Portfolio Philipp Tomschin"
+   <div class="pv" data-title="Portfolio Philipp A. Tomschin"
         data-pages="32" data-base="assets/portfolios/tomschin/sose26/" data-ext="jpg"></div>
    ```
    `data-pages` ist die Seitenzahl. Ohne `data-base` zeigt der Viewer Platzhalter-Seiten.
 
 Porträts nach `assets/img/team/` legen und die graue Fläche (`<div class="ph ph--tall"></div>`)
-durch `<img class="portrait" src="assets/img/team/tomschin.jpg" alt="Porträt Philipp Tomschin">` ersetzen.
+durch `<img class="portrait" src="assets/img/team/tomschin.jpg" alt="Porträt Philipp A. Tomschin">` ersetzen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
