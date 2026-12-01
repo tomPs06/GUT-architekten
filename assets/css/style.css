@@ -267,6 +267,8 @@ main { flex: 1; }
 }
 .cv dt { color: var(--muted); font-variant-numeric: tabular-nums; }
 .cv dd span { display: block; color: var(--muted); }
+.cv dd a { border-bottom: 1px solid var(--line); transition: border-color 0.15s; }
+.cv dd a:hover { border-color: var(--fg); }
 @media (max-width: 420px) {
   .cv { grid-template-columns: 1fr; gap: 2px; }
   .cv dd { margin-bottom: 12px; }
