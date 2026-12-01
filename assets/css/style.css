@@ -94,6 +94,38 @@ main { flex: 1; }
 .nav a:hover,
 .nav a[aria-current="page"] { color: var(--fg); }
 
+/* --- Startseite: großes GUT. --------------------------------------------
+   Füllt die Breite des Inhaltsbereichs; der Teiler (2.21) entspricht der
+   Laufweite von „GUT.“ in Helvetica Bold mit enger Spationierung.        */
+.hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100svh - 80px);
+  padding-bottom: clamp(24px, 4vw, 56px);
+  overflow: hidden;
+}
+.hero-word {
+  margin: 0;
+  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.21);
+  font-weight: 700;
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  /* Handy hochkant: GUT. in die Mitte statt an den unteren Rand */
+  .hero { align-items: center; min-height: calc(100svh - 140px); padding-bottom: 0; }
+}
+.hero-mask { display: inline-block; overflow: hidden; padding-bottom: 0.04em; vertical-align: bottom; }
+.hero-mask > span { display: inline-block; animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.hero-mask:nth-child(2) > span { animation-delay: 0.08s; }
+.hero-mask:nth-child(3) > span { animation-delay: 0.16s; }
+.hero-mask:nth-child(4) > span { animation-delay: 0.32s; }
+@keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-mask > span { animation: none; }
+}
+
 /* --- Typografie ---------------------------------------------------------- */
 .lead {
   font-size: var(--text-l);
