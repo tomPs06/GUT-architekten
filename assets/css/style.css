@@ -34,7 +34,8 @@
 
 /* --- Reset --------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }   /* Sprunglinks gleiten */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body, h1, h2, h3, p, figure, dl, dd, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -504,7 +505,7 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 }
 
 /* Portfolio im Team-Abschnitt: volle Breite unter Foto und Lebenslauf */
-.member-portfolio { grid-column: 1 / -1; margin-top: calc(var(--gap) * 1.5); }
+.member-portfolio { grid-column: 1 / -1; margin-top: calc(var(--gap) * 1.5); scroll-margin-top: 24px; }
 .pf-head {
   display: flex;
   flex-wrap: wrap;
