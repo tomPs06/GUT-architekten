@@ -331,7 +331,11 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 /* --- Portfolio-Viewer ------------------------------------------------------
    Quadratische Seiten (21 × 21 cm): Cover allein, danach Doppelseiten.
    Aufbau und Blättern: assets/js/portfolio-viewer.js                      */
-.pv { outline: none; }
+.pv {
+  outline: none;
+  --pv-turn: 0.95s;                                /* Dauer des Umblätterns */
+  --pv-ease: cubic-bezier(0.45, 0.05, 0.2, 1);     /* sanft anheben, sanft ablegen */
+}
 .pv:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
 
 .pv-stage {
@@ -347,9 +351,9 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
   position: relative;
   width: min(100%, calc(70vh * 2));
   aspect-ratio: 2 / 1;
-  perspective: 2600px;
+  perspective: 3200px;
   cursor: pointer;
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform var(--pv-turn) var(--pv-ease);
   -webkit-user-select: none;
   user-select: none;
 }
@@ -406,9 +410,43 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 .pv-leaf .pv-back { transform: rotateY(180deg); }
 .pv-leaf.is-forward { display: block; left: 50%; transform-origin: left center; transform: rotateY(0deg); }
 .pv-leaf.is-backward { display: block; left: 0; transform-origin: right center; transform: rotateY(0deg); }
-.pv-leaf.is-turning { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
-.pv-leaf.is-forward.is-turning { transform: rotateY(-180deg); }
-.pv-leaf.is-backward.is-turning { transform: rotateY(180deg); }
+.pv-leaf.is-forward.is-turning { animation: pv-flip-fwd var(--pv-turn) var(--pv-ease) forwards; }
+.pv-leaf.is-backward.is-turning { animation: pv-flip-back var(--pv-turn) var(--pv-ease) forwards; }
+@keyframes pv-flip-fwd { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes pv-flip-back { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+
+/* Licht beim Umblättern: die Seite wird dunkler, während sie sich hebt,
+   und hellt auf, wenn sie sich auf der anderen Seite ablegt.            */
+.pv-leaf .pv-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.pv-leaf.is-forward .pv-front::after,
+.pv-leaf.is-backward .pv-back::after { background: linear-gradient(to right, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.32)); }
+.pv-leaf.is-backward .pv-front::after,
+.pv-leaf.is-forward .pv-back::after { background: linear-gradient(to left, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.32)); }
+.pv-leaf.is-turning .pv-front::after { animation: pv-shade-lift var(--pv-turn) var(--pv-ease) forwards; }
+.pv-leaf.is-turning .pv-back::after { animation: pv-shade-land var(--pv-turn) var(--pv-ease) forwards; }
+@keyframes pv-shade-lift { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes pv-shade-land { 0%, 50% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Schatten des Blatts auf der Seite darunter – verschwindet beim Aufdecken */
+.pv-cast {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 1;
+  display: none;
+  pointer-events: none;
+}
+.pv-cast.is-forward { display: block; left: 50%; background: linear-gradient(to right, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.05) 70%, transparent); }
+.pv-cast.is-backward { display: block; left: 0; background: linear-gradient(to left, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.05) 70%, transparent); }
+.pv-cast.is-turning { animation: pv-cast var(--pv-turn) var(--pv-ease) forwards; }
+@keyframes pv-cast { 0% { opacity: 1; } 45% { opacity: 0.55; } 100% { opacity: 0; } }
 
 /* Pfeile */
 .pv-arrow {
@@ -501,7 +539,8 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 .pv.is-fullscreen .pv-bar { max-width: var(--max); width: 100%; margin: 0 auto; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pv-book, .pv-leaf.is-turning, .pv-right { transition: none; }
+  .pv-book, .pv-right { transition: none; }
+  .pv-leaf, .pv-leaf .pv-face::after, .pv-cast { animation: none !important; }
 }
 
 /* Portfolio im Team-Abschnitt: volle Breite unter Foto und Lebenslauf */

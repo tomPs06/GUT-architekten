@@ -56,7 +56,7 @@ durch `<img class="portrait" src="assets/img/team/tomschin.jpg" alt="Porträt Ph
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=8` und `portfolio-viewer.js?v=2`. Wer `style.css` oder
+Alle Seiten laden `style.css?v=9` und `portfolio-viewer.js?v=3`. Wer `style.css` oder
 `portfolio-viewer.js` ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

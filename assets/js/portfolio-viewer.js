@@ -65,8 +65,10 @@
     this.back = el("div", "pv-face pv-back");
     this.leaf.appendChild(this.front);
     this.leaf.appendChild(this.back);
+    this.cast = el("div", "pv-cast");   // Schatten, den das Blatt auf die Seite darunter wirft
     this.book.appendChild(this.left);
     this.book.appendChild(this.right);
+    this.book.appendChild(this.cast);
     this.book.appendChild(this.leaf);
 
     this.prevBtn = el("button", "pv-arrow pv-prev");
@@ -118,6 +120,34 @@
       else if (e.key === "Home") { e.preventDefault(); self.go(1); }
       else if (e.key === "End") { e.preventDefault(); self.go(self.total); }
     });
+
+    // Scrollen bzw. Trackpad-Wischen über dem Viewer blättert.
+    // Nur wenn der Viewer ganz im Bild ist; auf der ersten/letzten Seite
+    // scrollt die Seite normal weiter. Ein Scroll-Schwung = eine Doppelseite.
+    var wheelAcc = 0, wheelLockUntil = 0;
+    this.stage.addEventListener("wheel", function (e) {
+      if (e.ctrlKey) return;                               // Zoom-Geste nicht abfangen
+      var horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      var d = (horizontal ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 16 : 1);
+      if (!d) return;
+      var dir = d > 0 ? 1 : -1;
+      if ((dir > 0 && self.atEnd) || (dir < 0 && self.atStart)) { wheelAcc = 0; return; }
+      if (!self.root.classList.contains("is-fullscreen")) {
+        var box = self.stage.getBoundingClientRect();
+        var inView = box.top >= -4 && box.bottom <= window.innerHeight + 4;
+        if (!inView && !horizontal) { wheelAcc = 0; return; }
+      }
+      e.preventDefault();
+      var now = Date.now();
+      if (self.busy || now < wheelLockUntil) { wheelAcc = 0; return; }
+      if (wheelAcc && (wheelAcc > 0) !== (d > 0)) wheelAcc = 0;
+      wheelAcc += d;
+      if (Math.abs(wheelAcc) >= 40) {
+        wheelAcc = 0;
+        wheelLockUntil = now + self.turnMs() + 350;       // Nachschwung des Trackpads abwarten
+        if (dir > 0) self.next(); else self.prev();
+      }
+    }, { passive: false });
 
     // Wischen auf Touch-Geräten
     var x0 = null, y0 = null;
@@ -196,6 +226,7 @@
     var single = this.single.matches;
     this.root.classList.toggle("is-single", single);
     this.leaf.classList.remove("is-turning", "is-forward", "is-backward");
+    this.cast.classList.remove("is-turning", "is-forward", "is-backward");
     this.busy = false;
     if (single) {
       this.fill(this.right, this.page);
@@ -222,8 +253,18 @@
     }
     this.count.textContent = (first === last ? "Seite " + first : "Seite " + first + "–" + last) +
       " von " + this.total;
-    this.prevBtn.disabled = first <= 1;
-    this.nextBtn.disabled = last >= this.total;
+    this.atStart = first <= 1;
+    this.atEnd = last >= this.total;
+    this.prevBtn.disabled = this.atStart;
+    this.nextBtn.disabled = this.atEnd;
+  };
+
+  // Dauer des Umblätterns aus dem CSS (--pv-turn), in Millisekunden
+  Viewer.prototype.turnMs = function () {
+    var v = getComputedStyle(this.root).getPropertyValue("--pv-turn").trim();
+    var n = parseFloat(v);
+    if (!n) return 950;
+    return v.indexOf("ms") > -1 ? n : n * 1000;
   };
 
   /* --- Blättern ------------------------------------------------------------ */
@@ -275,34 +316,38 @@
     if (reduceMotion.matches) { this.render(); return; }
 
     this.busy = true;
-    var leaf = this.leaf;
+    var leaf = this.leaf, cast = this.cast;
+    var dirClass = forward ? "is-forward" : "is-backward";
     leaf.classList.remove("is-forward", "is-backward", "is-turning");
+    cast.classList.remove("is-forward", "is-backward", "is-turning");
     if (forward) {
       // rechts liegt schon die neue rechte Seite, das Blatt trägt alte rechte / neue linke Seite
       this.fill(this.right, to[1]);
       this.fill(this.front, from[1]);
       this.fill(this.back, to[0]);
-      leaf.classList.add("is-forward");
     } else {
       this.fill(this.left, to[0]);
       this.fill(this.front, from[0]);
       this.fill(this.back, to[1]);
-      leaf.classList.add("is-backward");
     }
-    // Reflow, damit die Startlage greift, dann drehen
+    leaf.classList.add(dirClass);
+    if (forward ? to[1] : to[0]) cast.classList.add(dirClass);   // kein Schatten auf leere Fläche
+    // Reflow, damit die Startlage greift, dann umblättern
     void leaf.offsetWidth;
     leaf.classList.add("is-turning");
+    cast.classList.add("is-turning");
     this.book.style.transform = this.shiftFor(to);
 
     var done = false;
-    var finish = function () {
+    var finish = function (e) {
+      if (e && (e.target !== leaf || e.animationName.indexOf("pv-flip") !== 0)) return;
       if (done) return;
       done = true;
-      leaf.removeEventListener("transitionend", finish);
+      leaf.removeEventListener("animationend", finish);
       self.render();
     };
-    leaf.addEventListener("transitionend", finish);
-    setTimeout(finish, 900);   // Sicherheitsnetz, falls transitionend ausbleibt
+    leaf.addEventListener("animationend", finish);
+    setTimeout(finish, this.turnMs() + 250);   // Sicherheitsnetz, falls animationend ausbleibt
     this.updateUi();
   };
 
