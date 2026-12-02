@@ -32,31 +32,30 @@ assets/
 
 ## Team und Portfolios
 
-`team.html` hat pro Person einen Abschnitt (Foto, Kontakt, Lebenslauf) und darunter einen
-**Portfolio-Viewer**: Seite 1 als Cover allein, danach Doppelseiten (2–3, 4–5, …) wie im Buch.
-Geblättert wird mit den Pfeilen, per Klick auf die linke/rechte Seite, mit den Pfeiltasten oder
-durch Wischen. Auf dem Handy (hochkant) kommt eine Seite nach der anderen. Es gibt einen Vollbild-Knopf.
+`team.html` zeigt die drei Personen als **drei Spalten** nebeneinander. Jede Person hat genau
+7 Zellen in fester Reihenfolge: Foto, Name, Kontakt, Ausbildung, Praxis, Kenntnisse, Portfolio.
+So stehen die Zeilen über alle Spalten auf einer Höhe. Fehlt ein Block (z. B. Praxis), steht dort
+`<div class="tc tc-empty" aria-hidden="true"></div>`. Auf dem Handy stehen die Spalten untereinander.
+
+Die Portfolios erscheinen als **Quadrate** (Seite 1 als Cover). Ein Klick öffnet die große Ansicht
+(`<dialog class="pf-dialog">` weiter unten in der Datei) mit dem Blätter-Viewer: Seite 1 als Cover,
+danach Doppelseiten. Geblättert wird mit Pfeilen, Klick, Pfeiltasten, Scrollen/Wischen; es gibt Vollbild.
 
 Portfolio einbinden (Seiten 21 × 21 cm):
 
-1. Aus InDesign: *Datei → Exportieren → JPEG*, **Einzelseiten** (nicht Druckbögen),
-   Auflösung 150 ppi (ergibt ca. 1240 × 1240 px), Qualität hoch.
-   Aus einem PDF: in Vorschau/Acrobat jede Seite als JPG exportieren.
-2. Dateien durchnummerieren: `01.jpg`, `02.jpg`, … und in den Ordner der Person legen,
-   je Portfolio ein Unterordner, z. B. `assets/portfolios/tomschin/sose26/`.
-3. In `team.html` beim Viewer der Person ergänzen bzw. anpassen:
-   ```html
-   <div class="pv" data-title="Portfolio Philipp A. Tomschin"
-        data-pages="32" data-base="assets/portfolios/tomschin/sose26/" data-ext="jpg"></div>
-   ```
-   `data-pages` ist die Seitenzahl. Ohne `data-base` zeigt der Viewer Platzhalter-Seiten.
+1. Seiten als JPG exportieren (Einzelseiten, ca. 1400 × 1400 px), durchnummeriert `01.jpg`, `02.jpg`, …
+   in einen Ordner pro Portfolio legen, z. B. `assets/portfolios/tomschin/sose26/`.
+   Aus PDFs mit Druckbögen kann Claude die Seiten automatisch rendern und teilen.
+2. In `team.html` ein Quadrat (`<button class="pf-thumb" data-pf-open="ID">`) und den passenden
+   Dialog (`<dialog class="pf-dialog" id="ID">` mit `<div class="pv" data-lazy … data-pages="32"
+   data-base="assets/portfolios/…/">`) anlegen; `data-pages` ist die Seitenzahl.
 
-Porträts nach `assets/img/team/` legen und die graue Fläche (`<div class="ph ph--tall"></div>`)
-durch `<img class="portrait" src="assets/img/team/tomschin.jpg" alt="Porträt Philipp A. Tomschin">` ersetzen.
+Porträts liegen in `assets/img/team/` (3:4). Nach dem Austausch eines Bildes die `?v=`-Nummer
+an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=9` und `portfolio-viewer.js?v=3`. Wer `style.css` oder
+Alle Seiten laden `style.css?v=10` und `portfolio-viewer.js?v=4`. Wer `style.css` oder
 `portfolio-viewer.js` ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

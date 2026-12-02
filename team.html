@@ -6,7 +6,7 @@
   <title>Team – GUT STUDIO</title>
   <meta name="description" content="Das Team von GUT Studio: Gilbert, Usslar, Tomschin – Kontakt und Lebensläufe.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=9">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body>
 
@@ -24,103 +24,78 @@
   <main>
     <section class="wrap section">
       <h1 class="label">Team</h1>
-      <!-- FOTOS: <div class="ph ph--tall"></div> ersetzen durch
-           <img class="portrait" src="assets/img/team/NAME.jpg" alt="Porträt Vorname Nachname"> -->
-      <ul class="people-grid mt-m">
-        <li class="person-card">
-          <a href="#gilbert">
-            <img class="portrait" src="assets/img/team/gilbert.jpg?v=4" alt="Porträt Jérôme R. Gilbert" width="800" height="1067" loading="lazy">
-            <h2>Jérôme R. Gilbert</h2>
-            <span class="person-more">Lebenslauf und Portfolio ↓</span>
-          </a>
-        </li>
-        <li class="person-card">
-          <a href="#usslar">
-            <img class="portrait" src="assets/img/team/usslar.jpg?v=6" alt="Porträt Jakob von Usslar" width="800" height="1067" loading="lazy">
-            <h2>Jakob von Usslar</h2>
-            <span class="person-more">Lebenslauf und Portfolio ↓</span>
-          </a>
-        </li>
-        <li class="person-card">
-          <a href="#tomschin">
-            <img class="portrait" src="assets/img/team/tomschin.jpg?v=4" alt="Porträt Philipp A. Tomschin" width="800" height="1067" loading="lazy">
-            <h2>Philipp A. Tomschin</h2>
-            <span class="person-more">Lebenslauf und Portfolio ↓</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- PERSON: Jede Person ist ein <article class="member"> mit Kontakt, Lebenslauf und Portfolios.
-         Lebenslauf: pro Station eine Zeile <dt>Zeitraum</dt><dd>Station <span>Ort</span></dd> -->
-
-    <!-- ============================== GILBERT ============================== -->
-    <article class="wrap member" id="gilbert" aria-labelledby="gilbert-name">
-      <div class="member-side">
-        <h2 id="gilbert-name">Jérôme R. Gilbert</h2>
-        <p class="member-meta">21 Jahre · Architektur, Hochschule Wismar</p>
-        <dl class="contact">
-          <div><dt class="label">E-Mail</dt><dd><a href="mailto:j.gilbert@stud.hs-wismar.de">j.gilbert@stud.hs-wismar.de</a></dd></div>
-          <div><dt class="label">Instagram</dt><dd><a href="https://www.instagram.com/jerome_glbt/" target="_blank" rel="noopener">@jerome_glbt</a></dd></div>
-        </dl>
-        <a class="back" href="#gilbert-portfolio">Portfolio ansehen ↓</a>
-      </div>
-
-      <div class="member-cv">
-        <section class="cv-block">
+      <!-- Drei Spalten, eine pro Person. Jede Person hat genau 7 Zellen
+           (Foto, Name, Kontakt, Ausbildung, Praxis, Kenntnisse, Portfolio),
+           damit die Zeilen über alle Spalten auf einer Höhe stehen.
+           Fehlt ein Block, steht dort eine leere Zelle (tc-empty). -->
+      <div class="team-grid mt-m">
+        <!-- ============ Jérôme R. Gilbert ============ -->
+        <div class="tc tc-photo" id="gilbert">
+          <img class="portrait" src="assets/img/team/gilbert.jpg?v=4" alt="Porträt Jérôme R. Gilbert" width="800" height="1067">
+        </div>
+        <div class="tc tc-head">
+          <h2>Jérôme R. Gilbert</h2>
+          <p class="member-meta">21 Jahre · Architektur, Hochschule Wismar</p>
+        </div>
+        <div class="tc tc-contact">
+          <dl class="contact">
+            <div><dt class="label">E-Mail</dt><dd><a href="mailto:j.gilbert@stud.hs-wismar.de">j.gilbert@stud.hs-wismar.de</a></dd></div>
+            <div><dt class="label">Instagram</dt><dd><a href="https://www.instagram.com/jerome_glbt/" target="_blank" rel="noopener">@jerome_glbt</a></dd></div>
+          </dl>
+        </div>
+        <section class="tc tc-block">
           <h3 class="label">Ausbildung</h3>
           <dl class="cv">
-            <dt>seit 2025</dt><dd>Bachelor Architektur <span>Hochschule Wismar, 3. Semester</span></dd>
-            <dt>2024</dt><dd>Abitur <span>Kopernikus Gymnasium Bargteheide</span></dd>
+              <dt>seit 2025</dt><dd>Bachelor Architektur <span>Hochschule Wismar, 3. Semester</span></dd>
+              <dt>2024</dt><dd>Abitur <span>Kopernikus Gymnasium Bargteheide</span></dd>
           </dl>
         </section>
-        <section class="cv-block">
+        <section class="tc tc-block">
           <h3 class="label">Praxis</h3>
           <dl class="cv">
-            <dt>aktuell</dt><dd>Studentische Hilfskraft im <a href="https://www.hs-wismar.de/vernetzung/institutionen-hochschulunternehmen/rsi/idee-und-gruendung/startupyard/" target="_blank" rel="noopener">StartUpYard</a> <span>Hochschule Wismar</span></dd>
-            <dt>aktuell</dt><dd>Studentische Hilfskraft beim <a href="https://fg.hs-wismar.de/fakultaet/aktuelles/wismarer-dialog/" target="_blank" rel="noopener">Wismarer DIAlog</a> <span>Öffentlichkeitsarbeit und Kommunikation für die Vortragsreihe der Fakultät Gestaltung</span></dd>
+              <dt>aktuell</dt><dd>Studentische Hilfskraft im <a href="https://www.hs-wismar.de/vernetzung/institutionen-hochschulunternehmen/rsi/idee-und-gruendung/startupyard/" target="_blank" rel="noopener">StartUpYard</a> <span>Hochschule Wismar</span></dd>
+              <dt>aktuell</dt><dd>Studentische Hilfskraft beim <a href="https://fg.hs-wismar.de/fakultaet/aktuelles/wismarer-dialog/" target="_blank" rel="noopener">Wismarer DIAlog</a> <span>Öffentlichkeitsarbeit und Kommunikation für die Vortragsreihe der Fakultät Gestaltung</span></dd>
           </dl>
         </section>
-      </div>
-
-      <section class="member-portfolio" id="gilbert-portfolio" aria-labelledby="gilbert-pf-titel">
-        <div class="pf-head">
-          <h3 class="label" id="gilbert-pf-titel">Portfolio</h3>
-          <div class="pf-tabs" role="tablist" aria-label="Portfolios Jérôme R. Gilbert">
-          <button type="button" role="tab" id="gilbert-tab-1" aria-selected="true" aria-controls="gilbert-pf-1">SoSe 26</button>
-          <button type="button" role="tab" id="gilbert-tab-2" aria-selected="false" aria-controls="gilbert-pf-2" tabindex="-1">WS 25/26</button>
+        <div class="tc tc-empty" aria-hidden="true"></div>
+        <section class="tc tc-block">
+          <h3 class="label">Portfolio</h3>
+          <div class="pf-thumbs">
+            <button type="button" class="pf-thumb" data-pf-open="pf-gilbert-sose26" aria-haspopup="dialog">
+              <img src="assets/portfolios/gilbert/sose26/01.jpg" alt="" loading="lazy" width="1400" height="1400">
+              <span class="pf-thumb-label">SoSe 26</span>
+              <span class="visually-hidden">Portfolio SoSe 26 von Jérôme R. Gilbert öffnen</span>
+            </button>
+            <button type="button" class="pf-thumb" data-pf-open="pf-gilbert-ws2526" aria-haspopup="dialog">
+              <img src="assets/portfolios/gilbert/ws2526/01.jpg" alt="" loading="lazy" width="1400" height="1400">
+              <span class="pf-thumb-label">WS 25/26</span>
+              <span class="visually-hidden">Portfolio WS 25/26 von Jérôme R. Gilbert öffnen</span>
+            </button>
           </div>
+        </section>
+        <!-- ============ Jakob von Usslar ============ -->
+        <div class="tc tc-photo" id="usslar">
+          <img class="portrait" src="assets/img/team/usslar.jpg?v=6" alt="Porträt Jakob von Usslar" width="800" height="1067">
         </div>
-        <div role="tabpanel" id="gilbert-pf-1" aria-labelledby="gilbert-tab-1">
-          <div class="pv" data-title="Portfolio SoSe 26, Jérôme R. Gilbert" data-pages="36" data-base="assets/portfolios/gilbert/sose26/" data-ext="jpg"></div>
+        <div class="tc tc-head">
+          <h2>Jakob von Usslar</h2>
+          <p class="member-meta">21 Jahre · Architektur, Hochschule Wismar</p>
         </div>
-        <div role="tabpanel" id="gilbert-pf-2" aria-labelledby="gilbert-tab-2" hidden>
-          <div class="pv" data-title="Portfolio WS 25/26, Jérôme R. Gilbert" data-pages="50" data-base="assets/portfolios/gilbert/ws2526/" data-ext="jpg"></div>
+        <div class="tc tc-contact">
+          <dl class="contact">
+            <div><dt class="label">E-Mail</dt><dd><a href="mailto:j.usslar@stud.hs-wismar.de">j.usslar@stud.hs-wismar.de</a></dd></div>
+            <div><dt class="label">Instagram</dt><dd><a href="https://www.instagram.com/jakobvonusslar/" target="_blank" rel="noopener">@jakobvonusslar</a></dd></div>
+          </dl>
         </div>
-      </section>
-    </article>
-
-    <!-- ============================== USSLAR =============================== -->
-    <article class="wrap member" id="usslar" aria-labelledby="usslar-name">
-      <div class="member-side">
-        <h2 id="usslar-name">Jakob von Usslar</h2>
-        <p class="member-meta">21 Jahre · Architektur, Hochschule Wismar</p>
-        <dl class="contact">
-          <div><dt class="label">E-Mail</dt><dd><a href="mailto:j.usslar@stud.hs-wismar.de">j.usslar@stud.hs-wismar.de</a></dd></div>
-          <div><dt class="label">Instagram</dt><dd><a href="https://www.instagram.com/jakobvonusslar/" target="_blank" rel="noopener">@jakobvonusslar</a></dd></div>
-        </dl>
-        <a class="back" href="#usslar-portfolio">Portfolio ansehen ↓</a>
-      </div>
-
-      <div class="member-cv">
-        <section class="cv-block">
+        <section class="tc tc-block">
           <h3 class="label">Ausbildung</h3>
           <dl class="cv">
-            <dt>seit 2025</dt><dd>Bachelor Architektur <span>Hochschule Wismar, 3. Semester</span></dd>
-            <dt>2025</dt><dd>Abitur <span>Rudolf Steiner Schule Altona, Hamburg</span></dd>
+              <dt>seit 2025</dt><dd>Bachelor Architektur <span>Hochschule Wismar, 3. Semester</span></dd>
+              <dt>2025</dt><dd>Abitur <span>Rudolf Steiner Schule Altona, Hamburg</span></dd>
           </dl>
         </section>
-        <section class="cv-block">
+        <div class="tc tc-empty" aria-hidden="true"></div>
+        <section class="tc tc-block">
           <h3 class="label">Kenntnisse</h3>
           <ul class="skills">
             <li>Rhino</li><li>Grasshopper (Grundkenntnisse)</li><li>Archicad</li><li>Adobe</li>
@@ -129,54 +104,51 @@
             <li>Modellbau</li><li>Erfahrung im Bootsbau</li><li>Fotografie</li>
           </ul>
         </section>
-      </div>
-
-      <section class="member-portfolio" id="usslar-portfolio" aria-labelledby="usslar-pf-titel">
-        <div class="pf-head">
-          <h3 class="label" id="usslar-pf-titel">Portfolio</h3>
-          <div class="pf-tabs" role="tablist" aria-label="Portfolios Jakob von Usslar">
-          <button type="button" role="tab" id="usslar-tab-1" aria-selected="true" aria-controls="usslar-pf-1">SoSe 26</button>
-          <button type="button" role="tab" id="usslar-tab-2" aria-selected="false" aria-controls="usslar-pf-2" tabindex="-1">WS 25/26</button>
+        <section class="tc tc-block">
+          <h3 class="label">Portfolio</h3>
+          <div class="pf-thumbs">
+            <button type="button" class="pf-thumb" data-pf-open="pf-usslar-sose26" aria-haspopup="dialog">
+              <img src="assets/portfolios/usslar/sose26/01.jpg" alt="" loading="lazy" width="1400" height="1400">
+              <span class="pf-thumb-label">SoSe 26</span>
+              <span class="visually-hidden">Portfolio SoSe 26 von Jakob von Usslar öffnen</span>
+            </button>
+            <button type="button" class="pf-thumb" data-pf-open="pf-usslar-ws2526" aria-haspopup="dialog">
+              <img src="assets/portfolios/usslar/ws2526/01.jpg" alt="" loading="lazy" width="1400" height="1400">
+              <span class="pf-thumb-label">WS 25/26</span>
+              <span class="visually-hidden">Portfolio WS 25/26 von Jakob von Usslar öffnen</span>
+            </button>
           </div>
+        </section>
+        <!-- ============ Philipp A. Tomschin ============ -->
+        <div class="tc tc-photo" id="tomschin">
+          <img class="portrait" src="assets/img/team/tomschin.jpg?v=4" alt="Porträt Philipp A. Tomschin" width="800" height="1067">
         </div>
-        <div role="tabpanel" id="usslar-pf-1" aria-labelledby="usslar-tab-1">
-          <div class="pv" data-title="Portfolio SoSe 26, Jakob von Usslar" data-pages="52" data-base="assets/portfolios/usslar/sose26/" data-ext="jpg"></div>
+        <div class="tc tc-head">
+          <h2>Philipp A. Tomschin</h2>
+          <p class="member-meta">20 Jahre · Architektur, Hochschule Wismar</p>
         </div>
-        <div role="tabpanel" id="usslar-pf-2" aria-labelledby="usslar-tab-2" hidden>
-          <div class="pv" data-title="Portfolio WS 25/26, Jakob von Usslar" data-pages="60" data-base="assets/portfolios/usslar/ws2526/" data-ext="jpg"></div>
+        <div class="tc tc-contact">
+          <dl class="contact">
+            <div><dt class="label">E-Mail</dt><dd><a href="mailto:p.tomschin@stud.hs-wismar.de">p.tomschin@stud.hs-wismar.de</a></dd></div>
+            <div><dt class="label">Instagram</dt><dd><a href="https://www.instagram.com/philipp_toms/" target="_blank" rel="noopener">@philipp_toms</a></dd></div>
+          </dl>
         </div>
-      </section>
-    </article>
-
-    <!-- ============================== TOMSCHIN ============================= -->
-    <article class="wrap member" id="tomschin" aria-labelledby="tomschin-name">
-      <div class="member-side">
-        <h2 id="tomschin-name">Philipp A. Tomschin</h2>
-        <p class="member-meta">20 Jahre · Architektur, Hochschule Wismar</p>
-        <dl class="contact">
-          <div><dt class="label">E-Mail</dt><dd><a href="mailto:p.tomschin@stud.hs-wismar.de">p.tomschin@stud.hs-wismar.de</a></dd></div>
-          <div><dt class="label">Instagram</dt><dd><a href="https://www.instagram.com/philipp_toms/" target="_blank" rel="noopener">@philipp_toms</a></dd></div>
-        </dl>
-        <a class="back" href="#tomschin-portfolio">Portfolio ansehen ↓</a>
-      </div>
-
-      <div class="member-cv">
-        <section class="cv-block">
+        <section class="tc tc-block">
           <h3 class="label">Ausbildung</h3>
           <dl class="cv">
-            <dt>seit 2025</dt><dd>Bachelor Architektur <span>Hochschule Wismar, 3. Semester</span></dd>
-            <dt>2024</dt><dd>Abitur <span>CJD Sellin, Rügen</span></dd>
+              <dt>seit 2025</dt><dd>Bachelor Architektur <span>Hochschule Wismar, 3. Semester</span></dd>
+              <dt>2024</dt><dd>Abitur <span>CJD Sellin, Rügen</span></dd>
           </dl>
         </section>
-        <section class="cv-block">
+        <section class="tc tc-block">
           <h3 class="label">Praxis</h3>
           <dl class="cv">
-            <dt>aktuell</dt><dd>Studentische Hilfskraft beim <a href="https://fg.hs-wismar.de/fakultaet/aktuelles/wismarer-dialog/" target="_blank" rel="noopener">Wismarer DIAlog</a> <span>Öffentlichkeitsarbeit und Kommunikation für die Vortragsreihe der Fakultät Gestaltung</span></dd>
-            <dt>seit 2024</dt><dd>Werkstudent bei <a href="https://www.stadt-haus.de/" target="_blank" rel="noopener">Stadt+Haus Architekten und Ingenieure</a> <span>Wismar</span></dd>
-            <dt>2024–2025</dt><dd>Freiwilliges Soziales Jahr in der Denkmalpflege, <a href="https://www.jugendbauhuetten.de/" target="_blank" rel="noopener">Jugendbauhütte</a> der Deutschen Stiftung Denkmalschutz <span>Handwerkliche Arbeit an historischen Gebäuden: traditionelle Techniken, Materialien und Restaurierung</span></dd>
+              <dt>aktuell</dt><dd>Studentische Hilfskraft beim <a href="https://fg.hs-wismar.de/fakultaet/aktuelles/wismarer-dialog/" target="_blank" rel="noopener">Wismarer DIAlog</a> <span>Öffentlichkeitsarbeit und Kommunikation für die Vortragsreihe der Fakultät Gestaltung</span></dd>
+              <dt>seit 2024</dt><dd>Werkstudent bei <a href="https://www.stadt-haus.de/" target="_blank" rel="noopener">Stadt+Haus Architekten und Ingenieure</a> <span>Wismar</span></dd>
+              <dt>2024–2025</dt><dd>Freiwilliges Soziales Jahr in der Denkmalpflege, <a href="https://www.jugendbauhuetten.de/" target="_blank" rel="noopener">Jugendbauhütte</a> der Deutschen Stiftung Denkmalschutz <span>Handwerkliche Arbeit an historischen Gebäuden: traditionelle Techniken, Materialien und Restaurierung</span></dd>
           </dl>
         </section>
-        <section class="cv-block">
+        <section class="tc tc-block">
           <h3 class="label">Kenntnisse</h3>
           <ul class="skills">
             <li>Archicad</li><li>Adobe</li><li>Rhino</li>
@@ -188,25 +160,68 @@
             <li>Handwerkliche Erfahrung mit nachhaltigen und traditionellen Bauweisen</li>
           </ul>
         </section>
-      </div>
-
-      <section class="member-portfolio" id="tomschin-portfolio" aria-labelledby="tomschin-pf-titel">
-        <div class="pf-head">
-          <h3 class="label" id="tomschin-pf-titel">Portfolio</h3>
-          <div class="pf-tabs" role="tablist" aria-label="Portfolios Philipp A. Tomschin">
-          <button type="button" role="tab" id="tomschin-tab-1" aria-selected="true" aria-controls="tomschin-pf-1">SoSe 26</button>
-          <button type="button" role="tab" id="tomschin-tab-2" aria-selected="false" aria-controls="tomschin-pf-2" tabindex="-1">WS 25/26</button>
+        <section class="tc tc-block">
+          <h3 class="label">Portfolio</h3>
+          <div class="pf-thumbs">
+            <button type="button" class="pf-thumb" data-pf-open="pf-tomschin-sose26" aria-haspopup="dialog">
+              <img src="assets/portfolios/tomschin/sose26/01.jpg" alt="" loading="lazy" width="1400" height="1400">
+              <span class="pf-thumb-label">SoSe 26</span>
+              <span class="visually-hidden">Portfolio SoSe 26 von Philipp A. Tomschin öffnen</span>
+            </button>
+            <button type="button" class="pf-thumb" data-pf-open="pf-tomschin-ws2526" aria-haspopup="dialog">
+              <img src="assets/portfolios/tomschin/ws2526/01.jpg" alt="" loading="lazy" width="1400" height="1400">
+              <span class="pf-thumb-label">WS 25/26</span>
+              <span class="visually-hidden">Portfolio WS 25/26 von Philipp A. Tomschin öffnen</span>
+            </button>
           </div>
-        </div>
-        <div role="tabpanel" id="tomschin-pf-1" aria-labelledby="tomschin-tab-1">
-          <div class="pv" data-title="Portfolio SoSe 26, Philipp A. Tomschin" data-pages="32" data-base="assets/portfolios/tomschin/sose26/" data-ext="jpg"></div>
-        </div>
-        <div role="tabpanel" id="tomschin-pf-2" aria-labelledby="tomschin-tab-2" hidden>
-          <div class="pv" data-title="Portfolio WS 25/26, Philipp A. Tomschin" data-pages="64" data-base="assets/portfolios/tomschin/ws2526/" data-ext="jpg"></div>
-        </div>
-      </section>
-    </article>
+        </section>
+      </div>
+    </section>
   </main>
+
+  <!-- Große Ansicht der Portfolios (öffnet per Klick auf ein Quadrat) -->
+  <dialog class="pf-dialog" id="pf-gilbert-sose26" aria-label="Portfolio SoSe 26, Jérôme R. Gilbert">
+    <div class="pf-dialog-head">
+      <span class="label">Jérôme R. Gilbert · Portfolio SoSe 26</span>
+      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+    </div>
+    <div class="pv" data-lazy data-title="Portfolio SoSe 26, Jérôme R. Gilbert" data-pages="36" data-base="assets/portfolios/gilbert/sose26/" data-ext="jpg"></div>
+  </dialog>
+  <dialog class="pf-dialog" id="pf-gilbert-ws2526" aria-label="Portfolio WS 25/26, Jérôme R. Gilbert">
+    <div class="pf-dialog-head">
+      <span class="label">Jérôme R. Gilbert · Portfolio WS 25/26</span>
+      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+    </div>
+    <div class="pv" data-lazy data-title="Portfolio WS 25/26, Jérôme R. Gilbert" data-pages="50" data-base="assets/portfolios/gilbert/ws2526/" data-ext="jpg"></div>
+  </dialog>
+  <dialog class="pf-dialog" id="pf-usslar-sose26" aria-label="Portfolio SoSe 26, Jakob von Usslar">
+    <div class="pf-dialog-head">
+      <span class="label">Jakob von Usslar · Portfolio SoSe 26</span>
+      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+    </div>
+    <div class="pv" data-lazy data-title="Portfolio SoSe 26, Jakob von Usslar" data-pages="52" data-base="assets/portfolios/usslar/sose26/" data-ext="jpg"></div>
+  </dialog>
+  <dialog class="pf-dialog" id="pf-usslar-ws2526" aria-label="Portfolio WS 25/26, Jakob von Usslar">
+    <div class="pf-dialog-head">
+      <span class="label">Jakob von Usslar · Portfolio WS 25/26</span>
+      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+    </div>
+    <div class="pv" data-lazy data-title="Portfolio WS 25/26, Jakob von Usslar" data-pages="60" data-base="assets/portfolios/usslar/ws2526/" data-ext="jpg"></div>
+  </dialog>
+  <dialog class="pf-dialog" id="pf-tomschin-sose26" aria-label="Portfolio SoSe 26, Philipp A. Tomschin">
+    <div class="pf-dialog-head">
+      <span class="label">Philipp A. Tomschin · Portfolio SoSe 26</span>
+      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+    </div>
+    <div class="pv" data-lazy data-title="Portfolio SoSe 26, Philipp A. Tomschin" data-pages="32" data-base="assets/portfolios/tomschin/sose26/" data-ext="jpg"></div>
+  </dialog>
+  <dialog class="pf-dialog" id="pf-tomschin-ws2526" aria-label="Portfolio WS 25/26, Philipp A. Tomschin">
+    <div class="pf-dialog-head">
+      <span class="label">Philipp A. Tomschin · Portfolio WS 25/26</span>
+      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+    </div>
+    <div class="pv" data-lazy data-title="Portfolio WS 25/26, Philipp A. Tomschin" data-pages="64" data-base="assets/portfolios/tomschin/ws2526/" data-ext="jpg"></div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap">
@@ -218,6 +233,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/portfolio-viewer.js?v=3" defer></script>
+  <script src="assets/js/portfolio-viewer.js?v=4" defer></script>
 </body>
 </html>

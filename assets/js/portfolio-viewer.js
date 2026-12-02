@@ -390,9 +390,45 @@
     });
   }
 
+  /* --- Große Ansicht: Portfolio-Quadrat anklicken → Viewer im Dialog ------ */
+  function initDialogs() {
+    document.addEventListener("click", function (e) {
+      var opener = e.target.closest ? e.target.closest("[data-pf-open]") : null;
+      if (opener) {
+        var dlg = document.getElementById(opener.getAttribute("data-pf-open"));
+        if (!dlg || !dlg.showModal) return;
+        var pv = dlg.querySelector(".pv");
+        if (pv && !pv.__viewer) pv.__viewer = new Viewer(pv);   // erst beim Öffnen laden
+        dlg.showModal();
+        document.documentElement.classList.add("pf-open");
+        if (pv) pv.focus({ preventScroll: true });
+        return;
+      }
+      if (e.target.closest && e.target.closest("[data-pf-close]")) {
+        var d = e.target.closest("dialog");
+        if (d) d.close();
+        return;
+      }
+      // Klick neben die Ansicht (auf den abgedunkelten Hintergrund) schließt
+      if (e.target.tagName === "DIALOG" && e.target.classList.contains("pf-dialog")) {
+        var r = e.target.getBoundingClientRect();
+        var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) e.target.close();
+      }
+    });
+    var dialogs = document.querySelectorAll(".pf-dialog");
+    for (var i = 0; i < dialogs.length; i++) {
+      dialogs[i].addEventListener("close", function () {
+        if (!document.querySelector(".pf-dialog[open]")) document.documentElement.classList.remove("pf-open");
+        if (document.fullscreenElement) document.exitFullscreen();
+      });
+    }
+  }
+
   function init() {
-    var nodes = document.querySelectorAll(".pv");
+    var nodes = document.querySelectorAll(".pv:not([data-lazy])");
     for (var i = 0; i < nodes.length; i++) new Viewer(nodes[i]);
+    initDialogs();
     var lists = document.querySelectorAll(".pf-tabs");
     for (var k = 0; k < lists.length; k++) initTabs(lists[k]);
   }
