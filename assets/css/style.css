@@ -582,13 +582,57 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(7, auto);
+  grid-template-rows: repeat(5, auto);   /* eingeklappt: Foto, Name, Kontakt, Knopf, Portfolio */
   grid-auto-flow: column;
   column-gap: var(--gap);
   row-gap: 32px;
   align-items: start;
 }
+.team-grid.is-open { grid-template-rows: repeat(8, auto); }   /* + Ausbildung, Praxis, Kenntnisse */
 .tc { min-width: 0; }
+
+/* Lebenslauf zum Ausklappen */
+.team-grid:not(.is-open) .tc-cv { display: none; }
+.team-grid.is-open .tc-cv { animation: cv-in 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+@keyframes cv-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.cv-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.cv-toggle:hover { color: var(--fg); }
+.cv-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+/* Plus, das sich beim Aufklappen zum Minus dreht */
+.cv-toggle-icon { position: relative; width: 11px; height: 11px; }
+.cv-toggle-icon::before,
+.cv-toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 11px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.3s ease;
+}
+.cv-toggle-icon::after { transform: rotate(90deg); }
+.cv-toggle[aria-expanded="true"] .cv-toggle-icon::after { transform: rotate(0deg); }
+@media (prefers-reduced-motion: reduce) {
+  .team-grid.is-open .tc-cv { animation: none; }
+  .cv-toggle-icon::after { transition: none; }
+}
 .tc-photo .portrait { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .tc-head h2 { font-size: var(--text-l); font-weight: 400; line-height: 1.2; }
 .tc-head .member-meta { margin-top: 6px; }
@@ -601,7 +645,8 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 .team-grid .cv dd:last-child { margin-bottom: 0; }
 
 @media (max-width: 760px) {
-  .team-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; row-gap: 22px; }
+  .team-grid,
+  .team-grid.is-open { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; row-gap: 22px; }
   .tc-empty { display: none; }
   .tc-photo:not(:first-child) { margin-top: calc(var(--section) - 22px); padding-top: var(--section); border-top: 1px solid var(--line); }
   .tc-photo .portrait { max-width: 280px; }

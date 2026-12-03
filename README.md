@@ -32,8 +32,8 @@ assets/
 
 ## Team und Portfolios
 
-`team.html` zeigt die drei Personen als **drei Spalten** nebeneinander. Jede Person hat genau
-7 Zellen in fester Reihenfolge: Foto, Name, Kontakt, Ausbildung, Praxis, Kenntnisse, Portfolio.
+`team.html` zeigt die drei Personen als **drei Spalten** nebeneinander (Ausbildung, Praxis, Kenntnisse unter „Lebenslauf“ zum Ausklappen). Jede Person hat genau
+8 Zellen in fester Reihenfolge: Foto, Name, Kontakt, Knopf, Ausbildung, Praxis, Kenntnisse, Portfolio.
 So stehen die Zeilen über alle Spalten auf einer Höhe. Fehlt ein Block (z. B. Praxis), steht dort
 `<div class="tc tc-empty" aria-hidden="true"></div>`. Auf dem Handy stehen die Spalten untereinander.
 
@@ -55,7 +55,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=11` und `portfolio-viewer.js?v=4`. Wer `style.css` oder
+Alle Seiten laden `style.css?v=12` und `portfolio-viewer.js?v=5`. Wer `style.css` oder
 `portfolio-viewer.js` ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

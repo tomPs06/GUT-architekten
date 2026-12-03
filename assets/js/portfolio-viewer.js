@@ -425,10 +425,25 @@
     }
   }
 
+  /* --- Team: Lebensläufe aller drei gemeinsam auf- und zuklappen ---------- */
+  function initCvToggle() {
+    var grid = document.getElementById("team-grid");
+    var buttons = document.querySelectorAll(".cv-toggle");
+    if (!grid || !buttons.length) return;
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () {
+        var open = !grid.classList.contains("is-open");
+        grid.classList.toggle("is-open", open);
+        for (var j = 0; j < buttons.length; j++) buttons[j].setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+  }
+
   function init() {
     var nodes = document.querySelectorAll(".pv:not([data-lazy])");
     for (var i = 0; i < nodes.length; i++) new Viewer(nodes[i]);
     initDialogs();
+    initCvToggle();
     var lists = document.querySelectorAll(".pf-tabs");
     for (var k = 0; k < lists.length; k++) initTabs(lists[k]);
   }
