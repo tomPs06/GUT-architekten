@@ -37,7 +37,7 @@ assets/
 So stehen die Zeilen über alle Spalten auf einer Höhe. Fehlt ein Block (z. B. Praxis), steht dort
 `<div class="tc tc-empty" aria-hidden="true"></div>`. Auf dem Handy stehen die Spalten untereinander.
 
-Die Portfolios erscheinen als **Quadrate** (Seite 1 als Cover). Ein Klick öffnet die große Ansicht
+Jedes Portfolio-Feld zeigt **ein Quadrat** (Seite 1 als Cover) mit Umschalter SoSe/WS darüber. Ein Klick öffnet die große Ansicht
 (`<dialog class="pf-dialog">` weiter unten in der Datei) mit dem Blätter-Viewer: Seite 1 als Cover,
 danach Doppelseiten. Geblättert wird mit Pfeilen, Klick, Pfeiltasten, Scrollen/Wischen; es gibt Vollbild.
 
@@ -55,7 +55,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=10` und `portfolio-viewer.js?v=4`. Wer `style.css` oder
+Alle Seiten laden `style.css?v=11` und `portfolio-viewer.js?v=4`. Wer `style.css` oder
 `portfolio-viewer.js` ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

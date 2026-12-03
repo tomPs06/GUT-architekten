@@ -607,6 +607,14 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
   .tc-photo .portrait { max-width: 280px; }
 }
 
+/* Portfolio: ein Quadrat in Spaltenbreite, darüber Umschalter SoSe/WS */
+.tc-block .pf-head { margin-bottom: 14px; }
+.tc-block .pf-head h3.label { padding: 0; border: 0; margin: 0; }
+.pf-stack { display: grid; }
+.pf-stack > .pf-thumb { grid-area: 1 / 1; transition: opacity 0.45s ease, visibility 0.45s; }
+.pf-stack > .pf-thumb[hidden] { display: block; opacity: 0; visibility: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pf-stack > .pf-thumb { transition: none; } }
+
 /* Portfolios als Quadrate */
 .pf-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .pf-thumb {
