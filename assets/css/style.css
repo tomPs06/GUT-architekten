@@ -326,7 +326,26 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 }
 
 .skills { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: var(--text-s); }
+/* Zertifikat: nur „Zertifikat +“ sichtbar, Kursname erst nach Klick */
 .skill-cert { margin-top: 6px; font-size: var(--text-xs); line-height: 1.5; color: var(--muted); }
+.skill-cert summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+.skill-cert summary::-webkit-details-marker { display: none; }
+.skill-cert summary::after { content: "+"; font-size: 1.15em; line-height: 1; }
+.skill-cert[open] summary::after { content: "−"; }
+.skill-cert summary:hover { color: var(--fg); }
+.skill-cert summary:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
+.skill-cert p { margin-top: 4px; }
+.skill-cert[open] p { animation: cv-in 0.35s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+@media (prefers-reduced-motion: reduce) { .skill-cert[open] p { animation: none; } }
 .skills li:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 10px; }
 
 /* --- Portfolio-Viewer ------------------------------------------------------
