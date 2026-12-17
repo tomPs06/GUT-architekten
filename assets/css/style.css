@@ -588,7 +588,7 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
   row-gap: 32px;
   align-items: start;
 }
-.team-grid.is-open { grid-template-rows: repeat(8, auto); }   /* + Ausbildung, Praxis, Kenntnisse */
+.team-grid.is-open { grid-template-rows: repeat(9, auto); }   /* + Ausbildung, Praxis, Wettbewerbe, Kenntnisse */
 .tc { min-width: 0; }
 
 /* Lebenslauf zum Ausklappen */
