@@ -326,6 +326,7 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 }
 
 .skills { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: var(--text-s); }
+.skill-cert { margin-top: 6px; font-size: var(--text-xs); line-height: 1.5; color: var(--muted); }
 .skills li:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 10px; }
 
 /* --- Portfolio-Viewer ------------------------------------------------------
