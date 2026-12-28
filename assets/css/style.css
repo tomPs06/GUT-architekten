@@ -330,6 +330,7 @@ main > .section:first-child { padding-top: 0; }
   gap: 32px;
   padding: 0 var(--gutter) 28px;
 }
+.split-info { display: grid; gap: 28px; }
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; }
   .split img { height: auto; min-height: 0; aspect-ratio: 1; }
