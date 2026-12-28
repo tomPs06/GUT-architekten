@@ -55,7 +55,7 @@
     if (y !== lastY) down = y > lastY;
     lastY = y;
     header.classList.toggle("is-scrolled", y > 12);
-    knob.classList.toggle("is-low", !calm.matches && part() * path > tall - 200);   /* Wort über statt unter dem Dreieck */
+    knob.classList.toggle("is-low", !calm.matches && part() * path > tall - 210);   /* Wort über statt unter dem Dreieck */
     if (!native && !calm.matches) {
       mark.style.rotate = spin() + "deg";
       knob.style.translate = "0 " + part() * path + "px";
