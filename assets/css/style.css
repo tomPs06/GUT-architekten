@@ -165,7 +165,7 @@ body.home > .site-header .index-link::after { display: none; }
    Drei Ecken, drei Personen. Groß hinter „GUT“ (öffnet das Verzeichnis),
    klein an allem, was sich auf- und zuklappen lässt: Spitze oben = zu,
    Spitze unten = auf. Gleichseitig, Farbe = Textfarbe.                    */
-.hero-mark > span,
+.roof,
 .index-link::after,
 .photo-mark::before,
 .cv-toggle-icon,
@@ -188,19 +188,19 @@ body.home > .site-header .index-link::after { display: none; }
     linear-gradient(currentColor, currentColor) center / 100% var(--bar) no-repeat,
     linear-gradient(currentColor, currentColor) center / var(--bar) var(--v) no-repeat;
 }
-/* Das große Dreieck und „Verzeichnis“ gehören zusammen: Zeigt man auf eins,
-   reagieren beide – das Dreieck setzt schon zum Wachsen an.               */
-.hero-mark { transform-origin: 50% 100%; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1); }
+/* Das Dach und „Verzeichnis“ gehören zusammen: Zeigt man auf eins, reagieren
+   beide – das Dach hebt sich ein Stück vom Haus.                          */
+.roof { transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.1, 1); }
 @media (hover: hover) {
-  .hero-mark:hover,
-  body.home:has(.index-link:hover) .hero-mark { transform: scale(1.14); }
+  .hero-mark:hover .roof,
+  body.home:has(.index-link:hover) .roof { translate: 0 -14%; }
   body.home:has(.hero-mark:hover) > .site-header .index-link { text-decoration: underline; text-underline-offset: 3px; }
 }
 .hero-mark:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 
-/* --- Startseite: großes GUT mit Dreieck ----------------------------------
+/* --- Startseite: großes GUT mit Zeichen ----------------------------------
    Füllt die Breite des Inhaltsbereichs; der Teiler entspricht der Laufweite
-   von „GUT“ in Helvetica Bold mit dem Dreieck unter dem Arm vom T. */
+   von „GUT“ in Helvetica Bold plus dem Zeichen daneben. */
 .hero {
   display: flex;
   align-items: flex-end;
@@ -227,7 +227,7 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
   display: flex;
   align-items: flex-end;
   margin: 0;
-  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.24);
+  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.3);
   font-weight: 700;
   line-height: 0.78;
   letter-spacing: -0.045em;
@@ -243,15 +243,17 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 .hero-mask:nth-child(3) > span { animation-delay: 0.16s; }
 @keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }
 
-/* Das Dreieck sitzt auf der Grundlinie unter dem Arm vom T, wo ein Punkt stünde: Es
-   erscheint auch so klein wie ein Punkt und wächst dann mit einer Drehung. */
-.hero-mark { flex: none; display: block; color: var(--accent); width: 0.4em; margin: 0 0 0.051em -0.136em; }
-.hero-mark > span { display: block; width: 100%; transform-origin: 50% 66.7%; animation: mark-grow 1.3s 0.3s both; }
-@keyframes mark-grow {
-  0% { opacity: 0; transform: scale(0.3); }
-  15%, 45% { opacity: 1; transform: scale(0.3); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
-  100% { opacity: 1; transform: rotate(120deg); }
-}
+/* Das Zeichen: Dreieck, Viereck, Kreis, zusammen so hoch wie die Buchstaben.
+   Neben GUT liest es sich als Ausrufezeichen. Es baut sich von unten auf, zuletzt setzt sich das Dach aufs Haus.      */
+.hero-mark { flex: none; display: block; width: 0.249em; margin: 0 0 0.051em 0.075em; color: var(--accent); }
+.hero-mark > span { display: block; width: 100%; }
+.house { aspect-ratio: 1; background: var(--fg); }
+.ball { aspect-ratio: 1; background: var(--fg); border-radius: 50%; }
+.ball { animation: mark-pop 0.5s 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.house { animation: mark-pop 0.5s 0.65s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.roof { animation: roof-land 0.6s 0.9s cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes mark-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes roof-land { from { opacity: 0; transform: translateY(-90%); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hero-mask > span,
   .hero-mark > span,
@@ -385,7 +387,7 @@ main > .section:first-child { padding-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-mark, .photo-mark::before, .cv-toggle-icon, .skill-cert summary::after, .pf-close::after { transition: none; }
+  .roof, .photo-mark::before, .cv-toggle-icon, .skill-cert summary::after, .pf-close::after { transition: none; }
 }
 
 .statement { max-width: 12em; text-wrap: balance; }

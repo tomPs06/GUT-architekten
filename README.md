@@ -3,7 +3,7 @@
 Website von Gilbert, Usslar und Tomschin. Reines HTML + CSS, kein Build-Schritt.
 JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`) und das Verzeichnis
 (`assets/js/verzeichnis.js`), ohne externe Bibliotheken. Das Verzeichnis ersetzt die Menüleiste: „Verzeichnis“ oben
-rechts und das Dreieck hinter „GUT“ öffnen es: Das Dreieck wächst, bis es die ganze Seite füllt.
+rechts und das lila Dach im Zeichen neben „GUT“ öffnen es: Das Dreieck wächst, bis es die ganze Seite füllt.
 
 **Arbeitsweise:** Änderungen im Branch `entwicklung` machen und testen. Erst danach in `main`
 übernehmen und pushen, denn `main` ist sofort live auf gut-studio.de.
@@ -67,7 +67,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=32`, `verzeichnis.js?v=2` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=33`, `verzeichnis.js?v=3` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 
