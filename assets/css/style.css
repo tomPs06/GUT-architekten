@@ -462,6 +462,9 @@ main > .section:first-child { padding-top: 0; }
    Bilder laufen randlos über die ganze Breite, darunter der Titel.
    .bleed ist so hoch, dass der Titel auf dem Laptop noch zu sehen ist.    */
 .bleed { display: block; width: calc(100% - var(--rail)); margin-left: var(--rail); aspect-ratio: 3 / 2; object-fit: cover; }
+/* Startseite: am Laptop ganz im Fenster zu sehen, am Handy hochkant */
+.bleed--start { max-height: calc(100svh - 120px); min-height: 320px; }
+@media (max-width: 760px) { .bleed--start { aspect-ratio: 4 / 5; max-height: none; } }
 @media (min-width: 761px) { .bleed--title { aspect-ratio: auto; height: calc(100svh - 68px - 20px - var(--text-xl) - 28px); min-height: 320px; } }
 /* Übersicht: kleine quadratische Kacheln, am Desktop drei, am Handy zwei je Reihe */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); }
