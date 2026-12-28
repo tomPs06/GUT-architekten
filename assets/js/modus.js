@@ -2,7 +2,8 @@
    GUT STUDIO – Hell und dunkel
    Die Seite folgt der Einstellung des Geräts. Oben rechts
    schaltet ein Mond auf dunkel und eine Sonne auf hell um. Gemerkt wird nur eine Wahl, die vom Gerät abweicht,
-   und nur im Browser (localStorage), nichts wird übertragen.
+   und nur im Browser (localStorage), nichts wird übertragen. Sie gilt, bis das
+   Gerät selbst wechselt (z. B. abends auf dunkel), dann folgt die Seite wieder ihm.
    Wird im <head> ohne defer geladen, damit die Seite nicht hell aufblitzt.
    ========================================================================== */
 (function () {
@@ -13,20 +14,28 @@
   var KEY = "gut-modus";
   var button = null;
 
+  function device() { return system.matches ? "dark" : "light"; }
+
+  /* Gespeichert wird „Wahl@Gerät“, z. B. light@dark: hell gewählt, Gerät war dunkel */
   function saved() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    try {
+      var parts = (localStorage.getItem(KEY) || "").split("@");
+      if (parts[1] === device()) return parts[0];
+      localStorage.removeItem(KEY);     /* das Gerät hat seitdem gewechselt */
+    } catch (e) { /* Speicher gesperrt */ }
+    return null;
   }
   function save(mode) {
     try {
-      if (mode === (system.matches ? "dark" : "light")) localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, mode);
+      if (mode === device()) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, mode + "@" + device());
     } catch (e) { /* Speicher gesperrt: gilt dann nur für diese Seite */ }
   }
   function isDark() { return root.getAttribute("data-theme") === "dark"; }
 
   function apply() {
     var mode = saved();
-    if (mode !== "dark" && mode !== "light") mode = system.matches ? "dark" : "light";
+    if (mode !== "dark" && mode !== "light") mode = device();
     set(mode);
   }
   /* Der Knopf zeigt, wohin er wechselt: Sonne = hell, Mond = dunkel */
