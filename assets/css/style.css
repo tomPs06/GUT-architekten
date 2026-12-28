@@ -697,8 +697,13 @@ main > .section:first-child { padding-top: 0; }
 .tc-photo .portrait { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .tc-head { scroll-margin-top: 32px; }
 @media (min-width: 761px) {
-  /* Foto, Name und Studium passen auf dem Laptop zusammen ins Fenster */
-  .tc-photo .portrait { max-height: max(260px, calc(100svh - 165px)); object-position: 50% 35%; }
+  /* Fotos sitzen unten im Fenster, darunter nur Name und Studium. Kontakt und
+     alles Weitere beginnt erst unter dem Bildschirmrand.
+     174px = Kopfzeile + Name und Studium + Abstände */
+  .team-grid { --photo: max(260px, calc(100svh - 174px)); }
+  .tc-photo { display: flex; align-items: flex-end; min-height: var(--photo); }
+  .photo { width: 100%; }
+  .tc-photo .portrait { max-height: var(--photo); object-position: 50% 35%; }
   .tc-head { margin-top: -14px; }
 }
 
