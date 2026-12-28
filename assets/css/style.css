@@ -10,11 +10,13 @@
   --bg: #ffffff;
   --fg: #111111;
   --accent: #7a1fff;    /* die eine Farbe: alles, was man anklicken kann */
+  --fill: #7a1fff;      /* dieselbe Farbe als Fläche: Dach, Verzeichnis, Fotos */
   --muted: #767676;
   --line: #e6e6e6;
   --placeholder: #efefef;
   --stage: #f1f1f0;     /* Hintergrund hinter den Portfolio-Seiten */
-  --page: #ffffff;      /* Papier */
+  --page: #ffffff;      /* Papier, bleibt auch im Dunkeln weiß */
+  --veil: rgba(241, 241, 240, 0.9);   /* Schleier hinter dem geöffneten Portfolio */
 
   /* Schrift: Systemschrift (Helvetica/Arial) – keine externen Fonts,
      dadurch schnell und ohne Datenschutzprobleme (kein Google Fonts). */
@@ -31,6 +33,22 @@
   --gap: clamp(16px, 2.5vw, 32px);
   --section: clamp(48px, 8vw, 120px);
   --max: 1440px;
+}
+
+/* Dunkelmodus: nur andere Farben. modus.js setzt data-theme nach der Einstellung
+   des Geräts oder nach dem Knopf in der Kopfzeile. Das Lila für Schrift ist hier
+   heller, damit man es auf Schwarz lesen kann.                              */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111;
+  --fg: #f2f2f0;
+  --accent: #a873ff;
+  --muted: #9a9a9a;
+  --line: #303030;
+  --placeholder: #222222;
+  --stage: #1c1c1c;
+  --veil: rgba(0, 0, 0, 0.8);
 }
 
 /* --- Reset --------------------------------------------------------------- */
@@ -89,6 +107,32 @@ a.here:hover { color: var(--accent); }
 .index .index-link::after { transform: scaleY(-1); }
 /* Startseite: dort ist das große Dreieck hinter GUT gemeint */
 body.home > .site-header .index-link::after { display: none; }
+/* Hell/Dunkel: halb gefüllter Kreis, kommt aus modus.js */
+.mode {
+  align-self: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -8px -8px -8px auto;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+.mode::before {
+  content: "";
+  display: block;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(to right, currentColor 50%, transparent 50%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.mode[aria-pressed="true"]::before { transform: rotate(180deg); }
+.mode:focus-visible { outline: 1px solid currentColor; outline-offset: -4px; }
+.mode + .index-link { margin-left: 0; }
+@media (max-width: 374px) { .site-header .here { display: none; } }   /* sehr schmal: Platz für den Kreis */
 .index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* --- Verzeichnis ---------------------------------------------------------
@@ -104,7 +148,7 @@ body.home > .site-header .index-link::after { display: none; }
   flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--accent);
+  background: var(--fill);
   color: #fff;
   visibility: hidden;
   clip-path: var(--tri, inset(0 0 100% 0));
@@ -245,7 +289,7 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 
 /* Das Zeichen: Dreieck, Viereck, Kreis, zusammen so hoch wie die Buchstaben.
    Neben GUT liest es sich als Ausrufezeichen. Es baut sich von unten auf, zuletzt setzt sich das Dach aufs Haus.      */
-.hero-mark { flex: none; display: block; width: 0.249em; margin: 0 0 0.051em 0.075em; color: var(--accent); }
+.hero-mark { flex: none; display: block; width: 0.249em; margin: 0 0 0.051em 0.075em; color: var(--fill); }
 .hero-mark > span { display: block; width: 100%; }
 .house { aspect-ratio: 1; background: var(--fg); }
 .ball { aspect-ratio: 1; background: var(--fg); border-radius: 50%; }
@@ -600,7 +644,7 @@ main > .section:first-child { padding-top: 0; }
 .pv-fs:hover { color: var(--fg); }
 
 /* Platzhalter-Seiten, solange keine Bilder hinterlegt sind */
-.pv-ph { position: relative; width: 100%; height: 100%; background: var(--page); }
+.pv-ph { position: relative; width: 100%; height: 100%; background: var(--page); color: #111; }
 .pv-ph::before {
   content: "";
   position: absolute;
@@ -739,8 +783,8 @@ main > .section:first-child { padding-top: 0; }
 /* Dreieck unten rechts im Foto: öffnet den Lebenslauf */
 .photo { position: relative; isolation: isolate; }
 /* Lila-Weiß: Foto in Graustufen, dahinter die Farbe der Seite. Schatten werden
-   lila, Licht bleibt weiß. Folgt automatisch --accent.                    */
-.photo { background: var(--accent); }
+   lila, Licht bleibt weiß. Folgt automatisch --fill.                      */
+.photo { background: var(--fill); }
 .photo .portrait { filter: grayscale(1); mix-blend-mode: screen; }
 .photo-mark {
   position: absolute;
@@ -759,7 +803,7 @@ main > .section:first-child { padding-top: 0; }
 }
 .photo-mark::before { content: ""; width: 24px; }
 .photo-mark[aria-expanded="true"]::before { transform: scaleY(-1); }
-.photo-mark:focus-visible { outline: 2px solid var(--bg); outline-offset: -6px; }
+.photo-mark:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
 .photo-mark:hover::before { transform: scale(1.2); }
 .photo-mark[aria-expanded="true"]:hover::before { transform: scale(1.2, -1.2); }
 .tc-head h2 { font-size: var(--text-l); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
@@ -833,7 +877,7 @@ html.pf-open { overflow: hidden; }
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
   overflow: auto;
 }
-.pf-dialog::backdrop { background: rgba(241, 241, 240, 0.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pf-dialog::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .pf-dialog[open] { animation: pf-in 0.4s cubic-bezier(0.2, 0.7, 0.1, 1); }
 .pf-dialog[open]::backdrop { animation: pf-fade 0.4s ease; }
 @keyframes pf-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
