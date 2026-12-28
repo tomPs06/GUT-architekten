@@ -2,8 +2,8 @@
    GUT STUDIO – Verzeichnis
    Das Dreieck ist der Knopf und die Fläche zugleich: Beim Öffnen wächst es über
    die ganze Seite, beim Schließen zieht es sich an seinen Platz zurück.
-   Geöffnet wird über „Verzeichnis“ oder das Dreieck neben „GUT“, geschlossen
-   über „Schließen“ oder die Esc-Taste.
+   Geöffnet wird über das Dreieck vor „GUT Studio“ oder „Verzeichnis“, geschlossen
+   über das Dreieck, „Schließen“ oder die Esc-Taste.
    Ohne JavaScript öffnet der Link dieselbe Liste (:target in style.css).
    ========================================================================== */
 (function () {
@@ -13,25 +13,18 @@
   var index = document.getElementById("verzeichnis");
   if (!index) return;
   var openers = document.querySelectorAll("[data-index-open]");
-  var closer = index.querySelector("[data-index-close]");
+  var closer = index.querySelector(".index-link");
   var behind = document.querySelectorAll("body > header, body > main, body > footer");
   var isOpen = false;
   var lastFocus = null;
   var GROW = 700;       /* Dauer in ms, wie in style.css */
   var grown = 0;
-  var mark = document.querySelector(".hero-mark");
-  var link = document.querySelector("body > .site-header .index-link");
+  var mark = document.querySelector("body > .site-header .index-mark > span");
 
-  /* Wo steht das Dreieck gerade? Auf der Startseite das große neben GUT,
-     solange es zu sehen ist, sonst das kleine neben „Verzeichnis“. */
+  /* Wo steht das Dreieck gerade? */
   function place() {
-    var r = mark && mark.getBoundingClientRect();
-    if (r && r.width && r.bottom > 0 && r.top < innerHeight) {
-      return { x: r.left + r.width / 2, y: r.top + r.height * 2 / 3, w: r.width };
-    }
-    r = link.getBoundingClientRect();
-    var w = 11, h = w * 0.866;
-    return { x: r.right - w / 2, y: r.top + r.height / 2 + h / 6, w: w };
+    var r = mark.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height * 2 / 3, w: r.width };
   }
 
   /* Gleichseitiges Dreieck mit Kantenlänge w um den Schwerpunkt (x, y) */
@@ -79,12 +72,15 @@
   for (var i = 0; i < openers.length; i++) {
     openers[i].addEventListener("click", function (e) { e.preventDefault(); toggle(true); });
   }
-  closer.addEventListener("click", function (e) { e.preventDefault(); toggle(false); });
+  var closers = index.querySelectorAll("[data-index-close]");
+  for (var j = 0; j < closers.length; j++) {
+    closers[j].addEventListener("click", function (e) { e.preventDefault(); toggle(false); });
+  }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) toggle(false); });
   // Eintrag auf derselben Seite (z. B. eine Person): zuklappen, dann springt die Seite dorthin
   index.addEventListener("click", function (e) {
     var a = e.target.closest("a[href]");
-    if (!a || a === closer || e.defaultPrevented) return;
+    if (!a || e.defaultPrevented) return;
     if (a.pathname === location.pathname) { lastFocus = null; toggle(false); }
   });
   // Mit „Zurück“ aus dem Browser-Speicher geholt: Verzeichnis wieder zu
