@@ -67,7 +67,6 @@ main { flex: 1; }
 /* --- Header -------------------------------------------------------------- */
 .site-header .wrap {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   gap: 14px;
   padding-top: 24px;
@@ -82,7 +81,7 @@ main { flex: 1; }
   white-space: nowrap;
 }
 .wordmark { font-weight: 700; letter-spacing: -0.01em; }
-.here { margin-right: auto; color: var(--muted); }
+.here { color: var(--muted); }
 a.here:hover { color: var(--accent); }
 .index-link { color: var(--accent); }
 .index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
