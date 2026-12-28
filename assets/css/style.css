@@ -418,7 +418,6 @@ body.home { --end: 60px; }
 }
 .start-image { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #9db5a8; }   /* Wassergrün, bis das Bild da ist */
 .start-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.start .credit { padding: 10px var(--gutter) 0 0; }
 /* Schwarze Schrift auf den Wellen, auch im Dunkelmodus. Drei kurze Zeilen,
    damit sie links auf dem hellen Schaum bleibt; auf dunklem Wasser sieht man sie nicht. */
 .start-text {
@@ -566,10 +565,6 @@ main > .section:first-child { padding-top: 0; }
 
 /* Hochformat: Bild füllt die linke Hälfte bis zum Rand, Titel und Text rechts.
    Der Ausschnitt lässt sich je Bild mit object-position verschieben.      */
-/* Urheber der Fotos: klein und grau rechts unter dem Bild */
-.credit { font-size: var(--text-xs); line-height: 16px; color: var(--muted); text-align: right; }
-.bleed + .credit { padding-top: 10px; }
-.split figcaption { padding: 10px 0; }
 a[href^="mailto:"] { white-space: nowrap; }   /* Mailadressen brechen nicht mitten im Wort um */
 .split { display: grid; grid-template-columns: 1fr 1fr; padding-left: var(--rail); }
 .split img { display: block; width: 100%; height: calc(100svh - 104px); min-height: 420px; object-fit: cover; }
@@ -578,13 +573,12 @@ a[href^="mailto:"] { white-space: nowrap; }   /* Mailadressen brechen nicht mitt
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
-  padding: 0 var(--gutter) 36px clamp(16px, 3vw, 48px);   /* endet mit dem Bild, darunter steht der Urheber */
+  padding: 0 var(--gutter) 0 clamp(16px, 3vw, 48px);   /* endet mit dem Bild */
 }
 .split .facts { margin-top: 16px; }
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; }
   .split img { height: auto; min-height: 0; aspect-ratio: 1; }
-  .split figcaption { padding-right: var(--gutter); }
   .split-text { padding-top: 20px; padding-left: 0; }
 }
 

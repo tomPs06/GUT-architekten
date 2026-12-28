@@ -47,6 +47,7 @@ Es gibt genau **eine Farbe** (`--accent` oben in `style.css`). Sie markiert alle
 5. Hochformatige Bilder: statt `bleed` die geteilte Ansicht `split` nehmen, siehe `projekte/carabiner.html`.
 6. Große Originalfotos nicht in dieses Projekt legen (das Repository ist öffentlich), nur die
    verkleinerten JPGs: `01.jpg` (2400 px) und `01-klein.jpg` (1000 px fürs Handy).
+7. Wer die Fotos gemacht hat, steht nur im Impressum unter „Fotos“ (nicht unter den Bildern).
 
 ## Team und Portfolios
 
@@ -73,7 +74,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=60`, `modus.js?v=8`, `verzeichnis.js?v=17`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=61`, `modus.js?v=8`, `verzeichnis.js?v=17`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 
