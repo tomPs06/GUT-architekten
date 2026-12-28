@@ -334,8 +334,8 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s backwards; }
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
-/* Menü neben GUT, so liest man „GUT gemacht, GUT gedacht, GUT besetzt“; klein darunter
-   steht, wohin es führt. Das erste Wort
+/* Menü neben GUT, so liest man „GUT gemacht (Projekte), GUT gedacht (Büro),
+   GUT besetzt (Team)“: das erste Wort
    auf der Oberkante von GUT, das letzte auf der Grundlinie. Am Handy eine Zeile darunter. */
 .hero-menu {
   position: absolute;
@@ -354,19 +354,18 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s backwards; }
   white-space: nowrap;
 }
 .hero-menu a { position: relative; animation: intro-fade 0.7s ease 0.7s backwards; }
-.hero-menu small { position: absolute; top: calc(100% + var(--word) * 0.3 + 4px); left: calc(var(--word) * 0.04); font-size: max(var(--text-s), var(--word) * 0.17); font-weight: 400; line-height: 1; letter-spacing: 0; color: var(--muted); }
 .hero-menu .air { letter-spacing: 0; }   /* tz und zt kleben sonst aneinander */
-.hero-menu a::before { content: ""; position: absolute; inset: -0.4em -0.25em -0.9em; }   /* größere Fläche zum Tippen */
+.hero-menu a::before { content: ""; position: absolute; inset: -0.4em -0.25em; }   /* größere Fläche zum Tippen */
 .hero-menu a:nth-child(2) { animation-delay: 0.85s; }
 .hero-menu a:nth-child(3) { animation-delay: 1s; }
-@media (hover: hover) { .hero-menu a:hover, .hero-menu a:hover small { color: var(--accent); } }
+@media (hover: hover) { .hero-menu a:hover { color: var(--accent); } }
 @supports (animation-timeline: scroll()) {
   .hero-menu { animation: menu-fade auto linear both; animation-timeline: scroll(root block); animation-range: 0px 45vh; }
 }
 @keyframes menu-fade { to { opacity: 0; } }
 @media (max-width: 600px) {
-  .hero { --part: 1; --row: calc(var(--wide) / 12.4); --foot: calc(48px + var(--row) * 1.6); }
-  .hero-menu { left: var(--rail); right: var(--gutter); bottom: 48px; flex-direction: row; align-items: flex-end; height: auto; --word: var(--row); }
+  .hero { --part: 1; --row: calc(var(--wide) / 12.4); --foot: calc(28px + var(--row) * 1.6); }
+  .hero-menu { left: var(--rail); right: var(--gutter); bottom: 28px; flex-direction: row; align-items: flex-end; height: auto; --word: var(--row); }
 }
 /* start.js: big = unterwegs, landed = steht in der Kopfzeile, gone = der Inhalt ist oben angekommen */
 body[data-gut] .hero-word {
