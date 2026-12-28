@@ -4,7 +4,7 @@ Website von Gilbert, Usslar und Tomschin. Reines HTML + CSS, kein Build-Schritt.
 JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`) und das Verzeichnis
 (`assets/js/verzeichnis.js`), ohne externe Bibliotheken. Das Verzeichnis ersetzt die Menüleiste: Das Dreieck oben
 links vor „GUT Studio“ öffnet es. Es steht in einer eigenen freien Spalte (`--rail`), rollt beim Scrollen darin nach unten und ist am Seitenende unten (nur auf der Startseite bleibt es oben neben „GUT Studio“): Das Dreieck wächst, bis es die ganze Seite füllt.
-Auf der Startseite wandert das große GUT beim Scrollen in die Kopfzeile (`assets/js/start.js`). Daneben (am Handy darunter) stehen groß die Seiten: „GUT Projekte, GUT Büro, GUT Team“.
+Auf der Startseite wandert das große GUT beim Scrollen in die Kopfzeile (`assets/js/start.js`). Daneben (am Handy darunter) stehen groß die drei Seiten: „GUT gemacht“ (Projekte), „GUT gedacht“ (Büro), „GUT besetzt“ (Team).
 Auf der Projekte-Seite steht das Jahr groß in der Mitte und wechselt beim Scrollen (`assets/js/projekte.js`),
 es kommt aus `.year` in der jeweiligen Kachel.
 Hell und dunkel: `assets/js/modus.js` folgt der Einstellung des Geräts, Mond bzw. Sonne oben rechts
@@ -72,7 +72,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=48`, `modus.js?v=6`, `verzeichnis.js?v=12`, (nur Startseite) `start.js?v=2`, (nur Projekte) `projekte.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=49`, `modus.js?v=6`, `verzeichnis.js?v=12`, (nur Startseite) `start.js?v=2`, (nur Projekte) `projekte.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 
