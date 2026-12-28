@@ -32,7 +32,11 @@
   --gutter: clamp(16px, 1.4vw, 24px);   /* Rand der Seite: schmal, die Fläche wird genutzt */
   --gap: clamp(16px, 2.5vw, 32px);
   --section: clamp(48px, 8vw, 120px);
-  --max: 2400px;
+  --mark: 26px;                          /* Dreieck, Knopf fürs Verzeichnis */
+  /* Freie Spalte ganz links: Hier steht das Dreieck beim Scrollen, alles andere
+     beginnt rechts davon. So überdeckt es nie etwas.                      */
+  --rail: calc(var(--gutter) + var(--mark) + clamp(10px, 1.4vw, 20px));
+  --max: 4000px;
 }
 
 /* Dunkelmodus: nur andere Farben. modus.js setzt data-theme nach der Einstellung
@@ -79,7 +83,7 @@ main { flex: 1; }
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0 var(--gutter) 0 var(--rail);
 }
 
 /* --- Header -------------------------------------------------------------- */
@@ -89,6 +93,7 @@ main { flex: 1; }
   gap: 14px;
   padding-top: 24px;
   padding-bottom: 24px;
+  padding-left: var(--gutter);
 }
 
 .wordmark,
@@ -110,7 +115,7 @@ a.here:hover { color: var(--accent); }
   display: flex;
   align-items: center;
   padding: 12px 8px 12px var(--gutter);
-  margin: -14px -12px -14px calc(-1 * var(--gutter));
+  margin: -14px calc(var(--rail) - var(--gutter) - var(--mark) - 22px) -14px calc(-1 * var(--gutter));   /* „GUT Studio“ beginnt mit dem Inhalt */
   font-size: var(--text-s);
   line-height: 20px;
   white-space: nowrap;
@@ -141,24 +146,15 @@ body.home > .site-header .index-mark::after { animation: mark-hint 3.6s 2.4s cub
 .index-mark:focus-visible { outline: 1px solid currentColor; outline-offset: -4px; }
 .index-link { margin-left: auto; }   /* „Schließen“ */
 
-/* Beim Scrollen bleibt das Dreieck stehen, der Rest der Kopfzeile verschwindet
-   (Klassen aus verzeichnis.js). Hinter dem Dreieck liegt dann eine Ecke in der
-   Farbe der Seite, damit man es auch über Fotos sieht.                    */
+/* Beim Scrollen bleibt das Dreieck in seiner Spalte stehen und dreht sich mit,
+   der Rest der Kopfzeile verschwindet (Klassen und Winkel aus verzeichnis.js). */
 body > .site-header.is-sticky { position: sticky; top: 0; z-index: 10; pointer-events: none; }
 body.home > .site-header.is-sticky { position: fixed; }
+body > .site-header .index-mark > span { transform-origin: 50% 66.7%; }   /* dreht sich um seine Mitte */
 .is-sticky .wrap > * { pointer-events: auto; transition: opacity 0.25s, visibility 0.25s; }
-.is-sticky .index-mark { position: relative; isolation: isolate; }
-.is-sticky .index-mark::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -11px -4px 0 0;
-  background: var(--bg);
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-.is-scrolled .index-mark::before { opacity: 1; }
 .is-scrolled .wrap > :not(.index-mark) { opacity: 0; visibility: hidden; }
+body > .site-header.is-scrolled .index-mark::after { display: none; }   /* das Wort läge sonst über dem Inhalt */
+
 /* Sonne oder Mond, kommt aus modus.js. Der Rand gehört zum Knopf. */
 .mode {
   align-self: center;
@@ -261,7 +257,7 @@ body.home > .site-header.is-sticky { position: fixed; }
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
-.index-mark > span { width: 26px; }   /* der Knopf fürs Verzeichnis ist das größte */
+.index-mark > span { width: var(--mark); }   /* der Knopf fürs Verzeichnis ist das größte */
 /* Schließen-Kreuz im Portfolio-Fenster */
 .pf-close::after {
   --bar: 2px;
@@ -274,14 +270,17 @@ body.home > .site-header.is-sticky { position: fixed; }
     linear-gradient(currentColor, currentColor) center / var(--bar) var(--v) no-repeat;
 }
 /* --- Startseite: großes GUT ----------------------------------------------
-   Füllt die Breite des Inhaltsbereichs; der Teiler entspricht der Laufweite
-   von „GUT“ in Helvetica Bold, ohne den Weißraum links vom G. */
+   Steht unten links, am Laptop auf knapp drei Vierteln der Breite (--part), am
+   Handy auf der ganzen. Der Teiler 1.94 ist die Laufweite von „GUT“ in Helvetica
+   Bold. Beim Scrollen wandert es in die Kopfzeile (start.js).               */
 .hero {
+  --part: 0.72;
+  --foot: clamp(24px, 4vw, 56px);
   display: flex;
   align-items: flex-end;
   min-height: 100vh;
   min-height: 100svh;            /* genau ein Bildschirm, auch auf dem Handy */
-  padding-bottom: clamp(24px, 4vw, 56px);
+  padding-bottom: var(--foot);
   overflow: hidden;
 }
 
@@ -302,18 +301,28 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
   display: flex;
   align-items: flex-end;
   margin: 0 0 0 -0.038em;
-  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 1.94);
+  font-size: calc((min(100vw, var(--max)) - var(--rail) - var(--gutter)) * var(--part) / 1.94);
   /* flaches Fenster: nur so groß, dass GUT unter die Kopfzeile passt */
-  font-size: min((min(100vw, var(--max)) - 2 * var(--gutter)) / 1.94, (100svh - 72px - clamp(24px, 4vw, 56px)) / 0.775);
+  font-size: min((min(100vw, var(--max)) - var(--rail) - var(--gutter)) * var(--part) / 1.94, (100svh - 72px - var(--foot)) / 0.775);
   font-weight: 700;
   line-height: 0.78;
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
-@media (max-width: 600px) {
-  /* Handy hochkant: GUT in die Mitte statt an den unteren Rand */
-  .hero { align-items: center; padding-bottom: 0; }
+@media (max-width: 600px) { .hero { --part: 1; } }
+/* start.js: big = unterwegs, landed = steht in der Kopfzeile, gone = der Inhalt ist oben angekommen */
+body[data-gut] .hero-word {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: var(--rail);
+  height: calc(100svh - var(--foot));
+  pointer-events: none;
+  will-change: transform;
 }
+body[data-gut]:not([data-gut="big"]) .hero-word { opacity: 0; transition: opacity 0.2s; }
+body[data-gut="big"] > .site-header .wordmark { opacity: 0; visibility: hidden; transition: none; }
+body[data-gut="landed"] > .site-header .wrap > * { opacity: 1; visibility: visible; }
 .hero-mask { display: inline-block; overflow: hidden; padding-bottom: 0.04em; vertical-align: bottom; }
 .hero-mask > span { display: inline-block; animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 .hero-mask:nth-child(2) > span { animation-delay: 0.08s; }
@@ -382,7 +391,7 @@ main > .section:first-child { padding-top: 0; }
 /* --- Projekte -------------------------------------------------------------
    Bilder laufen randlos über die ganze Breite, darunter der Titel.
    .bleed ist so hoch, dass der Titel auf dem Laptop noch zu sehen ist.    */
-.bleed { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.bleed { display: block; width: calc(100% - var(--rail)); margin-left: var(--rail); aspect-ratio: 3 / 2; object-fit: cover; }
 @media (min-width: 761px) { .bleed--title { aspect-ratio: auto; height: calc(100svh - 68px - 20px - var(--text-xl) - 28px); min-height: 320px; } }
 /* Übersicht: kleine quadratische Kacheln, am Desktop drei, am Handy zwei je Reihe */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); }
@@ -419,8 +428,8 @@ main > .section:first-child { padding-top: 0; }
 /* Urheber der Fotos: klein und grau unter dem Bild */
 .credit { font-size: var(--text-xs); line-height: 16px; color: var(--muted); }
 .bleed + .credit { padding-top: 10px; }
-.split figcaption { padding: 10px var(--gutter); }
-.split { display: grid; grid-template-columns: 1fr 1fr; }
+.split figcaption { padding: 10px 0; }
+.split { display: grid; grid-template-columns: 1fr 1fr; padding-left: var(--rail); }
 .split img { display: block; width: 100%; height: calc(100svh - 104px); min-height: 420px; object-fit: cover; }
 .split-text {
   display: flex;
@@ -433,7 +442,7 @@ main > .section:first-child { padding-top: 0; }
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; }
   .split img { height: auto; min-height: 0; aspect-ratio: 1; }
-  .split-text { padding-top: 20px; }
+  .split-text { padding-top: 20px; padding-left: 0; }
 }
 
 /* Zwei Spalten: links Angaben, rechts Text */

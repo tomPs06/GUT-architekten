@@ -21,36 +21,49 @@
   var grown = 0;
   var mark = document.querySelector("body > .site-header .index-mark > span");
 
-  /* Beim Scrollen wandert nur das Dreieck mit, so ist das Verzeichnis immer erreichbar */
+  /* Beim Scrollen bleibt nur das Dreieck stehen und dreht sich mit:
+     eine Drittelumdrehung (dann steht es wieder aufrecht) alle 480 px */
   var header = document.querySelector("body > .site-header");
-  function follow() { header.classList.toggle("is-scrolled", window.scrollY > 12); }
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var angle = 0;
+  function follow() {
+    var y = Math.max(0, window.scrollY);
+    header.classList.toggle("is-scrolled", y > 12);
+    angle = calm.matches ? 0 : y / 4;
+    mark.style.rotate = angle + "deg";
+  }
   header.classList.add("is-sticky");
   window.addEventListener("scroll", follow, { passive: true });
   follow();
 
-  /* Wo steht das Dreieck gerade? */
+  /* Wo steht das Dreieck gerade? Gemessen am Knopf drumherum, denn der dreht sich nicht. */
   function place() {
-    var r = mark.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height * 2 / 3, w: r.width };
+    var r = mark.parentNode.getBoundingClientRect();
+    var w = mark.offsetWidth, h = w * 0.866;
+    var left = r.left + parseFloat(getComputedStyle(mark.parentNode).paddingLeft);
+    return { x: left + w / 2, y: r.top + r.height / 2 + h / 6, w: w };
   }
 
-  /* Gleichseitiges Dreieck mit Kantenlänge w um den Schwerpunkt (x, y) */
-  function triangle(p, w) {
-    var h = w * 0.866;
-    return "polygon(" + [[p.x, p.y - h * 2 / 3], [p.x + w / 2, p.y + h / 3], [p.x - w / 2, p.y + h / 3]]
-      .map(function (c) { return c[0].toFixed(1) + "px " + c[1].toFixed(1) + "px"; }).join(", ") + ")";
+  /* Gleichseitiges Dreieck mit Kantenlänge w um den Schwerpunkt (x, y), um turn Grad gedreht */
+  function triangle(p, w, turn) {
+    var radius = w * 0.866 * 2 / 3;
+    return "polygon(" + [-90, 30, 150].map(function (corner) {
+      var a = (corner + turn) * Math.PI / 180;
+      return (p.x + radius * Math.cos(a)).toFixed(1) + "px " + (p.y + radius * Math.sin(a)).toFixed(1) + "px";
+    }).join(", ") + ")";
   }
 
   function measure() {
     var p = place();
+    var turn = (angle + 60) % 120 - 60;   /* nächste aufrechte Stellung: beim Wachsen dreht es sich gerade */
     var W = innerWidth, H = innerHeight, need = 0;
     /* Abstand der Seitenecken zu den drei Kanten: so groß muss der Innenkreis werden */
     [[0, 0], [W, 0], [0, H], [W, H]].forEach(function (c) {
       var dx = c[0] - p.x, dy = c[1] - p.y;
       need = Math.max(need, dy, 0.866 * Math.abs(dx) - 0.5 * dy);
     });
-    index.style.setProperty("--tri", triangle(p, p.w));
-    index.style.setProperty("--full", triangle(p, need * 3.4642 + 40));
+    index.style.setProperty("--tri", triangle(p, p.w, turn));
+    index.style.setProperty("--full", triangle(p, need * 3.4642 + 40, 0));
   }
 
   function toggle(open) {
