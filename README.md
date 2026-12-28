@@ -4,7 +4,7 @@ Website von Gilbert, Usslar und Tomschin. Reines HTML + CSS, kein Build-Schritt.
 JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`) und das Verzeichnis
 (`assets/js/verzeichnis.js`), ohne externe Bibliotheken. Das Verzeichnis ersetzt die Menüleiste: Das Dreieck oben
 links vor „GUT Studio“ öffnet es und bleibt beim Scrollen stehen: Das Dreieck wächst, bis es die ganze Seite füllt.
-Hell und dunkel: `assets/js/modus.js` folgt der Einstellung des Geräts, „Dunkel“ bzw. „Hell“ oben rechts
+Hell und dunkel: `assets/js/modus.js` folgt der Einstellung des Geräts, Mond bzw. Sonne oben rechts
 schaltet um. Die dunklen Farben stehen oben in `style.css` unter `[data-theme="dark"]`.
 
 **Arbeitsweise:** Änderungen im Branch `entwicklung` machen und testen. Erst danach in `main`
@@ -69,7 +69,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=39`, `modus.js?v=3`, `verzeichnis.js?v=7` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=40`, `modus.js?v=4`, `verzeichnis.js?v=7` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

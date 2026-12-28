@@ -159,20 +159,21 @@ body.home > .site-header.is-sticky { position: fixed; }
 }
 .is-scrolled .index-mark::before { opacity: 1; }
 .is-scrolled .wrap > :not(.index-mark) { opacity: 0; visibility: hidden; }
-/* „Dunkel“ oder „Hell“, kommt aus modus.js */
+/* Sonne oder Mond, kommt aus modus.js. Der Rand gehört zum Knopf. */
 .mode {
-  margin: 0 0 0 auto;
-  padding: 0;
+  align-self: center;
+  flex: none;
+  margin: -14px calc(-1 * var(--gutter)) -14px auto;
+  padding: 14px var(--gutter) 14px 14px;
   border: 0;
   background: none;
-  font: inherit;
-  font-size: var(--text-s);
-  line-height: 20px;
-  color: var(--accent);
+  color: var(--muted);
   cursor: pointer;
+  transition: color 0.15s;
 }
-.mode:hover { text-decoration: underline; text-underline-offset: 3px; }
-.mode:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.mode svg { display: block; width: 18px; height: 18px; }
+.mode:hover { color: var(--fg); }
+.mode:focus-visible { outline: 1px solid currentColor; outline-offset: -6px; }
 .index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* --- Verzeichnis ---------------------------------------------------------

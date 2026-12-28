@@ -1,7 +1,7 @@
 /* ==========================================================================
    GUT STUDIO – Hell und dunkel
-   Die Seite folgt der Einstellung des Geräts. Das Wort oben
-   rechts („Dunkel“ oder „Hell“) schaltet um. Gemerkt wird nur eine Wahl, die vom Gerät abweicht,
+   Die Seite folgt der Einstellung des Geräts. Oben rechts
+   schaltet ein Mond auf dunkel und eine Sonne auf hell um. Gemerkt wird nur eine Wahl, die vom Gerät abweicht,
    und nur im Browser (localStorage), nichts wird übertragen.
    Wird im <head> ohne defer geladen, damit die Seite nicht hell aufblitzt.
    ========================================================================== */
@@ -29,8 +29,16 @@
     if (mode !== "dark" && mode !== "light") mode = system.matches ? "dark" : "light";
     set(mode);
   }
-  /* Auf dem Knopf steht, wohin er wechselt */
-  function label() { if (button) button.textContent = isDark() ? "Hell" : "Dunkel"; }
+  /* Der Knopf zeigt, wohin er wechselt: Sonne = hell, Mond = dunkel */
+  var SUN = '<circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2M4.6 4.6l2.2 2.2M17.2 17.2l2.2 2.2M4.6 19.4l2.2-2.2M17.2 6.8l2.2-2.2" fill="none" stroke="currentColor" stroke-width="2"/>';
+  var MOON = '<path d="M21.5 14.6A10 10 0 1 1 9.4 2.5a8 8 0 0 0 12.1 12.1Z" fill="currentColor"/>';
+  function label() {
+    if (!button) return;
+    var text = isDark() ? "Hell anzeigen" : "Dunkel anzeigen";
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (isDark() ? SUN : MOON) + "</svg>";
+    button.title = text;
+    button.setAttribute("aria-label", text);
+  }
   function set(mode) {
     root.setAttribute("data-theme", mode);
     label();
@@ -47,7 +55,6 @@
     button = document.createElement("button");
     button.type = "button";
     button.className = "mode";
-    button.title = "Zwischen hell und dunkel wechseln";
     label();
     bar.appendChild(button);
     button.addEventListener("click", function () {
