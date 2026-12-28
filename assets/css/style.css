@@ -131,7 +131,7 @@ body > .site-header .index-mark::after {
 }
 @media (hover: hover) {
   body > .site-header .index-mark:hover::after { max-width: 90px; margin-left: 10px; opacity: 1; }
-  .index-mark:hover > span { transform: scale(1.12); }
+  .index-mark:hover > span { --grow: 1.12; }
 }
 body > .site-header .index-mark:focus-visible::after { max-width: 90px; margin-left: 10px; opacity: 1; }
 /* Startseite: das Wort zeigt sich einmal von selbst, auch am Handy */
@@ -146,23 +146,35 @@ body.home > .site-header .index-mark::after { animation: mark-hint 3.6s 2.4s cub
 .index-mark:focus-visible { outline: 1px solid currentColor; outline-offset: -4px; }
 .index-link { margin-left: auto; }   /* „Schließen“ */
 
-/* Beim Scrollen bleibt das Dreieck in seiner Spalte stehen und dreht sich mit,
+/* Beim Scrollen rollt das Dreieck in seiner Spalte nach unten bis zum Seitenende,
    der Rest der Kopfzeile verschwindet (Klassen und Winkel aus verzeichnis.js). */
 body > .site-header.is-sticky { position: sticky; top: 0; z-index: 10; pointer-events: none; }
 body.home > .site-header.is-sticky { position: fixed; }
-body > .site-header .index-mark > span { transform-origin: 50% 66.7%; will-change: rotate; }   /* dreht sich um seine Mitte */
-/* Direkt ans Scrollen gekoppelt, ohne JavaScript: 90 Grad je 360 px */
+/* Zwei Drehungen: rotate folgt dem Scrollen, --rest rollt beim Anhalten gerade aus (verzeichnis.js) */
+body > .site-header .index-mark > span {
+  transform-origin: 50% 66.7%;   /* dreht sich um seine Mitte */
+  transform: rotate(var(--rest, 0deg)) scale(var(--grow, 1));
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+  will-change: rotate, transform;
+}
+/* Direkt ans Scrollen gekoppelt: vom Anfang bis zum Ende der Seite um --path nach unten und --turns gedreht */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     body > .site-header .index-mark > span {
       animation: mark-spin auto linear both;
       animation-timeline: scroll(root block);
-      animation-range: 0px 36000px;
+    }
+    body > .site-header.is-sticky .index-mark {
+      animation: mark-walk auto linear both;
+      animation-timeline: scroll(root block);
     }
   }
 }
-@keyframes mark-spin { from { rotate: 0deg; } to { rotate: 9000deg; } }
+@media (prefers-reduced-motion: reduce) { body > .site-header .index-mark > span { transition: none; } }
+@keyframes mark-walk { from { translate: 0 0; } to { translate: 0 var(--path, 0px); } }
+@keyframes mark-spin { from { rotate: 0deg; } to { rotate: var(--turns, 0deg); } }
 .is-sticky .wrap > * { pointer-events: auto; transition: opacity 0.25s, visibility 0.25s; }
+body > .site-header.is-sticky .index-mark { will-change: translate; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1); }
 .is-scrolled .wrap > :not(.index-mark) { opacity: 0; visibility: hidden; }
 body > .site-header.is-scrolled .index-mark::after { display: none; }   /* das Wort läge sonst über dem Inhalt */
 

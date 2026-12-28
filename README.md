@@ -3,7 +3,7 @@
 Website von Gilbert, Usslar und Tomschin. Reines HTML + CSS, kein Build-Schritt.
 JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`) und das Verzeichnis
 (`assets/js/verzeichnis.js`), ohne externe Bibliotheken. Das Verzeichnis ersetzt die Menüleiste: Das Dreieck oben
-links vor „GUT Studio“ öffnet es. Es steht in einer eigenen freien Spalte (`--rail`), bleibt beim Scrollen stehen und dreht sich mit: Das Dreieck wächst, bis es die ganze Seite füllt.
+links vor „GUT Studio“ öffnet es. Es steht in einer eigenen freien Spalte (`--rail`), rollt beim Scrollen darin nach unten und ist am Seitenende unten: Das Dreieck wächst, bis es die ganze Seite füllt.
 Auf der Startseite wandert das große GUT beim Scrollen in die Kopfzeile (`assets/js/start.js`).
 Hell und dunkel: `assets/js/modus.js` folgt der Einstellung des Geräts, Mond bzw. Sonne oben rechts
 schaltet um. Die dunklen Farben stehen oben in `style.css` unter `[data-theme="dark"]`.
@@ -70,7 +70,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=43`, `modus.js?v=6`, `verzeichnis.js?v=9`, (nur Startseite) `start.js?v=2` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=44`, `modus.js?v=6`, `verzeichnis.js?v=10`, (nur Startseite) `start.js?v=2` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

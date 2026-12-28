@@ -17,24 +17,83 @@
   var behind = document.querySelectorAll("body > header, body > main, body > footer");
   var isOpen = false;
   var lastFocus = null;
-  var GROW = 700;       /* Dauer in ms, wie in style.css */
   var grown = 0;
   var mark = document.querySelector("body > .site-header .index-mark > span");
 
-  /* Beim Scrollen bleibt nur das Dreieck stehen und dreht sich mit: eine
-     Drittelumdrehung (dann steht es wieder aufrecht) alle 480 px. Das Drehen macht
-     der Browser selbst (mark-spin in style.css), nur ältere brauchen es von hier. */
+  /* Beim Scrollen wandert das Dreieck in seiner Spalte nach unten und zeigt, wie
+     weit man ist: am Anfang der Seite oben, am Ende unten. Dabei rollt es in ganzen
+     Drittelumdrehungen (etwa alle 480 px eine), steht also oben und unten gerade.
+     Die Bewegung macht der Browser selbst (mark-walk und mark-spin in style.css),
+     nur ältere brauchen sie von hier. Hält man unterwegs an, rollt es in die
+     nächste gerade Stellung aus (rest) und dreht später von dort weiter.     */
   var header = document.querySelector("body > .site-header");
+  var knob = mark.parentNode;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var native = window.CSS && CSS.supports("animation-timeline: scroll()");
-  function angle() { return calm.matches ? 0 : Math.max(0, window.scrollY) / 4; }
-  function follow() {
-    header.classList.toggle("is-scrolled", window.scrollY > 12);
-    if (!native) mark.style.rotate = angle() + "deg";
+  var length = 0, turns = 0, path = 0, rest = 0, lastY = window.scrollY, down = true, pause = 0;
+  var wide = 0, high = 0, tall = 0;
+
+  function part() { return length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0; }
+  function spin() { return part() * turns; }     /* Drehung durch das Scrollen, in Grad */
+  function angle() { return calm.matches ? 0 : spin() + rest; }
+  function setRest(deg) {
+    rest = deg;
+    mark.style.setProperty("--rest", deg.toFixed(2) + "deg");
   }
+
+  function settle() {
+    if (calm.matches) return;
+    var over = ((angle() % 120) + 120) % 120;    /* so weit ist es über die letzte gerade Stellung hinaus */
+    if (over < 0.5 || over > 119.5) return;
+    /* am liebsten in Scrollrichtung weiter, kleine Reste zurück */
+    var forward = down ? over >= 40 : over > 80;
+    setRest(rest + (forward ? 120 - over : -over));
+  }
+
+  function follow() {
+    var y = window.scrollY;
+    if (y !== lastY) down = y > lastY;
+    lastY = y;
+    header.classList.toggle("is-scrolled", y > 12);
+    if (!native && !calm.matches) {
+      mark.style.rotate = spin() + "deg";
+      knob.style.translate = "0 " + part() * path + "px";
+    }
+    clearTimeout(pause);
+    pause = setTimeout(settle, 130);
+  }
+
+  /* Seite wird länger oder kürzer (Lebenslauf, Fenstergröße): neu einteilen, ohne
+     dass das Dreieck springt. Die Browserleiste am Handy zählt nicht.      */
+  function divide() {
+    var w = window.innerWidth, h = root.clientHeight, all = root.scrollHeight;
+    if (w === wide && all === high && Math.abs(h - tall) < 120) return;
+    wide = w; high = all; tall = h;
+    var turned = spin(), walked = part() * path;
+    length = all - h;
+    turns = length > 12 ? Math.max(1, Math.round(length / 480)) * 120 : 0;
+    path = Math.max(0, Math.min(h - 68, length * 1.4));   /* auf kurzen Seiten nicht bis unten, sonst saust es */
+    header.style.setProperty("--turns", turns + "deg");
+    header.style.setProperty("--path", path + "px");
+    turned -= spin();
+    walked -= part() * path;
+    if (!calm.matches && (Math.abs(turned) > 0.1 || Math.abs(walked) > 0.5)) {
+      mark.style.transition = knob.style.transition = "none";
+      setRest(rest + turned);
+      knob.style.transform = "translateY(" + walked + "px)";
+      mark.getBoundingClientRect();
+      mark.style.transition = knob.style.transition = "";
+      knob.style.transform = "";
+    }
+    follow();
+  }
+
   header.classList.add("is-sticky");
+  divide();
   window.addEventListener("scroll", follow, { passive: true });
-  follow();
+  window.addEventListener("resize", divide);
+  window.addEventListener("load", divide);
+  if (window.ResizeObserver) new ResizeObserver(divide).observe(document.body);
 
   /* Wo steht das Dreieck gerade? Gemessen am Knopf drumherum, denn der dreht sich nicht. */
   function place() {
@@ -55,7 +114,7 @@
 
   function measure() {
     var p = place();
-    var turn = (angle() + 60) % 120 - 60;   /* nächste aufrechte Stellung: beim Wachsen dreht es sich gerade */
+    var turn = ((angle() + 60) % 120 + 120) % 120 - 60;   /* nächste aufrechte Stellung: beim Wachsen dreht es sich gerade */
     var W = innerWidth, H = innerHeight, need = 0;
     /* Abstand der Seitenecken zu den drei Kanten: so groß muss der Innenkreis werden */
     [[0, 0], [W, 0], [0, H], [W, H]].forEach(function (c) {
@@ -65,6 +124,12 @@
     index.style.setProperty("--tri", triangle(p, p.w, turn));
     index.style.setProperty("--full", triangle(p, need * 3.4642 + 40, 0));
   }
+
+  /* Fertig gewachsen: erst wenn die Bewegung wirklich durch ist, sonst springt sie */
+  function full() { if (isOpen) index.classList.add("is-full"); }
+  index.addEventListener("transitionend", function (e) {
+    if (e.target === index && e.propertyName === "clip-path") full();
+  });
 
   function toggle(open) {
     if (open === isOpen) return;
@@ -76,7 +141,7 @@
     index.getBoundingClientRect();
     getComputedStyle(index).clipPath;
     index.style.transition = "";
-    if (open) grown = setTimeout(function () { index.classList.add("is-full"); }, GROW + 60);
+    if (open) grown = setTimeout(full, 3000);   /* falls transitionend ausbleibt */
     if (open) lastFocus = document.activeElement;
     index.classList.toggle("is-open", open);
     root.classList.toggle("has-index", open);
