@@ -19,6 +19,7 @@
   var openers = document.querySelectorAll("[data-index-open]");
   var closer = index.querySelector("[data-index-close]");
   var behind = document.querySelectorAll("body > header, body > main, body > footer");
+  var images = document.querySelectorAll("img.bleed");
   var mark = document.createElement("button");
   var queued = false;
   var isOpen = false, fold = 0, foldFrom = 0, foldStart = 0;   // fold: 0 = zu, 1 = auf
@@ -69,6 +70,13 @@
     cy = mix(cy, TOP, fold);
     turn = mix(turn, Math.round(turn / 90) * 90 + 45, fold);
 
+    // Weiß auf Bildern und auf dem aufgeklappten Verzeichnis, sonst in der Farbe der Seite
+    var light = fold * vh > cy;
+    for (var i = 0; i < images.length && !light; i++) {
+      var b = images[i].getBoundingClientRect();
+      light = b.top < cy && b.bottom > cy && b.right > cx;
+    }
+    mark.classList.toggle("is-light", light);
     mark.classList.toggle("is-ghost", inWord);
     mark.style.width = mark.style.height = size + "px";
     mark.style.translate = (cx - size / 2) + "px " + (cy - size / 2) + "px";

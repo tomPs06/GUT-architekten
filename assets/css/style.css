@@ -9,7 +9,8 @@
   /* Farben */
   --bg: #ffffff;
   --fg: #111111;
-  --muted: #8a8a8a;
+  --accent: #d92a1c;    /* die eine Farbe: alles, was man anklicken kann (Rot aus „Reflektor“) */
+  --muted: #767676;
   --line: #e6e6e6;
   --placeholder: #efefef;
   --stage: #f1f1f0;     /* Hintergrund hinter den Portfolio-Seiten */
@@ -82,12 +83,13 @@ main { flex: 1; }
 }
 .wordmark { font-weight: 700; letter-spacing: -0.01em; }
 .here { margin-right: auto; color: var(--muted); }
-a.here:hover { color: var(--fg); }
+a.here:hover { color: var(--accent); }
+.index-link { color: var(--accent); }
 .index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* --- Verzeichnis ---------------------------------------------------------
    Klappt von oben über die ganze Seite auf (plus.js): links die Bereiche in
-   großer Schrift, rechts ihr Inhalt, dazwischen nur schwarze Linien.      */
+   großer Schrift, rechts ihr Inhalt. Weiß auf der einen Farbe.            */
 .index {
   position: fixed;
   inset: 0;
@@ -96,7 +98,8 @@ a.here:hover { color: var(--fg); }
   flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--bg);
+  background: var(--accent);
+  color: #fff;
   visibility: hidden;
   clip-path: inset(0 0 100% 0);
   transition: clip-path 0.52s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.52s;
@@ -120,7 +123,7 @@ a.here:hover { color: var(--fg); }
   gap: 4px var(--gap);
   flex: 1;
   padding: 14px 0 28px;
-  border-top: 1px solid var(--fg);
+  border-top: 1px solid currentColor;
 }
 .index-main {
   justify-self: start;
@@ -132,19 +135,18 @@ a.here:hover { color: var(--fg); }
 }
 .index-sub { padding-top: 0.3em; font-size: var(--text-l); line-height: 1.35; }
 .index-sub li { display: flex; justify-content: space-between; gap: var(--gap); }
-.index-sub span { color: var(--muted); }
 .index-main:hover,
-.index-main[aria-current="page"] { color: var(--muted); }
+.index-main[aria-current="page"] { opacity: 0.55; }
 .index-sub a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .index-legal {
   display: flex;
   gap: 20px;
   padding-top: 14px;
-  border-top: 1px solid var(--fg);
-  font-size: var(--text-xs);
-  color: var(--muted);
+  border-top: 1px solid currentColor;
+  font-size: var(--text-s);
 }
-.index-legal a:hover { color: var(--fg); }
+.index .index-link { color: inherit; }
+.index-legal a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
   .index-row { grid-template-columns: 1fr; flex: none; padding: 12px 0 22px; }
   .index-sub { padding-top: 0; }
@@ -181,11 +183,11 @@ a.here:hover { color: var(--fg); }
   padding: 0;
   border: 0;
   background-color: transparent;
-  color: #fff;                       /* weiß + Differenz = schwarz auf Weiß, weiß auf dunklen Bildern */
-  mix-blend-mode: difference;
+  color: var(--accent);
   cursor: pointer;
   transition: rotate 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
+.plus-mark.is-light { color: #fff; }      /* auf Bildern und im Verzeichnis */
 .plus-mark::after { content: ""; position: absolute; inset: -14px; }   /* größere Klickfläche */
 .plus-mark.is-ghost { background-image: none; }                        /* liegt unsichtbar über dem Plus in „GUT+“ */
 .plus-mark.is-ghost::after { inset: 0; }
@@ -243,7 +245,7 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 
 /* Das Plus sitzt klein auf der Grundlinie, wo ein Punkt stünde: Es erscheint
    auch als Punkt und klappt dann zum Plus auf.                             */
-.hero-plus { flex: none; width: 0.24em; height: 0.24em; margin: 0 0 0.051em 0.064em; }
+.hero-plus { flex: none; color: var(--accent); width: 0.24em; height: 0.24em; margin: 0 0 0.051em 0.064em; }
 .hero-plus > span { position: relative; display: block; height: 100%; animation: plus-lift 1.3s 0.3s both; }
 .hero-plus > span::before,
 .hero-plus > span::after { content: ""; position: absolute; background: currentColor; }
@@ -284,8 +286,6 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 .label {
   display: block;
   font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -293,8 +293,14 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 .wrap.prose { max-width: var(--max); }
 .wrap.prose > * { max-width: 38em; }
 .prose p + p { margin-top: 1em; }
-.prose a { border-bottom: 1px solid var(--line); }
-.prose a:hover { border-color: var(--fg); }
+.prose a,
+.contact a,
+.tc .cv a,
+.site-footer a { color: var(--accent); text-decoration: none; }
+.prose a:hover,
+.contact a:hover,
+.tc .cv a:hover,
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .prose h2 { font-size: var(--text-m); font-weight: 600; margin: 2em 0 0.5em; }
 
 .section { padding-top: var(--section); }
@@ -328,7 +334,7 @@ main > .section:first-child { padding-top: 0; }
   gap: var(--gap);
   padding-top: 20px;
 }
-.project-card:hover .title { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.project-card:hover .title { color: var(--accent); }
 
 /* Zwei Spalten: links Angaben, rechts Text */
 .project-body {
@@ -357,16 +363,11 @@ main > .section:first-child { padding-top: 0; }
 
 .statement { max-width: 12em; text-wrap: balance; }
 
-/* --- Büro: Kontakt -------------------------------------------------------- */
-.rows > * { padding: 12px 0 20px; border-top: 1px solid var(--fg); }
-.rows a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
 /* --- Team ---------------------------------------------------------------- */
 .member-meta { font-size: var(--text-s); color: var(--muted); margin-top: -8px; }
 
 .contact { display: grid; gap: 10px; }
 .contact dd { font-size: var(--text-s); overflow-wrap: anywhere; }
-.contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .member-cv { display: grid; gap: 44px; min-width: 0; }
 .cv-block h3 { padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
@@ -395,9 +396,8 @@ main > .section:first-child { padding-top: 0; }
   gap: 6px;
   list-style: none;
   cursor: pointer;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   transition: color 0.15s;
+  color: var(--accent);
 }
 .skill-cert summary::-webkit-details-marker { display: none; }
 .skill-cert summary::after { content: ""; --bar: 2px; width: 8px; height: 8px; }
@@ -565,8 +565,6 @@ main > .section:first-child { padding-top: 0; }
   padding: 0;
   background: none;
   font: inherit;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
   cursor: pointer;
 }
@@ -595,8 +593,6 @@ main > .section:first-child { padding-top: 0; }
   right: 9%;
   bottom: 13%;
   font-size: clamp(10px, 1.5vw, 16px);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 /* Eine Seite auf einmal (Handy hochkant) */
@@ -687,9 +683,7 @@ main > .section:first-child { padding-top: 0; }
   background: none;
   font: inherit;
   font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
   cursor: pointer;
   transition: color 0.15s;
 }
@@ -781,8 +775,6 @@ main > .section:first-child { padding-top: 0; }
   display: block;
   margin-top: 10px;
   font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
   transition: color 0.15s;
 }
@@ -820,8 +812,6 @@ html.pf-open { overflow: hidden; }
   background: none;
   font: inherit;
   font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
@@ -841,19 +831,18 @@ html.pf-open { overflow: hidden; }
 }
 
 /* --- Footer -------------------------------------------------------------- */
-.site-footer { border-top: 1px solid var(--fg); margin-top: var(--section); }
+/* Kontakt, Instagram und Rechtliches stehen auf jeder Seite unten in Spalten */
+.site-footer { margin-top: var(--section); }
 .site-footer .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px var(--gap);
-  padding-top: 20px;
-  padding-bottom: 28px;
-  font-size: var(--text-xs);
-  color: var(--muted);
+  display: grid;
+  grid-template-columns: 1.4fr 1.4fr 1fr 1fr;
+  gap: 28px var(--gap);
+  padding-bottom: 32px;
+  font-size: var(--text-s);
 }
-.site-footer nav { display: flex; gap: 20px; }
-.site-footer a:hover { color: var(--fg); }
+.site-footer h2 { font-size: inherit; font-weight: 700; }
+@media (max-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .site-footer .wrap > :nth-child(-n+2) { grid-column: 1 / -1; } }
 
 /* --- Hilfsklassen -------------------------------------------------------- */
 .mt-s { margin-top: 16px; }

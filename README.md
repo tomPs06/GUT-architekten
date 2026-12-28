@@ -14,9 +14,9 @@ Die Dateien lassen sich direkt bei jedem Hoster hochladen (z. B. GitHub Pages od
 ```
 index.html            Startseite
 projekte.html         Übersicht aller Projekte
-buero.html            Haltung und Kontakt
+buero.html            Haltung
 team.html             Personen, Lebensläufe, Portfolios
-kontakt.html          Nur Weiterleitung (Kontakt steht jetzt in buero.html)
+kontakt.html          Nur Weiterleitung (Kontakt steht jetzt im Fuß jeder Seite)
 impressum.html        Impressum und darunter die Datenschutzerklärung
 projekte/
   vorlage.html        Vorlage für eine Projektseite
@@ -26,6 +26,8 @@ assets/
   img/favicon.svg     Browser-Icon
   img/projekte/       Projektbilder, ein Unterordner je Projekt
 ```
+
+Es gibt genau **eine Farbe** (`--accent` oben in `style.css`). Sie markiert alles, was man anklicken kann.
 
 ## Neues Projekt anlegen
 
@@ -64,7 +66,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=17`, `plus.js?v=2` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=18`, `plus.js?v=3` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 
