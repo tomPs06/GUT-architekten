@@ -65,7 +65,7 @@
 
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", queue);
-  window.addEventListener("load", queue);
+  window.addEventListener("load", draw);
   // Seitenhöhe ändert sich, z. B. beim Aufklappen der Lebensläufe
   if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
   draw();

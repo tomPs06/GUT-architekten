@@ -221,6 +221,9 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 
 .section { padding-top: var(--section); }
 .section:last-child { padding-bottom: var(--section); }
+/* Unterseiten beginnen dicht unter dem Menü, damit der Inhalt sofort zu sehen ist */
+main > .section:first-child,
+.project-hero { padding-top: clamp(20px, 2.2vw, 32px); }
 
 /* --- Bild-Platzhalter ----------------------------------------------------
    Ein <div class="ph"> steht für ein Bild, das noch fehlt.
@@ -234,31 +237,30 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 .ph--tall { aspect-ratio: 3 / 4; }
 .ph--square { aspect-ratio: 1 / 1; }
 
-/* --- Projekt-Raster (Startseite) ---------------------------------------- */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: calc(var(--gap) * 2) var(--gap);
+/* --- Projekte (Übersicht) ------------------------------------------------ */
+.projects { display: grid; gap: var(--section); margin-top: 20px; }
+.project-card { display: block; }
+.project-card img,
+.project-hero img { width: 100%; object-fit: cover; }
+@media (min-width: 761px) {
+  /* Bild so hoch, dass auf dem Laptop der Titel darunter noch zu sehen ist */
+  .project-card img { height: calc(100svh - 215px); min-height: 320px; max-height: calc((100vw - 2 * var(--gutter)) / 1.5); }
+  .project-hero img { height: calc(100svh - 205px); min-height: 320px; max-height: calc((100vw - 2 * var(--gutter)) / 1.5); }
 }
-@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
-
-.card img,
-.card .ph {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: opacity 0.2s;
+.project-card-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--gap);
+  margin-top: 14px;
+  font-size: var(--text-l);
+  line-height: 1.35;
 }
-.card:hover img,
-.card:hover .ph { opacity: 0.85; }
-.card h3 {
-  font-size: var(--text-m);
-  font-weight: 400;
-  margin-top: 12px;
-}
-.card .label { margin-top: 2px; }
+.project-card-year { font-size: var(--text-s); color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 14px 32px; }
 
 /* --- Projektseite -------------------------------------------------------- */
+.gallery img { width: 100%; }
 .project-head h1 {
   font-size: var(--text-xl);
   font-weight: 400;
@@ -272,7 +274,7 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
   gap: var(--gap);
   align-items: start;
 }
-@media (max-width: 760px) { .project-body { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .project-body { grid-template-columns: 1fr; gap: 32px; } }
 
 .meta { display: grid; gap: 14px; }
 @media (min-width: 761px) { .meta { position: sticky; top: 24px; } }
@@ -699,6 +701,12 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 }
 .tc-photo .portrait { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .tc-head { scroll-margin-top: 32px; }
+@media (min-width: 761px) {
+  /* Foto, Name und Studium passen auf dem Laptop zusammen ins Fenster */
+  .team-grid.mt-m { margin-top: 16px; }
+  .tc-photo .portrait { max-height: max(260px, calc(100svh - 225px)); object-position: 50% 35%; }
+  .tc-head { margin-top: -14px; }
+}
 
 /* Plus unten rechts im Foto: öffnet den Lebenslauf */
 .photo { position: relative; }

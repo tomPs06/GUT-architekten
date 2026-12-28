@@ -11,12 +11,14 @@ Die Dateien lassen sich direkt bei jedem Hoster hochladen (z. B. GitHub Pages od
 ## Struktur
 
 ```
-index.html            Startseite (Projekt-Raster vorerst entfernt, siehe Git-Verlauf)
+index.html            Startseite
+projekte.html         Übersicht aller Projekte
 buero.html            Über uns / Team
 kontakt.html          Kontakt
 impressum.html        Impressum und darunter die Datenschutzerklärung
 projekte/
   vorlage.html        Vorlage für eine Projektseite
+  reflektor.html      Projekt „Reflektor“
 assets/
   css/style.css       Das komplette Design – Farben, Schrift, Abstände oben als Variablen
   img/favicon.svg     Browser-Icon
@@ -29,7 +31,9 @@ assets/
 2. Bilder nach `assets/img/projekte/hanghaus-binz/` legen.
 3. In der neuen Datei Titel, Metadaten und Text ersetzen; jede `<div class="ph …"></div>` durch
    `<img src="../assets/img/projekte/hanghaus-binz/01.jpg" alt="Beschreibung">` ersetzen.
-4. In `index.html` eine neue `<li class="card">` anlegen, die auf die Datei verlinkt.
+4. In `projekte.html` ein neues `<li>` nach dem Muster der vorhandenen anlegen.
+5. Große Originalfotos nicht in dieses Projekt legen (das Repository ist öffentlich), nur die
+   verkleinerten JPGs: `01.jpg` (2400 px) und `01-klein.jpg` (1000 px fürs Handy).
 
 ## Team und Portfolios
 
