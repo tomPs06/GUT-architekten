@@ -194,20 +194,17 @@ body.home > .site-header .index-mark::after { animation: mark-hint 3.6s 2.4s cub
   grid-template-columns: 1.6fr 1fr;
   gap: 4px var(--gap);
   flex: 1;
-  padding: 14px 0;
+  padding: 14px 0 28px;
   border-top: 1px solid currentColor;
 }
 .index-main {
   justify-self: start;
   align-self: start;
-  font-size: clamp(2.6rem, min(8.6vw, 15.5svh), 10rem);
+  font-size: clamp(3rem, min(11vw, 19svh), 9.5rem);
   font-weight: 700;
   line-height: 0.92;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+  letter-spacing: -0.045em;
 }
-/* Klein darunter, wohin es wirklich geht: Projekte, Büro, Team */
-.index-main small { display: block; margin-top: 0.35em; font-size: var(--text-l); font-weight: 400; line-height: 1.35; letter-spacing: 0; }
 .index-sub { padding-top: 0.3em; font-size: var(--text-l); line-height: 1.35; }
 .index-sub li { display: flex; justify-content: space-between; gap: var(--gap); }
 .index-main:hover,
