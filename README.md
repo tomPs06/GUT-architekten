@@ -35,7 +35,7 @@ Es gibt genau **eine Farbe** (`--accent` oben in `style.css`). Sie markiert alle
 2. Bilder nach `assets/img/projekte/hanghaus-binz/` legen.
 3. In der neuen Datei Titel, Metadaten und Text ersetzen; jede `<div class="ph …"></div>` durch
    `<img src="../assets/img/projekte/hanghaus-binz/01.jpg" alt="Beschreibung">` ersetzen.
-4. In `projekte.html` ein neues `<li>` (quadratische Kachel, schneidet das Bild selbst zu) nach dem Muster der vorhandenen anlegen und das Projekt im
+4. In `projekte.html` ein neues `<li>` (quadratische Kachel, wird automatisch hell schwarz-weiß; dunkle Fotos mit `--light` über 1 aufhellen) nach dem Muster der vorhandenen anlegen und das Projekt im
    Verzeichnis (`<nav class="index">`, steht am Ende **jeder** Seite gleich) eintragen.
    Die neuesten Projekte, höchstens drei, stehen auch auf der Startseite.
 5. Hochformatige Bilder: statt `bleed` die geteilte Ansicht `split` nehmen, siehe `projekte/carabiner.html`.
@@ -67,7 +67,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=27`, `verzeichnis.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=28`, `verzeichnis.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

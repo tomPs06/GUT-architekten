@@ -305,13 +305,22 @@ main > .section:first-child { padding-top: 0; }
 /* Übersicht: kleine quadratische Kacheln, am Desktop drei, am Handy zwei je Reihe */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); }
 .project-card { display: block; }
-.project-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); transition: filter 0.45s ease; }
+/* Kacheln in hellem Schwarz-Weiß: Foto in Graustufen über einem Mittelgrau,
+   dadurch gibt es kein Schwarz und alle Bilder wirken verwandt. --light gleicht
+   einzelne Fotos an (über 1 = heller). In Farbe erst auf der Projektseite.  */
+.project-thumb { display: block; aspect-ratio: 1; overflow: hidden; isolation: isolate; background: #858585; }
+.project-thumb img {
+  display: block;
+  width: calc(100% + 1px);
+  max-width: none;
+  height: calc(100% + 1px);
+  object-fit: cover;
+  filter: grayscale(1) brightness(var(--light, 1));
+  mix-blend-mode: screen;
+}
 .project-card .title { display: block; margin-top: 14px; font-size: var(--text-l); line-height: 1.1; letter-spacing: -0.03em; }
 .project-card .year { display: block; margin-top: 6px; font-size: var(--text-s); color: var(--muted); }
-/* Erst schwarz-weiß, in Farbe beim Drüberfahren, Antippen oder per Tastatur */
-.project-card:active img,
-.project-card:focus-visible img { filter: none; }
-@media (hover: hover) { .project-card:hover img { filter: none; } }
+@media (hover: hover) { .project-card:hover .title { color: var(--accent); } }
 @media (max-width: 760px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } }
 .project-line {
   display: flex;
