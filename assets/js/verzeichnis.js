@@ -73,6 +73,7 @@
     length = all - h;
     turns = length > 12 ? Math.max(1, Math.round(length / 480)) * 120 : 0;
     path = Math.max(0, Math.min(h - 68, length * 1.4));   /* auf kurzen Seiten nicht bis unten, sonst saust es */
+    if (document.body.classList.contains("home")) path = 0;   /* Startseite: bleibt oben neben „GUT Studio“ */
     header.style.setProperty("--turns", turns + "deg");
     header.style.setProperty("--path", path + "px");
     turned -= spin();
