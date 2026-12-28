@@ -39,8 +39,8 @@
     set(mode);
   }
   /* Der Knopf zeigt, wohin er wechselt: Sonne = hell, Mond = dunkel */
-  var SUN = '<circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2M4.6 4.6l2.2 2.2M17.2 17.2l2.2 2.2M4.6 19.4l2.2-2.2M17.2 6.8l2.2-2.2" fill="none" stroke="currentColor" stroke-width="2"/>';
-  var MOON = '<path d="M21.5 14.6A10 10 0 1 1 9.4 2.5a8 8 0 0 0 12.1 12.1Z" fill="currentColor"/>';
+  var SUN = '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.8M12 19.7v2.8M1.5 12h2.8M19.7 12h2.8M4.6 4.6l2 2M17.4 17.4l2 2M4.6 19.4l2-2M17.4 6.6l2-2"/>';
+  var MOON = '<path d="M21 14.3A9.3 9.3 0 1 1 9.7 3a7.6 7.6 0 0 0 11.3 11.3Z"/>';
   function label() {
     if (!button) return;
     var text = isDark() ? "Hell anzeigen" : "Dunkel anzeigen";

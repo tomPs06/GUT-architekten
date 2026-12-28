@@ -171,7 +171,7 @@ body.home > .site-header.is-sticky { position: fixed; }
   cursor: pointer;
   transition: color 0.15s;
 }
-.mode svg { display: block; width: 18px; height: 18px; }
+.mode svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .mode:hover { color: var(--fg); }
 .mode:focus-visible { outline: 1px solid currentColor; outline-offset: -6px; }
 .index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
