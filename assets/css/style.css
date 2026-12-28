@@ -302,8 +302,14 @@ main > .section:first-child { padding-top: 0; }
    .bleed ist so hoch, dass der Titel auf dem Laptop noch zu sehen ist.    */
 .bleed { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 @media (min-width: 761px) { .bleed--title { aspect-ratio: auto; height: calc(100svh - 68px - 20px - var(--text-xl) - 28px); min-height: 320px; } }
-.projects { display: grid; gap: var(--section); }
+/* Übersicht: kleine quadratische Kacheln, am Desktop drei, am Handy zwei je Reihe */
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); }
 .project-card { display: block; }
+.project-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transition: opacity 0.2s; }
+.project-card .title { display: block; margin-top: 14px; font-size: var(--text-l); line-height: 1.1; letter-spacing: -0.03em; }
+.project-card .year { display: block; margin-top: 6px; font-size: var(--text-s); color: var(--muted); }
+@media (hover: hover) { .project-card:hover img { opacity: 0.85; } }
+@media (max-width: 760px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } }
 .project-line {
   display: flex;
   justify-content: space-between;
@@ -324,12 +330,10 @@ main > .section:first-child { padding-top: 0; }
   gap: 32px;
   padding: 0 var(--gutter) 28px;
 }
-.project-card:hover .split .title { color: var(--accent); }
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; }
   .split img { height: auto; min-height: 0; aspect-ratio: 1; }
   .split-text { padding-top: 20px; }
-  .project-card .split-text { flex-direction: row; align-items: baseline; padding-bottom: 0; }
 }
 
 /* Zwei Spalten: links Angaben, rechts Text */
