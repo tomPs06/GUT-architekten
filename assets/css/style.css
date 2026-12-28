@@ -342,7 +342,7 @@ main > .section:first-child { padding-top: 0; }
   gap: 32px;
   padding: 0 var(--gutter) 28px;
 }
-.split-info { display: grid; gap: 28px; }
+.split .facts { margin-top: 16px; }
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; }
   .split img { height: auto; min-height: 0; aspect-ratio: 1; }
@@ -358,8 +358,8 @@ main > .section:first-child { padding-top: 0; }
 }
 @media (max-width: 760px) { .project-body { grid-template-columns: 1fr; gap: 32px; } }
 
-.meta { display: grid; gap: 14px; }
-.meta dd { font-size: var(--text-s); }
+/* Angaben zum Projekt: wenige Zeilen ohne Überschriften */
+.facts { font-size: var(--text-s); line-height: 1.5; }
 
 .gallery { display: grid; gap: var(--gap); }
 .gallery--2 { grid-template-columns: repeat(2, 1fr); }
