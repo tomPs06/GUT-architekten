@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GUT STUDIO</title>
   <meta name="description" content="GUT STUDIO – Gilbert, Usslar, Tomschin. Projekte aus Architektur und Design.">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
 </head>
 <body class="home">
 
@@ -22,22 +22,23 @@
   </header>
 
   <main>
-    <!-- Einstieg: GUT. über die ganze Breite des ersten Bildschirms -->
+    <!-- Einstieg: GUT+ über die ganze Breite des ersten Bildschirms.
+         Das Plus löst sich beim Scrollen und läuft am Rand mit (plus.js). -->
     <section class="wrap hero">
       <h1 class="hero-word" aria-label="GUT Studio">
-        <span class="hero-mask" aria-hidden="true"><span>G</span></span><span class="hero-mask" aria-hidden="true"><span>U</span></span><span class="hero-mask" aria-hidden="true"><span>T</span></span><span class="hero-mask" aria-hidden="true"><span>.</span></span>
+        <span class="hero-mask" aria-hidden="true"><span>G</span></span><span class="hero-mask" aria-hidden="true"><span><span class="hero-flip">U</span></span></span><span class="hero-mask" aria-hidden="true"><span>T</span></span><span class="hero-plus" aria-hidden="true"><span></span></span>
       </h1>
     </section>
 
     <section class="wrap section">
       <p class="lead">
-        GUT Studio – Gilbert, Usslar, Tomschin.
+        GUT Studio: Gilbert + Usslar + Tomschin.
         Gemeinsame Projekte aus Architektur und Design.
       </p>
     </section>
 
     <section class="wrap section">
-      <a class="back" href="team.html">Team und Portfolios →</a>
+      <a class="back" href="team.html">Team und Portfolios</a>
     </section>
   </main>
 
@@ -51,5 +52,6 @@
     </div>
   </footer>
 
+  <script src="assets/js/plus.js?v=1" defer></script>
 </body>
 </html>

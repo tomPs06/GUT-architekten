@@ -95,9 +95,42 @@ main { flex: 1; }
 .nav a:hover,
 .nav a[aria-current="page"] { color: var(--fg); }
 
-/* --- Startseite: großes GUT. --------------------------------------------
-   Füllt die Breite des Inhaltsbereichs; der Teiler (2.21) entspricht der
-   Laufweite von „GUT.“ in Helvetica Bold mit enger Spationierung.        */
+/* --- Das Plus ------------------------------------------------------------
+   Zeichen der Seite: groß in „GUT+“, klein am rechten Rand (plus.js) und
+   an allem, was sich öffnen und schließen lässt. Immer aus zwei Balken in
+   der Textfarbe; --bar ist die Balkenstärke, --v die Höhe des senkrechten
+   Balkens (0 = Minus).                                                    */
+.plus-mark,
+.back::before,
+.photo-plus::before,
+.cv-toggle-icon,
+.skill-cert summary::after,
+.pf-close::after {
+  --bar: 2px;
+  --v: 100%;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% var(--bar) no-repeat,
+    linear-gradient(currentColor, currentColor) center / var(--bar) var(--v) no-repeat;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1), background-size 0.3s ease;
+}
+.plus-mark {
+  --bar: 28.4%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  color: var(--fg);
+  pointer-events: none;
+  transition: none;
+}
+
+/* --- Startseite: großes GUT+ --------------------------------------------
+   Füllt die Breite des Inhaltsbereichs; der Teiler entspricht der Laufweite
+   von „GUT“ in Helvetica Bold plus dem kleinen Pluszeichen (0.24em).
+   Das U steht kopf – ein Torbogen.                                        */
 .hero {
   display: flex;
   align-items: flex-end;
@@ -108,7 +141,7 @@ main { flex: 1; }
 }
 
 /* Startseite: Kopfzeile liegt über dem Einstieg und erscheint erst,
-   wenn GUT. steht – vorher nur Weiß und das Wort.                        */
+   wenn GUT+ steht – vorher nur Weiß und das Wort.                        */
 body.home .site-header {
   position: absolute;
   top: 0;
@@ -118,28 +151,51 @@ body.home .site-header {
 }
 body.home .site-header,
 body.home main > section:not(.hero),
-body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
+body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
 .hero-word {
+  display: flex;
+  align-items: flex-end;
   margin: 0;
-  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.21);
+  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.28);
   font-weight: 700;
   line-height: 0.78;
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
 @media (max-width: 600px) {
-  /* Handy hochkant: GUT. in die Mitte statt an den unteren Rand */
+  /* Handy hochkant: GUT+ in die Mitte statt an den unteren Rand */
   .hero { align-items: center; padding-bottom: 0; }
 }
 .hero-mask { display: inline-block; overflow: hidden; padding-bottom: 0.04em; vertical-align: bottom; }
 .hero-mask > span { display: inline-block; animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 .hero-mask:nth-child(2) > span { animation-delay: 0.08s; }
 .hero-mask:nth-child(3) > span { animation-delay: 0.16s; }
-.hero-mask:nth-child(4) > span { animation-delay: 0.32s; }
 @keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }
+
+/* Gespiegelt um die Mitte der Versalhöhe, damit es auf der Grundlinie steht */
+.hero-flip { display: inline-block; transform: scaleY(-1); transform-origin: 50% 0.412em; }
+
+/* Das Plus sitzt klein auf der Grundlinie, wo ein Punkt stünde: Es erscheint
+   auch als Punkt und klappt dann zum Plus auf.                             */
+.hero-plus { flex: none; width: 0.24em; height: 0.24em; margin: 0 0 0.051em 0.064em; }
+.hero-plus > span { position: relative; display: block; height: 100%; animation: plus-lift 1.3s 0.3s both; }
+.hero-plus > span::before,
+.hero-plus > span::after { content: ""; position: absolute; background: currentColor; }
+.hero-plus > span::before { inset: 35.8% 0; animation: plus-open-x 1.3s 0.3s both; }
+.hero-plus > span::after { inset: 0 35.8%; animation: plus-open-y 1.3s 0.3s both; }
+@keyframes plus-lift {
+  0% { opacity: 0; transform: translateY(35.8%); }
+  15%, 45% { opacity: 1; transform: translateY(35.8%); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+  100% { opacity: 1; transform: rotate(90deg); }
+}
+@keyframes plus-open-x { 0%, 45% { transform: scaleX(0.284); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); } 100% { transform: none; } }
+@keyframes plus-open-y { 0%, 45% { transform: scaleY(0.284); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hero-mask > span,
+  .hero-plus > span,
+  .hero-plus > span::before,
+  .hero-plus > span::after,
   body.home .site-header,
   body.home main > section:not(.hero),
   body.home .site-footer { animation: none; }
@@ -239,7 +295,13 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
   font-size: var(--text-s);
   color: var(--muted);
 }
+.back { display: inline-flex; align-items: center; gap: 10px; }
+.back::before { content: ""; }
 .back:hover { color: var(--fg); }
+.back:hover::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .back::before, .photo-plus::before, .cv-toggle-icon, .skill-cert summary::after, .pf-close::after { transition: none; }
+}
 
 /* --- Büro / Personen ----------------------------------------------------- */
 .people {
@@ -339,14 +401,14 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
   transition: color 0.15s;
 }
 .skill-cert summary::-webkit-details-marker { display: none; }
-.skill-cert summary::after { content: "+"; font-size: 1.15em; line-height: 1; }
-.skill-cert[open] summary::after { content: "−"; }
+.skill-cert summary::after { content: ""; --bar: 2px; width: 8px; height: 8px; }
+.skill-cert[open] summary::after { --v: 0%; }
 .skill-cert summary:hover { color: var(--fg); }
 .skill-cert summary:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
 .skill-cert p { margin-top: 4px; }
 .skill-cert[open] p { animation: cv-in 0.35s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 @media (prefers-reduced-motion: reduce) { .skill-cert[open] p { animation: none; } }
-.skills li:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 10px; }
+.skills li:not(:last-child)::after { content: "+"; color: var(--muted); margin: 0 10px; }
 
 /* --- Portfolio-Viewer ------------------------------------------------------
    Quadratische Seiten (21 × 21 cm): Cover allein, danach Doppelseiten.
@@ -612,8 +674,8 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 .tc { min-width: 0; }
 
 /* Lebenslauf zum Ausklappen */
-.team-grid:not(.is-open) .tc-cv { display: none; }
-.team-grid.is-open .tc-cv { animation: cv-in 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.team-grid .tc-cv:not(.is-shown) { display: none; }
+.tc-cv.is-shown { animation: cv-in 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 @keyframes cv-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 .cv-toggle {
   display: flex;
@@ -634,26 +696,35 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
 }
 .cv-toggle:hover { color: var(--fg); }
 .cv-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
-/* Plus, das sich beim Aufklappen zum Minus dreht */
-.cv-toggle-icon { position: relative; width: 11px; height: 11px; }
-.cv-toggle-icon::before,
-.cv-toggle-icon::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 5px;
-  width: 11px;
-  height: 1px;
-  background: currentColor;
-  transition: transform 0.3s ease;
-}
-.cv-toggle-icon::after { transform: rotate(90deg); }
-.cv-toggle[aria-expanded="true"] .cv-toggle-icon::after { transform: rotate(0deg); }
+/* Aus dem Plus wird beim Aufklappen ein Minus */
+.cv-toggle[aria-expanded="true"] .cv-toggle-icon { --v: 0%; }
 @media (prefers-reduced-motion: reduce) {
-  .team-grid.is-open .tc-cv { animation: none; }
-  .cv-toggle-icon::after { transition: none; }
+  .tc-cv.is-shown { animation: none; }
 }
 .tc-photo .portrait { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.tc-head { scroll-margin-top: 32px; }
+
+/* Plus unten rechts im Foto: öffnet den Lebenslauf */
+.photo { position: relative; }
+.photo-plus {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  cursor: pointer;
+}
+.photo-plus::before { content: ""; --bar: 6px; width: 22px; height: 22px; }
+.photo-plus[aria-expanded="true"]::before { --v: 0%; }
+.photo-plus:focus-visible { outline: 2px solid var(--bg); outline-offset: -6px; }
+.photo-plus:hover::before { transform: rotate(90deg); }
+.photo-plus[aria-expanded="true"]:hover::before { transform: none; }
 .tc-head h2 { font-size: var(--text-l); font-weight: 400; line-height: 1.2; }
 .tc-head .member-meta { margin-top: 6px; }
 .tc-block h3.label { padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
@@ -669,7 +740,7 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.3s both; }
   .team-grid.is-open { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; row-gap: 22px; }
   .tc-empty { display: none; }
   .tc-photo:not(:first-child) { margin-top: calc(var(--section) - 22px); padding-top: var(--section); border-top: 1px solid var(--line); }
-  .tc-photo .portrait { max-width: 280px; }
+  .photo { max-width: 280px; }
 }
 
 /* Portfolio: ein Quadrat in Spaltenbreite, darüber Umschalter SoSe/WS */
@@ -751,7 +822,10 @@ html.pf-open { overflow: hidden; }
   cursor: pointer;
   white-space: nowrap;
 }
+.pf-close { display: inline-flex; align-items: center; gap: 8px; }
+.pf-close::after { content: ""; transform: rotate(45deg); }   /* gedrehtes Plus = Schließen */
 .pf-close:hover { color: var(--fg); }
+.pf-close:hover::after { transform: rotate(135deg); }
 .pf-dialog .pv-book { width: min(100%, calc((100vh - 220px) * 2)); }
 .pf-dialog .pv.is-single .pv-book { width: min(100%, calc(100vh - 220px)); }
 @media (max-width: 600px) {

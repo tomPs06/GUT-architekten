@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Team – GUT STUDIO</title>
   <meta name="description" content="Das Team von GUT Studio: Gilbert, Usslar, Tomschin – Kontakt und Lebensläufe.">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
 </head>
 <body>
 
@@ -27,12 +27,16 @@
       <!-- Drei Spalten, eine pro Person. Jede Person hat genau 9 Zellen
            (Foto, Name, Kontakt, Knopf „Lebenslauf“, Ausbildung, Praxis, Wettbewerbe, Kenntnisse, Portfolio),
            damit die Zeilen über alle Spalten auf einer Höhe stehen. Die Lebenslauf-Zellen
-           (tc-cv) sind eingeklappt, bis jemand auf „Lebenslauf“ klickt – dann für alle drei.
+           (tc-cv) sind eingeklappt, bis jemand auf „Lebenslauf“ oder das Plus im Foto klickt:
+           am Desktop für alle drei, auf dem Handy nur für die gewählte Person.
            Fehlt ein Block, steht dort eine leere Zelle (tc-empty tc-cv). -->
       <div class="team-grid mt-m" id="team-grid">
         <!-- ============ Jérôme R. Gilbert ============ -->
         <div class="tc tc-photo" id="gilbert">
-          <img class="portrait" src="assets/img/team/gilbert.jpg?v=4" alt="Porträt Jérôme R. Gilbert" width="800" height="1067">
+          <div class="photo">
+            <img class="portrait" src="assets/img/team/gilbert.jpg?v=4" alt="Porträt Jérôme R. Gilbert" width="800" height="1067">
+            <button type="button" class="photo-plus" data-cv-toggle data-cv-scroll aria-expanded="false" aria-controls="team-grid" aria-label="Lebenslauf von Jérôme R. Gilbert"></button>
+          </div>
         </div>
         <div class="tc tc-head">
           <h2>Jérôme R. Gilbert</h2>
@@ -45,7 +49,7 @@
           </dl>
         </div>
         <div class="tc tc-toggle">
-          <button type="button" class="cv-toggle" aria-expanded="false" aria-controls="team-grid">Lebenslauf <span class="cv-toggle-icon" aria-hidden="true"></span></button>
+          <button type="button" class="cv-toggle" data-cv-toggle aria-expanded="false" aria-controls="team-grid">Lebenslauf <span class="cv-toggle-icon" aria-hidden="true"></span></button>
         </div>
         <section class="tc tc-block tc-cv">
           <h3 class="label">Ausbildung</h3>
@@ -99,7 +103,10 @@
         </section>
         <!-- ============ Jakob von Usslar ============ -->
         <div class="tc tc-photo" id="usslar">
-          <img class="portrait" src="assets/img/team/usslar.jpg?v=6" alt="Porträt Jakob von Usslar" width="800" height="1067">
+          <div class="photo">
+            <img class="portrait" src="assets/img/team/usslar.jpg?v=6" alt="Porträt Jakob von Usslar" width="800" height="1067">
+            <button type="button" class="photo-plus" data-cv-toggle data-cv-scroll aria-expanded="false" aria-controls="team-grid" aria-label="Lebenslauf von Jakob von Usslar"></button>
+          </div>
         </div>
         <div class="tc tc-head">
           <h2>Jakob von Usslar</h2>
@@ -112,7 +119,7 @@
           </dl>
         </div>
         <div class="tc tc-toggle">
-          <button type="button" class="cv-toggle" aria-expanded="false" aria-controls="team-grid">Lebenslauf <span class="cv-toggle-icon" aria-hidden="true"></span></button>
+          <button type="button" class="cv-toggle" data-cv-toggle aria-expanded="false" aria-controls="team-grid">Lebenslauf <span class="cv-toggle-icon" aria-hidden="true"></span></button>
         </div>
         <section class="tc tc-block tc-cv">
           <h3 class="label">Ausbildung</h3>
@@ -155,7 +162,10 @@
         </section>
         <!-- ============ Philipp A. Tomschin ============ -->
         <div class="tc tc-photo" id="tomschin">
-          <img class="portrait" src="assets/img/team/tomschin.jpg?v=4" alt="Porträt Philipp A. Tomschin" width="800" height="1067">
+          <div class="photo">
+            <img class="portrait" src="assets/img/team/tomschin.jpg?v=4" alt="Porträt Philipp A. Tomschin" width="800" height="1067">
+            <button type="button" class="photo-plus" data-cv-toggle data-cv-scroll aria-expanded="false" aria-controls="team-grid" aria-label="Lebenslauf von Philipp A. Tomschin"></button>
+          </div>
         </div>
         <div class="tc tc-head">
           <h2>Philipp A. Tomschin</h2>
@@ -168,7 +178,7 @@
           </dl>
         </div>
         <div class="tc tc-toggle">
-          <button type="button" class="cv-toggle" aria-expanded="false" aria-controls="team-grid">Lebenslauf <span class="cv-toggle-icon" aria-hidden="true"></span></button>
+          <button type="button" class="cv-toggle" data-cv-toggle aria-expanded="false" aria-controls="team-grid">Lebenslauf <span class="cv-toggle-icon" aria-hidden="true"></span></button>
         </div>
         <section class="tc tc-block tc-cv">
           <h3 class="label">Ausbildung</h3>
@@ -233,42 +243,42 @@
   <dialog class="pf-dialog" id="pf-gilbert-sose26" aria-label="Portfolio SoSe 26, Jérôme R. Gilbert">
     <div class="pf-dialog-head">
       <span class="label">Jérôme R. Gilbert · Portfolio SoSe 26</span>
-      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+      <button type="button" class="pf-close" data-pf-close>Schließen</button>
     </div>
     <div class="pv" data-lazy data-title="Portfolio SoSe 26, Jérôme R. Gilbert" data-pages="36" data-base="assets/portfolios/gilbert/sose26/" data-ext="jpg"></div>
   </dialog>
   <dialog class="pf-dialog" id="pf-gilbert-ws2526" aria-label="Portfolio WS 25/26, Jérôme R. Gilbert">
     <div class="pf-dialog-head">
       <span class="label">Jérôme R. Gilbert · Portfolio WS 25/26</span>
-      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+      <button type="button" class="pf-close" data-pf-close>Schließen</button>
     </div>
     <div class="pv" data-lazy data-title="Portfolio WS 25/26, Jérôme R. Gilbert" data-pages="50" data-base="assets/portfolios/gilbert/ws2526/" data-ext="jpg"></div>
   </dialog>
   <dialog class="pf-dialog" id="pf-usslar-sose26" aria-label="Portfolio SoSe 26, Jakob von Usslar">
     <div class="pf-dialog-head">
       <span class="label">Jakob von Usslar · Portfolio SoSe 26</span>
-      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+      <button type="button" class="pf-close" data-pf-close>Schließen</button>
     </div>
     <div class="pv" data-lazy data-title="Portfolio SoSe 26, Jakob von Usslar" data-pages="52" data-base="assets/portfolios/usslar/sose26/" data-ext="jpg"></div>
   </dialog>
   <dialog class="pf-dialog" id="pf-usslar-ws2526" aria-label="Portfolio WS 25/26, Jakob von Usslar">
     <div class="pf-dialog-head">
       <span class="label">Jakob von Usslar · Portfolio WS 25/26</span>
-      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+      <button type="button" class="pf-close" data-pf-close>Schließen</button>
     </div>
     <div class="pv" data-lazy data-title="Portfolio WS 25/26, Jakob von Usslar" data-pages="60" data-base="assets/portfolios/usslar/ws2526/" data-ext="jpg"></div>
   </dialog>
   <dialog class="pf-dialog" id="pf-tomschin-sose26" aria-label="Portfolio SoSe 26, Philipp A. Tomschin">
     <div class="pf-dialog-head">
       <span class="label">Philipp A. Tomschin · Portfolio SoSe 26</span>
-      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+      <button type="button" class="pf-close" data-pf-close>Schließen</button>
     </div>
     <div class="pv" data-lazy data-title="Portfolio SoSe 26, Philipp A. Tomschin" data-pages="32" data-base="assets/portfolios/tomschin/sose26/" data-ext="jpg"></div>
   </dialog>
   <dialog class="pf-dialog" id="pf-tomschin-ws2526" aria-label="Portfolio WS 25/26, Philipp A. Tomschin">
     <div class="pf-dialog-head">
       <span class="label">Philipp A. Tomschin · Portfolio WS 25/26</span>
-      <button type="button" class="pf-close" data-pf-close>Schließen ✕</button>
+      <button type="button" class="pf-close" data-pf-close>Schließen</button>
     </div>
     <div class="pv" data-lazy data-title="Portfolio WS 25/26, Philipp A. Tomschin" data-pages="64" data-base="assets/portfolios/tomschin/ws2526/" data-ext="jpg"></div>
   </dialog>
@@ -283,6 +293,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/portfolio-viewer.js?v=5" defer></script>
+  <script src="assets/js/portfolio-viewer.js?v=6" defer></script>
+  <script src="assets/js/plus.js?v=1" defer></script>
 </body>
 </html>

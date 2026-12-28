@@ -425,18 +425,56 @@
     }
   }
 
-  /* --- Team: Lebensläufe aller drei gemeinsam auf- und zuklappen ---------- */
+  /* --- Team: Lebensläufe auf- und zuklappen -------------------------------
+     Am Desktop alle drei gemeinsam, damit die Spalten bündig bleiben; auf dem
+     Handy (Personen untereinander) nur die gewählte. Knöpfe: [data-cv-toggle],
+     mit data-cv-scroll (Plus im Foto) gleitet die Seite zum Lebenslauf.      */
   function initCvToggle() {
     var grid = document.getElementById("team-grid");
-    var buttons = document.querySelectorAll(".cv-toggle");
-    if (!grid || !buttons.length) return;
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener("click", function () {
-        var open = !grid.classList.contains("is-open");
-        grid.classList.toggle("is-open", open);
-        for (var j = 0; j < buttons.length; j++) buttons[j].setAttribute("aria-expanded", open ? "true" : "false");
-      });
+    if (!grid) return;
+    var stacked = window.matchMedia("(max-width: 760px)");
+    var people = [];
+    // Eine Person = alle Zellen von ihrem Foto bis zum nächsten Foto
+    Array.prototype.forEach.call(grid.children, function (cell) {
+      if (cell.classList.contains("tc-photo")) people.push({ open: false, cells: [] });
+      people[people.length - 1].cells.push(cell);
+    });
+
+    function find(person, selector) {
+      return person.cells.reduce(function (all, cell) {
+        return all.concat(Array.prototype.slice.call(cell.querySelectorAll(selector)));
+      }, []);
     }
+
+    function set(person, open) {
+      person.open = open;
+      person.cells.forEach(function (cell) {
+        if (cell.classList.contains("tc-cv")) cell.classList.toggle("is-shown", open);
+      });
+      find(person, "[data-cv-toggle]").forEach(function (b) { b.setAttribute("aria-expanded", String(open)); });
+    }
+
+    function anyOpen() { return people.some(function (p) { return p.open; }); }
+
+    people.forEach(function (person) {
+      find(person, "[data-cv-toggle]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var open = !person.open;
+          (stacked.matches ? [person] : people).forEach(function (p) { set(p, open); });
+          grid.classList.toggle("is-open", anyOpen());
+          if (open && button.hasAttribute("data-cv-scroll")) {
+            person.cells[1].scrollIntoView({ block: "start" });   // Name, darunter der Lebenslauf
+          }
+        });
+      });
+    });
+
+    // Vom Handy- ins Spaltenlayout gedreht: alle drei angleichen
+    function level() {
+      if (!stacked.matches && anyOpen()) people.forEach(function (p) { set(p, true); });
+    }
+    if (stacked.addEventListener) stacked.addEventListener("change", level);
+    else stacked.addListener(level);
   }
 
   function init() {

@@ -1,7 +1,8 @@
 # GUT STUDIO – Website
 
 Website von Gilbert, Usslar und Tomschin. Reines HTML + CSS, kein Build-Schritt.
-JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`), ohne externe Bibliotheken.
+JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`) und das Plus, das beim
+Scrollen am rechten Rand mitläuft (`assets/js/plus.js`), ohne externe Bibliotheken.
 
 **Arbeitsweise:** Änderungen im Branch `entwicklung` machen und testen. Erst danach in `main`
 übernehmen und pushen, denn `main` ist sofort live auf gut-studio.de.
@@ -32,7 +33,7 @@ assets/
 
 ## Team und Portfolios
 
-`team.html` zeigt die drei Personen als **drei Spalten** nebeneinander (Ausbildung, Praxis, Kenntnisse unter „Lebenslauf“ zum Ausklappen). Jede Person hat genau
+`team.html` zeigt die drei Personen als **drei Spalten** nebeneinander (Ausbildung, Praxis, Kenntnisse unter „Lebenslauf“ oder mit dem Plus im Foto zum Ausklappen). Jede Person hat genau
 9 Zellen in fester Reihenfolge: Foto, Name, Kontakt, Knopf, Ausbildung, Praxis, Wettbewerbe, Kenntnisse, Portfolio.
 So stehen die Zeilen über alle Spalten auf einer Höhe. Fehlt ein Block (z. B. Praxis), steht dort
 `<div class="tc tc-empty" aria-hidden="true"></div>`. Auf dem Handy stehen die Spalten untereinander.
@@ -55,8 +56,8 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=15` und `portfolio-viewer.js?v=5`. Wer `style.css` oder
-`portfolio-viewer.js` ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
+Alle Seiten laden `style.css?v=16`, `plus.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 
 ## Bilder
