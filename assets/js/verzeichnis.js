@@ -21,16 +21,16 @@
   var grown = 0;
   var mark = document.querySelector("body > .site-header .index-mark > span");
 
-  /* Beim Scrollen bleibt nur das Dreieck stehen und dreht sich mit:
-     eine Drittelumdrehung (dann steht es wieder aufrecht) alle 480 px */
+  /* Beim Scrollen bleibt nur das Dreieck stehen und dreht sich mit: eine
+     Drittelumdrehung (dann steht es wieder aufrecht) alle 480 px. Das Drehen macht
+     der Browser selbst (mark-spin in style.css), nur ältere brauchen es von hier. */
   var header = document.querySelector("body > .site-header");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var angle = 0;
+  var native = window.CSS && CSS.supports("animation-timeline: scroll()");
+  function angle() { return calm.matches ? 0 : Math.max(0, window.scrollY) / 4; }
   function follow() {
-    var y = Math.max(0, window.scrollY);
-    header.classList.toggle("is-scrolled", y > 12);
-    angle = calm.matches ? 0 : y / 4;
-    mark.style.rotate = angle + "deg";
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+    if (!native) mark.style.rotate = angle() + "deg";
   }
   header.classList.add("is-sticky");
   window.addEventListener("scroll", follow, { passive: true });
@@ -55,7 +55,7 @@
 
   function measure() {
     var p = place();
-    var turn = (angle + 60) % 120 - 60;   /* nächste aufrechte Stellung: beim Wachsen dreht es sich gerade */
+    var turn = (angle() + 60) % 120 - 60;   /* nächste aufrechte Stellung: beim Wachsen dreht es sich gerade */
     var W = innerWidth, H = innerHeight, need = 0;
     /* Abstand der Seitenecken zu den drei Kanten: so groß muss der Innenkreis werden */
     [[0, 0], [W, 0], [0, H], [W, H]].forEach(function (c) {

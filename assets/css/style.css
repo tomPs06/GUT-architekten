@@ -150,7 +150,18 @@ body.home > .site-header .index-mark::after { animation: mark-hint 3.6s 2.4s cub
    der Rest der Kopfzeile verschwindet (Klassen und Winkel aus verzeichnis.js). */
 body > .site-header.is-sticky { position: sticky; top: 0; z-index: 10; pointer-events: none; }
 body.home > .site-header.is-sticky { position: fixed; }
-body > .site-header .index-mark > span { transform-origin: 50% 66.7%; }   /* dreht sich um seine Mitte */
+body > .site-header .index-mark > span { transform-origin: 50% 66.7%; will-change: rotate; }   /* dreht sich um seine Mitte */
+/* Direkt ans Scrollen gekoppelt, ohne JavaScript: 90 Grad je 360 px */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body > .site-header .index-mark > span {
+      animation: mark-spin auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 36000px;
+    }
+  }
+}
+@keyframes mark-spin { from { rotate: 0deg; } to { rotate: 9000deg; } }
 .is-sticky .wrap > * { pointer-events: auto; transition: opacity 0.25s, visibility 0.25s; }
 .is-scrolled .wrap > :not(.index-mark) { opacity: 0; visibility: hidden; }
 body > .site-header.is-scrolled .index-mark::after { display: none; }   /* das Wort läge sonst über dem Inhalt */
@@ -295,7 +306,7 @@ body.home > .site-header {
 }
 body.home > .site-header,
 body.home > main > section:not(.hero),
-body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
+body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s backwards; }
 @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
 .hero-word {
   display: flex;
@@ -320,6 +331,20 @@ body[data-gut] .hero-word {
   pointer-events: none;
   will-change: transform;
 }
+/* Die Bewegung macht der Browser selbst, start.js misst nur Ziel (--x, --y, --s) und Weg (--way) */
+@supports (animation-timeline: scroll()) {
+  body[data-gut] .hero-word {
+    animation: gut-fly auto linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--way, 100vh);
+  }
+}
+@keyframes gut-fly {
+  from { transform: translate(0px, 0px) scale(1); }
+  to { transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1)); }
+}
+/* Der Rest der Seite füllt mindestens einen Bildschirm: So läuft GUT im Tempo des Fingers nach oben */
+body.home[data-gut] { min-height: calc(200vh - 68px); min-height: calc(100svh + 100lvh - 68px); }
 body[data-gut]:not([data-gut="big"]) .hero-word { opacity: 0; transition: opacity 0.2s; }
 body[data-gut="big"] > .site-header .wordmark { opacity: 0; visibility: hidden; transition: none; }
 body[data-gut="landed"] > .site-header .wrap > * { opacity: 1; visibility: visible; }
@@ -819,9 +844,10 @@ main > .section:first-child { padding-top: 0; }
 /* Dreieck unten rechts im Foto: öffnet den Lebenslauf */
 .photo { position: relative; isolation: isolate; }
 /* Lila-Weiß: Foto in Graustufen, dahinter die Farbe der Seite. Schatten werden
-   lila, Licht bleibt weiß. Folgt automatisch --fill.                      */
+   lila, Licht bleibt weiß. Folgt automatisch --fill. --contrast und --bright stehen
+   je Foto in team.html und gleichen die drei Aufnahmen einander an.       */
 .photo { background: var(--fill); }
-.photo .portrait { filter: grayscale(1); mix-blend-mode: screen; }
+.photo .portrait { filter: grayscale(1) contrast(var(--contrast, 0.65)) brightness(var(--bright, 1.35)); mix-blend-mode: screen; }
 .photo-mark {
   position: absolute;
   z-index: 1;
