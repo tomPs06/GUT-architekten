@@ -14,9 +14,9 @@ Die Dateien lassen sich direkt bei jedem Hoster hochladen (z. B. GitHub Pages od
 ```
 index.html            Startseite
 projekte.html         Übersicht aller Projekte
-buero.html            Haltung
+buero.html            Haltung und Kontakt
 team.html             Personen, Lebensläufe, Portfolios
-kontakt.html          Nur Weiterleitung (Kontakt steht jetzt im Fuß jeder Seite)
+kontakt.html          Nur Weiterleitung (Kontakt steht auf der Büro-Seite)
 impressum.html        Impressum und darunter die Datenschutzerklärung
 projekte/
   vorlage.html        Vorlage für eine Projektseite
@@ -67,7 +67,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=31`, `verzeichnis.js?v=2` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=32`, `verzeichnis.js?v=2` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 
@@ -111,5 +111,4 @@ Regeln, damit nichts kaputtgeht:
 ## Vor dem Veröffentlichen
 
 - Impressum und Datenschutz mit echten Angaben füllen.
-- Mail-Adresse und Instagram auf `kontakt.html` eintragen.
 - Domain: gut-studio.de (bei Strato, DNS zeigt auf GitHub Pages).

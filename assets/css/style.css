@@ -287,8 +287,7 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 .prose p + p { margin-top: 1em; }
 .prose a,
 .contact a,
-.tc .cv a,
-.site-footer a { color: var(--accent); text-decoration: none; }
+.tc .cv a { color: var(--accent); text-decoration: none; }
 .prose a:hover,
 .contact a:hover,
 .tc .cv a:hover,
@@ -869,18 +868,18 @@ html.pf-open { overflow: hidden; }
 }
 
 /* --- Footer -------------------------------------------------------------- */
-/* Kontakt, Instagram und Rechtliches stehen auf jeder Seite unten in Spalten */
+/* Nur das Nötigste, klein und grau. Kontakt steht auf der Büro-Seite. */
 .site-footer { margin-top: var(--section); }
 .site-footer .wrap {
-  display: grid;
-  grid-template-columns: 1.4fr 1.4fr 1fr 1fr;
-  gap: 28px var(--gap);
-  padding-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
   font-size: var(--text-s);
+  color: var(--muted);
 }
-.site-footer h2 { font-size: inherit; font-weight: 700; }
-@media (max-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 420px) { .site-footer .wrap > :nth-child(-n+2) { grid-column: 1 / -1; } }
+.site-footer nav { display: flex; gap: 14px; }
+@media (max-width: 360px) { .site-footer .wrap { flex-direction: column; gap: 4px; } }
 
 /* --- Hilfsklassen -------------------------------------------------------- */
 .mt-s { margin-top: 16px; }
