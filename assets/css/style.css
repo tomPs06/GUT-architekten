@@ -129,8 +129,7 @@ main { flex: 1; }
 
 /* --- Startseite: großes GUT+ --------------------------------------------
    Füllt die Breite des Inhaltsbereichs; der Teiler entspricht der Laufweite
-   von „GUT“ in Helvetica Bold plus dem kleinen Pluszeichen (0.24em).
-   Das U steht kopf – ein Torbogen.                                        */
+   von „GUT“ in Helvetica Bold plus dem kleinen Pluszeichen (0.24em). */
 .hero {
   display: flex;
   align-items: flex-end;
@@ -172,9 +171,6 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 .hero-mask:nth-child(2) > span { animation-delay: 0.08s; }
 .hero-mask:nth-child(3) > span { animation-delay: 0.16s; }
 @keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }
-
-/* Gespiegelt um die Mitte der Versalhöhe, damit es auf der Grundlinie steht */
-.hero-flip { display: inline-block; transform: scaleY(-1); transform-origin: 50% 0.412em; }
 
 /* Das Plus sitzt klein auf der Grundlinie, wo ein Punkt stünde: Es erscheint
    auch als Punkt und klappt dann zum Plus auf.                             */
