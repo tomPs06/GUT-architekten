@@ -2,7 +2,7 @@
    GUT STUDIO – Verzeichnis
    Das Dreieck ist der Knopf und die Fläche zugleich: Beim Öffnen wächst es über
    die ganze Seite, beim Schließen zieht es sich an seinen Platz zurück.
-   Geöffnet wird über „Verzeichnis“ oder das lila Dach neben „GUT“, geschlossen
+   Geöffnet wird über „Verzeichnis“ oder das Dreieck neben „GUT“, geschlossen
    über „Schließen“ oder die Esc-Taste.
    Ohne JavaScript öffnet der Link dieselbe Liste (:target in style.css).
    ========================================================================== */
@@ -19,10 +19,10 @@
   var lastFocus = null;
   var GROW = 700;       /* Dauer in ms, wie in style.css */
   var grown = 0;
-  var mark = document.querySelector(".hero-mark .roof");
+  var mark = document.querySelector(".hero-mark");
   var link = document.querySelector("body > .site-header .index-link");
 
-  /* Wo steht das Dreieck gerade? Auf der Startseite das Dach neben GUT,
+  /* Wo steht das Dreieck gerade? Auf der Startseite das große neben GUT,
      solange es zu sehen ist, sonst das kleine neben „Verzeichnis“. */
   function place() {
     var r = mark && mark.getBoundingClientRect();
