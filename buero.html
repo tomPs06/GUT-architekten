@@ -6,31 +6,27 @@
   <title>Büro – GUT STUDIO</title>
   <meta name="description" content="Über GUT Studio – Gilbert, Usslar, Tomschin.">
   <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap">
       <a class="wordmark" href="index.html">GUT Studio</a>
-      <nav class="nav" aria-label="Hauptnavigation">
-        <a href="projekte.html">Projekte</a>
-        <a href="buero.html" aria-current="page">Büro</a>
-        <a href="team.html">Team</a>
-        <a href="kontakt.html">Kontakt</a>
-      </nav>
+      <span class="here">Büro</span>
+      <a class="index-link" href="#verzeichnis" data-index-open>Verzeichnis</a>
     </div>
   </header>
 
   <main>
-    <section class="wrap section">
-      <p class="lead">
-        GUT Studio sind Jérôme R. Gilbert, Jakob von Usslar und Philipp A. Tomschin.
-        Uns verbindet eine Frage. Wie muss ein Gebäude sein, damit es bleibt?
-      </p>
+    <h1 class="visually-hidden">Büro</h1>
+    <section class="wrap" id="haltung">
+      <p class="title statement">Wie muss ein Gebäude sein, damit es bleibt?</p>
     </section>
 
-    <section class="wrap prose mt-m">
+    <section class="wrap section project-body">
+      <p class="lead">GUT Studio sind Jérôme R. Gilbert, Jakob von Usslar und Philipp A. Tomschin. Uns verbindet diese Frage.</p>
+      <div class="prose">
       <p>Wir glauben an Architektur, die langsam entsteht. An Räume, die aus ihrem Ort
         heraus wachsen, aus dem Licht, das dort fällt, und aus den Materialien, die schon
         da sind. Holz, Stein, Lehm, Ziegel. Dinge, die altern dürfen und dabei schöner werden.</p>
@@ -43,10 +39,17 @@
         fünfzig Jahren noch gebraucht und gemocht wird.</p>
       <p>Wir zeichnen, bauen Modelle, verwerfen und beginnen neu. Wir suchen nicht das
         Spektakuläre, sondern das Richtige.</p>
+      </div>
     </section>
 
-    <section class="wrap section">
-      <a class="back" href="team.html">Zum Team</a>
+    <section class="wrap section project-body" id="kontakt">
+      <h2 class="lead">Kontakt</h2>
+      <div class="rows">
+        <p>Atelier an der Hochschule Wismar<br>Philipp-Müller-Straße 14<br>23966 Wismar</p>
+        <p>Jérôme R. Gilbert<br><a href="mailto:j.gilbert@stud.hs-wismar.de">j.gilbert@stud.hs-wismar.de</a></p>
+        <p>Jakob von Usslar<br><a href="mailto:j.usslar@stud.hs-wismar.de">j.usslar@stud.hs-wismar.de</a></p>
+        <p>Philipp A. Tomschin<br><a href="mailto:p.tomschin@stud.hs-wismar.de">p.tomschin@stud.hs-wismar.de</a></p>
+      </div>
     </section>
   </main>
 
@@ -60,6 +63,44 @@
     </div>
   </footer>
 
-  <script src="assets/js/plus.js?v=1" defer></script>
+  <!-- Verzeichnis: öffnet sich über das Plus. Steht auf jeder Seite gleich;
+       neue Projekte hier und in projekte.html eintragen. -->
+  <nav class="index" id="verzeichnis" aria-label="Verzeichnis">
+    <div class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="index.html">GUT Studio</a>
+        <a class="index-link" href="#" data-index-close>Schließen</a>
+      </div>
+    </div>
+    <div class="wrap index-list">
+      <div class="index-row">
+        <a class="index-main" href="projekte.html">Projekte</a>
+        <ul class="index-sub">
+          <li><a href="projekte/reflektor.html">Reflektor</a><span>2026</span></li>
+        </ul>
+      </div>
+      <div class="index-row">
+        <a class="index-main" href="buero.html" aria-current="page">Büro</a>
+        <ul class="index-sub">
+          <li><a href="buero.html#haltung">Haltung</a></li>
+          <li><a href="buero.html#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="index-row">
+        <a class="index-main" href="team.html">Team</a>
+        <ul class="index-sub">
+          <li><a href="team.html#gilbert">Jérôme R. Gilbert</a></li>
+          <li><a href="team.html#usslar">Jakob von Usslar</a></li>
+          <li><a href="team.html#tomschin">Philipp A. Tomschin</a></li>
+        </ul>
+      </div>
+      <div class="index-legal">
+        <a href="impressum.html">Impressum</a>
+        <a href="impressum.html#datenschutz">Datenschutz</a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="assets/js/plus.js?v=2" defer></script>
 </body>
 </html>

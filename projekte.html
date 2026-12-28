@@ -6,35 +6,29 @@
   <title>Projekte – GUT STUDIO</title>
   <meta name="description" content="Projekte von GUT Studio: Gilbert, Usslar, Tomschin.">
   <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap">
       <a class="wordmark" href="index.html">GUT Studio</a>
-      <nav class="nav" aria-label="Hauptnavigation">
-        <a href="projekte.html" aria-current="page">Projekte</a>
-        <a href="buero.html">Büro</a>
-        <a href="team.html">Team</a>
-        <a href="kontakt.html">Kontakt</a>
-      </nav>
+      <span class="here">Projekte</span>
+      <a class="index-link" href="#verzeichnis" data-index-open>Verzeichnis</a>
     </div>
   </header>
 
   <main>
-    <section class="wrap section">
-      <h1 class="label">Projekte</h1>
-      <!-- Ein <li> je Projekt, das neueste zuerst -->
-      <ul class="projects">
-        <li>
+    <h1 class="visually-hidden">Projekte</h1>
+    <!-- Ein <li> je Projekt, das neueste zuerst -->
+    <ul class="projects">
+      <li>
           <a class="project-card" href="projekte/reflektor.html">
-            <img src="assets/img/projekte/reflektor/01.jpg" srcset="assets/img/projekte/reflektor/01-klein.jpg 1000w, assets/img/projekte/reflektor/01.jpg 2400w" sizes="(max-width: 1440px) 100vw, 1344px" width="2400" height="1600" alt="">
-            <span class="project-card-line"><span>Reflektor</span><span class="project-card-year">2026</span></span>
+            <img class="bleed bleed--title" src="assets/img/projekte/reflektor/01.jpg" srcset="assets/img/projekte/reflektor/01-klein.jpg 1000w, assets/img/projekte/reflektor/01.jpg 2400w" sizes="100vw" width="2400" height="1600" alt="">
+            <span class="wrap project-line"><span class="title">Reflektor</span><span>2026</span></span>
           </a>
-        </li>
-      </ul>
-    </section>
+      </li>
+    </ul>
   </main>
 
   <footer class="site-footer">
@@ -47,6 +41,44 @@
     </div>
   </footer>
 
-  <script src="assets/js/plus.js?v=1" defer></script>
+  <!-- Verzeichnis: öffnet sich über das Plus. Steht auf jeder Seite gleich;
+       neue Projekte hier und in projekte.html eintragen. -->
+  <nav class="index" id="verzeichnis" aria-label="Verzeichnis">
+    <div class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="index.html">GUT Studio</a>
+        <a class="index-link" href="#" data-index-close>Schließen</a>
+      </div>
+    </div>
+    <div class="wrap index-list">
+      <div class="index-row">
+        <a class="index-main" href="projekte.html" aria-current="page">Projekte</a>
+        <ul class="index-sub">
+          <li><a href="projekte/reflektor.html">Reflektor</a><span>2026</span></li>
+        </ul>
+      </div>
+      <div class="index-row">
+        <a class="index-main" href="buero.html">Büro</a>
+        <ul class="index-sub">
+          <li><a href="buero.html#haltung">Haltung</a></li>
+          <li><a href="buero.html#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="index-row">
+        <a class="index-main" href="team.html">Team</a>
+        <ul class="index-sub">
+          <li><a href="team.html#gilbert">Jérôme R. Gilbert</a></li>
+          <li><a href="team.html#usslar">Jakob von Usslar</a></li>
+          <li><a href="team.html#tomschin">Philipp A. Tomschin</a></li>
+        </ul>
+      </div>
+      <div class="index-legal">
+        <a href="impressum.html">Impressum</a>
+        <a href="impressum.html#datenschutz">Datenschutz</a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="assets/js/plus.js?v=2" defer></script>
 </body>
 </html>

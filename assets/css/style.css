@@ -23,10 +23,10 @@
   --text-s: 0.875rem;   /* 14px – Navigation, Bildunterschriften */
   --text-m: 1rem;       /* 16px – Fließtext */
   --text-l: clamp(1.25rem, 1rem + 1vw, 1.75rem);    /* Einleitung */
-  --text-xl: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);  /* Projekttitel */
+  --text-xl: clamp(2.25rem, 1.2rem + 4.6vw, 5rem);  /* Seitentitel, fett wie GUT */
 
   /* Abstände */
-  --gutter: clamp(16px, 4vw, 48px);
+  --gutter: clamp(20px, 4vw, 48px);
   --gap: clamp(16px, 2.5vw, 32px);
   --section: clamp(48px, 8vw, 120px);
   --max: 1440px;
@@ -41,6 +41,7 @@ ul { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 
+html { background: var(--bg); }
 body {
   background: var(--bg);
   color: var(--fg);
@@ -65,43 +66,98 @@ main { flex: 1; }
 /* --- Header -------------------------------------------------------------- */
 .site-header .wrap {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: var(--gap);
+  gap: 14px;
   padding-top: 24px;
   padding-bottom: 24px;
 }
 
-.wordmark {
+.wordmark,
+.here,
+.index-link {
   font-size: var(--text-s);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: 20px;
   white-space: nowrap;
 }
+.wordmark { font-weight: 700; letter-spacing: -0.01em; }
+.here { margin-right: auto; color: var(--muted); }
+a.here:hover { color: var(--fg); }
+.index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.nav { display: flex; flex-wrap: wrap; gap: 6px clamp(16px, 3vw, 40px); }
-@media (max-width: 600px) {
-  .site-header .wrap { flex-direction: column; gap: 12px; }
+/* --- Verzeichnis ---------------------------------------------------------
+   Klappt von oben über die ganze Seite auf (plus.js): links die Bereiche in
+   großer Schrift, rechts ihr Inhalt, dazwischen nur schwarze Linien.      */
+.index {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.52s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.52s;
 }
-.nav a {
-  font-size: var(--text-s);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.index.is-open,
+.index:target {
+  visibility: visible;
+  clip-path: inset(0);
+  transition-delay: 0s;
+}
+.has-index { overflow: hidden; }
+.index-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-bottom: 28px;
+}
+.index-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 4px var(--gap);
+  flex: 1;
+  padding: 14px 0 28px;
+  border-top: 1px solid var(--fg);
+}
+.index-main {
+  justify-self: start;
+  align-self: start;
+  font-size: clamp(3rem, min(11vw, 19svh), 9.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.index-sub { padding-top: 0.3em; font-size: var(--text-l); line-height: 1.35; }
+.index-sub li { display: flex; justify-content: space-between; gap: var(--gap); }
+.index-sub span { color: var(--muted); }
+.index-main:hover,
+.index-main[aria-current="page"] { color: var(--muted); }
+.index-sub a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.index-legal {
+  display: flex;
+  gap: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--fg);
+  font-size: var(--text-xs);
   color: var(--muted);
-  transition: color 0.15s;
 }
-.nav a:hover,
-.nav a[aria-current="page"] { color: var(--fg); }
+.index-legal a:hover { color: var(--fg); }
+@media (max-width: 760px) {
+  .index-row { grid-template-columns: 1fr; flex: none; padding: 12px 0 22px; }
+  .index-sub { padding-top: 0; }
+  .index-legal { margin-top: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .index { transition: none; } }
 
 /* --- Das Plus ------------------------------------------------------------
-   Zeichen der Seite: groß in „GUT+“, klein am rechten Rand (plus.js) und
-   an allem, was sich öffnen und schließen lässt. Immer aus zwei Balken in
+   Zeichen und Schalter der Seite: groß in „GUT+“, klein am rechten Rand, wo
+   es das Verzeichnis öffnet (plus.js), und an allem, was sich öffnen und schließen lässt. Immer aus zwei Balken in
    der Textfarbe; --bar ist die Balkenstärke, --v die Höhe des senkrechten
    Balkens (0 = Minus).                                                    */
 .plus-mark,
-.back::before,
 .photo-plus::before,
 .cv-toggle-icon,
 .skill-cert summary::after,
@@ -121,11 +177,24 @@ main { flex: 1; }
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1;
-  color: var(--fg);
-  pointer-events: none;
-  transition: none;
+  z-index: 30;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: #fff;                       /* weiß + Differenz = schwarz auf Weiß, weiß auf dunklen Bildern */
+  mix-blend-mode: difference;
+  cursor: pointer;
+  transition: rotate 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
+.plus-mark::after { content: ""; position: absolute; inset: -14px; }   /* größere Klickfläche */
+.plus-mark.is-ghost { background-image: none; }                        /* liegt unsichtbar über dem Plus in „GUT+“ */
+.plus-mark.is-ghost::after { inset: 0; }
+.plus-mark:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+@media (hover: hover) {
+  .plus-mark:hover { rotate: 90deg; }
+  body:has(.plus-mark.is-ghost:hover) .hero-plus { transform: rotate(90deg); }
+}
+.hero-plus { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1); }
 
 /* --- Startseite: großes GUT+ --------------------------------------------
    Füllt die Breite des Inhaltsbereichs; der Teiler entspricht der Laufweite
@@ -141,16 +210,16 @@ main { flex: 1; }
 
 /* Startseite: Kopfzeile liegt über dem Einstieg und erscheint erst,
    wenn GUT+ steht – vorher nur Weiß und das Wort.                        */
-body.home .site-header {
+body.home > .site-header {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   z-index: 2;
 }
-body.home .site-header,
-body.home main > section:not(.hero),
-body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
+body.home > .site-header,
+body.home > main > section:not(.hero),
+body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
 .hero-word {
   display: flex;
@@ -192,17 +261,24 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
   .hero-plus > span,
   .hero-plus > span::before,
   .hero-plus > span::after,
-  body.home .site-header,
-  body.home main > section:not(.hero),
-  body.home .site-footer { animation: none; }
+  body.home > .site-header,
+  body.home > main > section:not(.hero),
+  body.home > .site-footer { animation: none; }
 }
 
 /* --- Typografie ---------------------------------------------------------- */
 .lead {
   font-size: var(--text-l);
-  line-height: 1.35;
+  line-height: 1.2;
   max-width: 24em;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 
 .label {
@@ -214,6 +290,8 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 }
 
 .prose { max-width: 38em; }
+.wrap.prose { max-width: var(--max); }
+.wrap.prose > * { max-width: 38em; }
 .prose p + p { margin-top: 1em; }
 .prose a { border-bottom: 1px solid var(--line); }
 .prose a:hover { border-color: var(--fg); }
@@ -221,9 +299,8 @@ body.home .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 
 .section { padding-top: var(--section); }
 .section:last-child { padding-bottom: var(--section); }
-/* Unterseiten beginnen dicht unter dem Menü, damit der Inhalt sofort zu sehen ist */
-main > .section:first-child,
-.project-hero { padding-top: clamp(20px, 2.2vw, 32px); }
+/* Unterseiten beginnen direkt unter der Kopfzeile, damit der Inhalt sofort zu sehen ist */
+main > .section:first-child { padding-top: 0; }
 
 /* --- Bild-Platzhalter ----------------------------------------------------
    Ein <div class="ph"> steht für ein Bild, das noch fehlt.
@@ -237,47 +314,32 @@ main > .section:first-child,
 .ph--tall { aspect-ratio: 3 / 4; }
 .ph--square { aspect-ratio: 1 / 1; }
 
-/* --- Projekte (Übersicht) ------------------------------------------------ */
-.projects { display: grid; gap: var(--section); margin-top: 20px; }
+/* --- Projekte -------------------------------------------------------------
+   Bilder laufen randlos über die ganze Breite, darunter der Titel.
+   .bleed ist so hoch, dass der Titel auf dem Laptop noch zu sehen ist.    */
+.bleed { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 761px) { .bleed--title { aspect-ratio: auto; height: calc(100svh - 68px - 20px - var(--text-xl) - 28px); min-height: 320px; } }
+.projects { display: grid; gap: var(--section); }
 .project-card { display: block; }
-.project-card img,
-.project-hero img { width: 100%; object-fit: cover; }
-@media (min-width: 761px) {
-  /* Bild so hoch, dass auf dem Laptop der Titel darunter noch zu sehen ist */
-  .project-card img { height: calc(100svh - 215px); min-height: 320px; max-height: calc((100vw - 2 * var(--gutter)) / 1.5); }
-  .project-hero img { height: calc(100svh - 205px); min-height: 320px; max-height: calc((100vw - 2 * var(--gutter)) / 1.5); }
-}
-.project-card-line {
+.project-line {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--gap);
-  margin-top: 14px;
-  font-size: var(--text-l);
-  line-height: 1.35;
+  padding-top: 20px;
 }
-.project-card-year { font-size: var(--text-s); color: var(--muted); }
-.links { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+.project-card:hover .title { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 
-/* --- Projektseite -------------------------------------------------------- */
-.gallery img { width: 100%; }
-.project-head h1 {
-  font-size: var(--text-xl);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-}
-
+/* Zwei Spalten: links Angaben, rechts Text */
 .project-body {
   display: grid;
-  grid-template-columns: minmax(200px, 1fr) 2fr;
+  grid-template-columns: 1fr 1.6fr;
   gap: var(--gap);
   align-items: start;
 }
 @media (max-width: 760px) { .project-body { grid-template-columns: 1fr; gap: 32px; } }
 
 .meta { display: grid; gap: 14px; }
-@media (min-width: 761px) { .meta { position: sticky; top: 24px; } }
 .meta dd { font-size: var(--text-s); }
 
 .gallery { display: grid; gap: var(--gap); }
@@ -289,78 +351,17 @@ main > .section:first-child,
   margin-top: 8px;
 }
 
-.back {
-  font-size: var(--text-s);
-  color: var(--muted);
-}
-.back { display: inline-flex; align-items: center; gap: 10px; }
-.back::before { content: ""; }
-.back:hover { color: var(--fg); }
-.back:hover::before { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) {
-  .back::before, .photo-plus::before, .cv-toggle-icon, .skill-cert summary::after, .pf-close::after { transition: none; }
+  .plus-mark, .hero-plus, .photo-plus::before, .cv-toggle-icon, .skill-cert summary::after, .pf-close::after { transition: none; }
 }
 
-/* --- Büro / Personen ----------------------------------------------------- */
-.people {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--gap);
-}
-@media (max-width: 760px) { .people { grid-template-columns: 1fr; } }
-.person h3 { font-size: var(--text-m); font-weight: 400; margin-top: 12px; }
-.person p { font-size: var(--text-s); color: var(--muted); margin-top: 6px; max-width: 30em; }
+.statement { max-width: 12em; text-wrap: balance; }
+
+/* --- Büro: Kontakt -------------------------------------------------------- */
+.rows > * { padding: 12px 0 20px; border-top: 1px solid var(--fg); }
+.rows a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* --- Team ---------------------------------------------------------------- */
-/* Drei Personen nebeneinander – auf jeder Bildschirmbreite */
-.people-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
-}
-.person-card a { display: block; }
-.person-card .ph,
-.person-card .portrait {
-  aspect-ratio: 3 / 4;
-  width: 100%;
-  object-fit: cover;
-  transition: opacity 0.2s;
-}
-.person-card a:hover .ph,
-.person-card a:hover .portrait { opacity: 0.85; }
-.person-card h2 {
-  margin-top: 12px;
-  font-size: var(--text-l);
-  font-weight: 400;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-.person-more {
-  display: block;
-  margin-top: 6px;
-  font-size: var(--text-xs);
-  color: var(--muted);
-}
-.person-card a:hover .person-more { color: var(--fg); }
-@media (max-width: 600px) {
-  .people-grid { gap: 10px; }
-  .person-card h2 { font-size: var(--text-s); margin-top: 8px; }
-  .person-more { display: none; }
-}
-
-.member {
-  display: grid;
-  grid-template-columns: minmax(220px, 1fr) 2fr;
-  gap: var(--gap) calc(var(--gap) * 2);
-  align-items: start;
-  padding-top: var(--section);
-  scroll-margin-top: 16px;
-}
-.member + .member { margin-top: var(--section); border-top: 1px solid var(--line); }
-@media (max-width: 760px) { .member { grid-template-columns: 1fr; } }
-
-.member-side { display: grid; gap: 16px; min-width: 0; }
-.member-side h2 { font-size: var(--text-l); font-weight: 400; line-height: 1.2; }
 .member-meta { font-size: var(--text-s); color: var(--muted); margin-top: -8px; }
 
 .contact { display: grid; gap: 10px; }
@@ -703,8 +704,7 @@ main > .section:first-child,
 .tc-head { scroll-margin-top: 32px; }
 @media (min-width: 761px) {
   /* Foto, Name und Studium passen auf dem Laptop zusammen ins Fenster */
-  .team-grid.mt-m { margin-top: 16px; }
-  .tc-photo .portrait { max-height: max(260px, calc(100svh - 225px)); object-position: 50% 35%; }
+  .tc-photo .portrait { max-height: max(260px, calc(100svh - 165px)); object-position: 50% 35%; }
   .tc-head { margin-top: -14px; }
 }
 
@@ -721,7 +721,7 @@ main > .section:first-child,
   padding: 0;
   border: 0;
   background: none;
-  color: #000;
+  color: #fff;
   cursor: pointer;
 }
 .photo-plus::before { content: ""; --bar: 6px; width: 22px; height: 22px; }
@@ -729,7 +729,7 @@ main > .section:first-child,
 .photo-plus:focus-visible { outline: 2px solid var(--bg); outline-offset: -6px; }
 .photo-plus:hover::before { transform: rotate(90deg); }
 .photo-plus[aria-expanded="true"]:hover::before { transform: none; }
-.tc-head h2 { font-size: var(--text-l); font-weight: 400; line-height: 1.2; }
+.tc-head h2 { font-size: var(--text-l); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
 .tc-head .member-meta { margin-top: 6px; }
 .tc-block h3.label { padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
 .tc-empty { display: block; }
@@ -841,7 +841,7 @@ html.pf-open { overflow: hidden; }
 }
 
 /* --- Footer -------------------------------------------------------------- */
-.site-footer { border-top: 1px solid var(--line); margin-top: var(--section); }
+.site-footer { border-top: 1px solid var(--fg); margin-top: var(--section); }
 .site-footer .wrap {
   display: flex;
   flex-wrap: wrap;

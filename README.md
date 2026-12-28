@@ -1,8 +1,9 @@
 # GUT STUDIO – Website
 
 Website von Gilbert, Usslar und Tomschin. Reines HTML + CSS, kein Build-Schritt.
-JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`) und das Plus, das beim
-Scrollen am rechten Rand mitläuft (`assets/js/plus.js`), ohne externe Bibliotheken.
+JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`) und das Plus
+(`assets/js/plus.js`), ohne externe Bibliotheken. Das Plus ersetzt die Menüleiste: Es läuft am rechten Rand mit
+und klappt per Klick das Verzeichnis auf.
 
 **Arbeitsweise:** Änderungen im Branch `entwicklung` machen und testen. Erst danach in `main`
 übernehmen und pushen, denn `main` ist sofort live auf gut-studio.de.
@@ -13,8 +14,9 @@ Die Dateien lassen sich direkt bei jedem Hoster hochladen (z. B. GitHub Pages od
 ```
 index.html            Startseite
 projekte.html         Übersicht aller Projekte
-buero.html            Über uns / Team
-kontakt.html          Kontakt
+buero.html            Haltung und Kontakt
+team.html             Personen, Lebensläufe, Portfolios
+kontakt.html          Nur Weiterleitung (Kontakt steht jetzt in buero.html)
 impressum.html        Impressum und darunter die Datenschutzerklärung
 projekte/
   vorlage.html        Vorlage für eine Projektseite
@@ -31,7 +33,9 @@ assets/
 2. Bilder nach `assets/img/projekte/hanghaus-binz/` legen.
 3. In der neuen Datei Titel, Metadaten und Text ersetzen; jede `<div class="ph …"></div>` durch
    `<img src="../assets/img/projekte/hanghaus-binz/01.jpg" alt="Beschreibung">` ersetzen.
-4. In `projekte.html` ein neues `<li>` nach dem Muster der vorhandenen anlegen.
+4. In `projekte.html` ein neues `<li>` nach dem Muster der vorhandenen anlegen und das Projekt im
+   Verzeichnis (`<nav class="index">`, steht am Ende **jeder** Seite gleich) eintragen.
+   Das neueste Projekt kommt auch auf die Startseite.
 5. Große Originalfotos nicht in dieses Projekt legen (das Repository ist öffentlich), nur die
    verkleinerten JPGs: `01.jpg` (2400 px) und `01-klein.jpg` (1000 px fürs Handy).
 
@@ -60,7 +64,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=16`, `plus.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=17`, `plus.js?v=2` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

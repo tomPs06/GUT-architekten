@@ -8,32 +8,24 @@
   <title>Projekttitel – GUT STUDIO</title>
   <meta name="description" content="PLATZHALTER: Ein Satz zum Projekt.">
   <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/style.css?v=16">
+  <link rel="stylesheet" href="../assets/css/style.css?v=17">
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap">
       <a class="wordmark" href="../index.html">GUT Studio</a>
-      <nav class="nav" aria-label="Hauptnavigation">
-        <a href="../projekte.html" aria-current="page">Projekte</a>
-        <a href="../buero.html">Büro</a>
-        <a href="../team.html">Team</a>
-        <a href="../kontakt.html">Kontakt</a>
-      </nav>
+      <a class="here" href="../projekte.html">Projekte</a>
+      <a class="index-link" href="#verzeichnis" data-index-open>Verzeichnis</a>
     </div>
   </header>
 
   <main>
-    <!-- Titelbild -->
-    <section class="wrap section">
-      <div class="ph ph--wide"></div>
-      <!-- <img src="../assets/img/projekte/NAME/01.jpg" alt="Beschreibung"> -->
-    </section>
+    <!-- Titelbild, randlos:
+         <img class="bleed bleed--title" src="../assets/img/projekte/NAME/01.jpg" alt="Beschreibung"> -->
+    <div class="ph bleed bleed--title"></div>
 
-    <section class="wrap mt-m project-head">
-      <h1>Projekttitel</h1>
-    </section>
+    <div class="wrap project-line"><h1 class="title">Projekttitel</h1></div>
 
     <section class="wrap mt-m project-body">
       <dl class="meta">
@@ -50,15 +42,12 @@
       </div>
     </section>
 
-    <!-- Bilder: einspaltig (gallery) oder zweispaltig (gallery gallery--2) -->
-    <section class="wrap section gallery">
-      <figure>
-        <div class="ph ph--wide"></div>
-        <figcaption>Lageplan</figcaption>
-      </figure>
-    </section>
+    <!-- Weitere Bilder: randlos (bleed) oder zu zweit nebeneinander (gallery gallery--2) -->
+    <div class="section">
+      <div class="ph bleed"></div>
+    </div>
 
-    <section class="wrap mt-m gallery gallery--2">
+    <section class="wrap section gallery gallery--2">
       <figure>
         <div class="ph ph--tall"></div>
         <figcaption>Grundriss EG</figcaption>
@@ -67,17 +56,6 @@
         <div class="ph ph--tall"></div>
         <figcaption>Schnitt</figcaption>
       </figure>
-    </section>
-
-    <section class="wrap mt-m gallery">
-      <figure>
-        <div class="ph ph--wide"></div>
-        <figcaption>Modell</figcaption>
-      </figure>
-    </section>
-
-    <section class="wrap section">
-      <a class="back" href="../projekte.html">Alle Projekte</a>
     </section>
   </main>
 
@@ -91,6 +69,44 @@
     </div>
   </footer>
 
-  <script src="../assets/js/plus.js?v=1" defer></script>
+  <!-- Verzeichnis: öffnet sich über das Plus. Steht auf jeder Seite gleich;
+       neue Projekte hier und in projekte.html eintragen. -->
+  <nav class="index" id="verzeichnis" aria-label="Verzeichnis">
+    <div class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="../index.html">GUT Studio</a>
+        <a class="index-link" href="#" data-index-close>Schließen</a>
+      </div>
+    </div>
+    <div class="wrap index-list">
+      <div class="index-row">
+        <a class="index-main" href="../projekte.html" aria-current="page">Projekte</a>
+        <ul class="index-sub">
+          <li><a href="../projekte/reflektor.html">Reflektor</a><span>2026</span></li>
+        </ul>
+      </div>
+      <div class="index-row">
+        <a class="index-main" href="../buero.html">Büro</a>
+        <ul class="index-sub">
+          <li><a href="../buero.html#haltung">Haltung</a></li>
+          <li><a href="../buero.html#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="index-row">
+        <a class="index-main" href="../team.html">Team</a>
+        <ul class="index-sub">
+          <li><a href="../team.html#gilbert">Jérôme R. Gilbert</a></li>
+          <li><a href="../team.html#usslar">Jakob von Usslar</a></li>
+          <li><a href="../team.html#tomschin">Philipp A. Tomschin</a></li>
+        </ul>
+      </div>
+      <div class="index-legal">
+        <a href="../impressum.html">Impressum</a>
+        <a href="../impressum.html#datenschutz">Datenschutz</a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="../assets/js/plus.js?v=2" defer></script>
 </body>
 </html>
