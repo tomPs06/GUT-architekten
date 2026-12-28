@@ -859,7 +859,8 @@ main > .section:first-child { padding-top: 0; }
    lila, Licht bleibt weiß. Folgt automatisch --fill. --contrast und --bright stehen
    je Foto in team.html und gleichen die drei Aufnahmen einander an.       */
 .photo { background: var(--fill); }
-.photo .portrait { filter: grayscale(1) contrast(var(--contrast, 0.65)) brightness(var(--bright, 1.35)); mix-blend-mode: screen; }
+.photo .portrait { filter: grayscale(1) contrast(var(--contrast, 0.8)) brightness(calc(var(--bright, 1.05) * var(--dim, 1))); mix-blend-mode: screen; }
+:root[data-theme="dark"] .photo { --dim: 0.95; }   /* auf dunklem Grund blenden helle Fotos sonst */
 .photo-mark {
   position: absolute;
   z-index: 1;
