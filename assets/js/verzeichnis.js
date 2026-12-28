@@ -2,7 +2,7 @@
    GUT STUDIO – Verzeichnis
    Das Dreieck ist der Knopf und die Fläche zugleich: Beim Öffnen wächst es über
    die ganze Seite, beim Schließen zieht es sich an seinen Platz zurück.
-   Geöffnet wird über das Dreieck vor „GUT Studio“ oder „Verzeichnis“, geschlossen
+   Geöffnet wird über das Dreieck vor „GUT Studio“, geschlossen
    über das Dreieck, „Schließen“ oder die Esc-Taste.
    Ohne JavaScript öffnet der Link dieselbe Liste (:target in style.css).
    ========================================================================== */

@@ -29,10 +29,10 @@
   --text-xl: clamp(2.25rem, 1.2rem + 4.6vw, 5rem);  /* Seitentitel, fett wie GUT */
 
   /* Abstände */
-  --gutter: clamp(20px, 4vw, 48px);
+  --gutter: clamp(16px, 1.4vw, 24px);   /* Rand der Seite: schmal, die Fläche wird genutzt */
   --gap: clamp(16px, 2.5vw, 32px);
   --section: clamp(48px, 8vw, 120px);
-  --max: 1440px;
+  --max: 2400px;
 }
 
 /* Dunkelmodus: nur andere Farben. modus.js setzt data-theme nach der Einstellung
@@ -102,13 +102,44 @@ main { flex: 1; }
 .here { color: var(--muted); }
 a.here:hover { color: var(--accent); }
 /* Dreieck vor „GUT Studio“: öffnet das Verzeichnis. Spitze oben = zu, unten = auf.
-   Der Rand rundherum gehört zum Knopf, damit man ihn gut trifft.          */
-.index-mark { align-self: center; flex: none; padding: 14px 10px 14px 14px; margin: -14px -16px -14px -14px; color: var(--accent); }
+   Beim Drüberfahren gleitet das Wort „Verzeichnis“ daneben heraus. Der Rand
+   rundherum gehört zum Knopf, damit man ihn gut trifft.                   */
+.index-mark {
+  align-self: center;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 12px 8px 12px var(--gutter);
+  margin: -14px -12px -14px calc(-1 * var(--gutter));
+  font-size: var(--text-s);
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--accent);
+}
 .index-mark > span { display: block; }
+body > .site-header .index-mark::after {
+  content: "Verzeichnis";
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.5s cubic-bezier(0.2, 0.7, 0.1, 1), margin 0.5s cubic-bezier(0.2, 0.7, 0.1, 1), opacity 0.3s;
+}
+@media (hover: hover) {
+  body > .site-header .index-mark:hover::after { max-width: 90px; margin-left: 10px; opacity: 1; }
+  .index-mark:hover > span { transform: scale(1.12); }
+}
+body > .site-header .index-mark:focus-visible::after { max-width: 90px; margin-left: 10px; opacity: 1; }
+/* Startseite: das Wort zeigt sich einmal von selbst, auch am Handy */
+body.home > .site-header .index-mark::after { animation: mark-hint 3.6s 2.4s cubic-bezier(0.2, 0.7, 0.1, 1); }
+@keyframes mark-hint {
+  0%, 100% { max-width: 0; margin-left: 0; opacity: 0; }
+  16%, 84% { max-width: 90px; margin-left: 10px; opacity: 1; }
+}
 .index .index-mark { color: inherit; }
 .index .index-mark > span { transform: scaleY(-1); }
-.index-mark:focus-visible { outline: 1px solid currentColor; outline-offset: -6px; }
-.index-link { margin-left: auto; color: var(--accent); }
+.index .index-mark:hover > span { transform: scale(1.12, -1.12); }
+.index-mark:focus-visible { outline: 1px solid currentColor; outline-offset: -4px; }
+.index-link { margin-left: auto; }   /* „Schließen“ */
 /* „Dunkel“ oder „Hell“, kommt aus modus.js */
 .mode {
   margin: 0 0 0 auto;
@@ -123,8 +154,6 @@ a.here:hover { color: var(--accent); }
 }
 .mode:hover { text-decoration: underline; text-underline-offset: 3px; }
 .mode:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
-.mode + .index-link { margin-left: 0; }
-@media (max-width: 374px) { .site-header .here { display: none; } }   /* sehr schmal: Platz für „Dunkel“ */
 .index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* --- Verzeichnis ---------------------------------------------------------
@@ -212,6 +241,7 @@ a.here:hover { color: var(--accent); }
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
+.index-mark > span { width: 26px; }   /* der Knopf fürs Verzeichnis ist das größte */
 /* Schließen-Kreuz im Portfolio-Fenster */
 .pf-close::after {
   --bar: 2px;
@@ -223,12 +253,6 @@ a.here:hover { color: var(--accent); }
     linear-gradient(currentColor, currentColor) center / 100% var(--bar) no-repeat,
     linear-gradient(currentColor, currentColor) center / var(--bar) var(--v) no-repeat;
 }
-/* Dreieck und „Verzeichnis“ gehören zusammen: Zeigt man auf eins, reagieren beide */
-@media (hover: hover) {
-  .site-header:has(.index-mark:hover, .index-link:hover) .index-mark > span { transform: scale(1.3); }
-  .site-header:has(.index-mark:hover) .index-link { text-decoration: underline; text-underline-offset: 3px; }
-}
-
 /* --- Startseite: großes GUT ----------------------------------------------
    Füllt die Breite des Inhaltsbereichs; der Teiler entspricht der Laufweite
    von „GUT“ in Helvetica Bold, ohne den Weißraum links vom G. */
@@ -279,6 +303,7 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 @media (prefers-reduced-motion: reduce) {
   .hero-mask > span,
   body.home > .site-header,
+  body.home > .site-header .index-mark::after,
   body.home > main > section:not(.hero),
   body.home > .site-footer { animation: none; }
 }
@@ -382,7 +407,7 @@ main > .section:first-child { padding-top: 0; }
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
-  padding: 0 var(--gutter) 36px;   /* endet mit dem Bild, darunter steht der Urheber */
+  padding: 0 var(--gutter) 36px clamp(16px, 3vw, 48px);   /* endet mit dem Bild, darunter steht der Urheber */
 }
 .split .facts { margin-top: 16px; }
 @media (max-width: 760px) {
@@ -413,7 +438,7 @@ main > .section:first-child { padding-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .index-mark > span, .photo-mark::before, .cv-toggle-icon, .skill-cert summary::after, .pf-close::after { transition: none; }
+  .index-mark > span, body > .site-header .index-mark::after, .photo-mark::before, .cv-toggle-icon, .skill-cert summary::after, .pf-close::after { transition: none; }
 }
 
 .statement { max-width: 12em; text-wrap: balance; }

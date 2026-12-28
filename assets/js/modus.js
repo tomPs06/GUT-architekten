@@ -1,7 +1,7 @@
 /* ==========================================================================
    GUT STUDIO – Hell und dunkel
-   Die Seite folgt der Einstellung des Geräts. Das Wort neben
-   „Verzeichnis“ („Dunkel“ oder „Hell“) schaltet um. Gemerkt wird nur eine Wahl, die vom Gerät abweicht,
+   Die Seite folgt der Einstellung des Geräts. Das Wort oben
+   rechts („Dunkel“ oder „Hell“) schaltet um. Gemerkt wird nur eine Wahl, die vom Gerät abweicht,
    und nur im Browser (localStorage), nichts wird übertragen.
    Wird im <head> ohne defer geladen, damit die Seite nicht hell aufblitzt.
    ========================================================================== */
@@ -42,14 +42,14 @@
   window.addEventListener("pageshow", function (e) { if (e.persisted) apply(); });
 
   document.addEventListener("DOMContentLoaded", function () {
-    var link = document.querySelector("body > .site-header .index-link");
-    if (!link) return;
+    var bar = document.querySelector("body > .site-header .wrap");
+    if (!bar) return;
     button = document.createElement("button");
     button.type = "button";
     button.className = "mode";
     button.title = "Zwischen hell und dunkel wechseln";
     label();
-    link.parentNode.insertBefore(button, link);
+    bar.appendChild(button);
     button.addEventListener("click", function () {
       var mode = isDark() ? "light" : "dark";
       save(mode);
