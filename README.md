@@ -3,7 +3,7 @@
 Website von Gilbert, Usslar und Tomschin. Reines HTML + CSS, kein Build-Schritt.
 JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`) und das Verzeichnis
 (`assets/js/verzeichnis.js`), ohne externe Bibliotheken. Das Verzeichnis ersetzt die Menüleiste: „Verzeichnis“ oben
-links und das Plus in „GUT+“ klappen es auf.
+links und das Dreieck hinter „GUT“ klappen es auf.
 
 **Arbeitsweise:** Änderungen im Branch `entwicklung` machen und testen. Erst danach in `main`
 übernehmen und pushen, denn `main` ist sofort live auf gut-studio.de.
@@ -43,7 +43,7 @@ Es gibt genau **eine Farbe** (`--accent` oben in `style.css`). Sie markiert alle
 
 ## Team und Portfolios
 
-`team.html` zeigt die drei Personen als **drei Spalten** nebeneinander (Ausbildung, Praxis, Kenntnisse unter „Lebenslauf“ oder mit dem Plus im Foto zum Ausklappen). Jede Person hat genau
+`team.html` zeigt die drei Personen als **drei Spalten** nebeneinander (Ausbildung, Praxis, Kenntnisse unter „Lebenslauf“ oder mit dem Dreieck im Foto zum Ausklappen). Jede Person hat genau
 9 Zellen in fester Reihenfolge: Foto, Name, Kontakt, Knopf, Ausbildung, Praxis, Wettbewerbe, Kenntnisse, Portfolio.
 So stehen die Zeilen über alle Spalten auf einer Höhe. Fehlt ein Block (z. B. Praxis), steht dort
 `<div class="tc tc-empty" aria-hidden="true"></div>`. Auf dem Handy stehen die Spalten untereinander.
@@ -66,7 +66,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=22`, `verzeichnis.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=23`, `verzeichnis.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    GUT STUDIO – Verzeichnis
-   „Verzeichnis“ in der Kopfzeile und das Plus in „GUT+“ klappen die Liste
+   „Verzeichnis“ in der Kopfzeile und das Dreieck hinter „GUT“ klappen die Liste
    auf, „Schließen“ und die Esc-Taste klappen sie wieder zu.
    Ohne JavaScript öffnet der Link dieselbe Liste (:target in style.css).
    ========================================================================== */

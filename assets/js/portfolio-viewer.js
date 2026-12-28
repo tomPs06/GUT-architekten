@@ -428,7 +428,7 @@
   /* --- Team: Lebensläufe auf- und zuklappen -------------------------------
      Am Desktop alle drei gemeinsam, damit die Spalten bündig bleiben; auf dem
      Handy (Personen untereinander) nur die gewählte. Knöpfe: [data-cv-toggle],
-     mit data-cv-scroll (Plus im Foto) gleitet die Seite zum Lebenslauf.      */
+     mit data-cv-scroll (Dreieck im Foto) gleitet die Seite zum Lebenslauf.      */
   function initCvToggle() {
     var grid = document.getElementById("team-grid");
     if (!grid) return;

@@ -153,14 +153,22 @@ a.here:hover { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { .index { transition: none; } }
 
-/* --- Das Plus ------------------------------------------------------------
-   Groß in „GUT+“ (öffnet das Verzeichnis), klein an allem, was sich öffnen
-   und schließen lässt. Immer aus zwei Balken in
-   der Textfarbe; --bar ist die Balkenstärke, --v die Höhe des senkrechten
-   Balkens (0 = Minus).                                                    */
-.photo-plus::before,
+/* --- Das Dreieck ---------------------------------------------------------
+   Drei Ecken, drei Personen. Groß hinter „GUT“ (öffnet das Verzeichnis),
+   klein an allem, was sich auf- und zuklappen lässt: Spitze oben = zu,
+   Spitze unten = auf. Gleichseitig, Farbe = Textfarbe.                    */
+.hero-mark > span,
+.photo-mark::before,
 .cv-toggle-icon,
-.skill-cert summary::after,
+.skill-cert summary::after {
+  flex: none;
+  width: 11px;
+  aspect-ratio: 1 / 0.866;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+/* Schließen-Kreuz im Portfolio-Fenster */
 .pf-close::after {
   --bar: 2px;
   --v: 100%;
@@ -170,15 +178,14 @@ a.here:hover { color: var(--accent); }
   background:
     linear-gradient(currentColor, currentColor) center / 100% var(--bar) no-repeat,
     linear-gradient(currentColor, currentColor) center / var(--bar) var(--v) no-repeat;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1), background-size 0.3s ease;
 }
-@media (hover: hover) { .hero-plus:hover { transform: rotate(90deg); } }
-.hero-plus:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
-.hero-plus { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.hero-mark { transform-origin: 50% 66.7%; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1); }
+@media (hover: hover) { .hero-mark:hover { transform: rotate(120deg); } }   /* eine Ecke weiter */
+.hero-mark:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 
-/* --- Startseite: großes GUT+ --------------------------------------------
+/* --- Startseite: großes GUT mit Dreieck ----------------------------------
    Füllt die Breite des Inhaltsbereichs; der Teiler entspricht der Laufweite
-   von „GUT“ in Helvetica Bold plus dem kleinen Pluszeichen (0.24em). */
+   von „GUT“ in Helvetica Bold plus dem kleinen Dreieck (0.27em). */
 .hero {
   display: flex;
   align-items: flex-end;
@@ -189,7 +196,7 @@ a.here:hover { color: var(--accent); }
 }
 
 /* Startseite: Kopfzeile liegt über dem Einstieg und erscheint erst,
-   wenn GUT+ steht – vorher nur Weiß und das Wort.                        */
+   wenn GUT steht – vorher nur Weiß und das Wort.                        */
 body.home > .site-header {
   position: absolute;
   top: 0;
@@ -205,14 +212,14 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
   display: flex;
   align-items: flex-end;
   margin: 0;
-  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.28);
+  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.31);
   font-weight: 700;
   line-height: 0.78;
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
 @media (max-width: 600px) {
-  /* Handy hochkant: GUT+ in die Mitte statt an den unteren Rand */
+  /* Handy hochkant: GUT in die Mitte statt an den unteren Rand */
   .hero { align-items: center; padding-bottom: 0; }
 }
 .hero-mask { display: inline-block; overflow: hidden; padding-bottom: 0.04em; vertical-align: bottom; }
@@ -221,26 +228,18 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 .hero-mask:nth-child(3) > span { animation-delay: 0.16s; }
 @keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }
 
-/* Das Plus sitzt klein auf der Grundlinie, wo ein Punkt stünde: Es erscheint
-   auch als Punkt und klappt dann zum Plus auf.                             */
-.hero-plus { flex: none; color: var(--accent); width: 0.24em; height: 0.24em; margin: 0 0 0.051em 0.064em; }
-.hero-plus > span { position: relative; display: block; height: 100%; animation: plus-lift 1.3s 0.3s both; }
-.hero-plus > span::before,
-.hero-plus > span::after { content: ""; position: absolute; background: currentColor; }
-.hero-plus > span::before { inset: 35.8% 0; animation: plus-open-x 1.3s 0.3s both; }
-.hero-plus > span::after { inset: 0 35.8%; animation: plus-open-y 1.3s 0.3s both; }
-@keyframes plus-lift {
-  0% { opacity: 0; transform: translateY(35.8%); }
-  15%, 45% { opacity: 1; transform: translateY(35.8%); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
-  100% { opacity: 1; transform: rotate(90deg); }
+/* Das Dreieck sitzt klein auf der Grundlinie, wo ein Punkt stünde: Es
+   erscheint auch so klein wie ein Punkt und wächst dann mit einer Drehung. */
+.hero-mark { flex: none; display: block; color: var(--accent); width: 0.27em; margin: 0 0 0.051em 0.064em; }
+.hero-mark > span { display: block; width: 100%; transform-origin: 50% 66.7%; animation: mark-grow 1.3s 0.3s both; }
+@keyframes mark-grow {
+  0% { opacity: 0; transform: scale(0.3); }
+  15%, 45% { opacity: 1; transform: scale(0.3); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+  100% { opacity: 1; transform: rotate(120deg); }
 }
-@keyframes plus-open-x { 0%, 45% { transform: scaleX(0.284); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); } 100% { transform: none; } }
-@keyframes plus-open-y { 0%, 45% { transform: scaleY(0.284); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hero-mask > span,
-  .hero-plus > span,
-  .hero-plus > span::before,
-  .hero-plus > span::after,
+  .hero-mark > span,
   body.home > .site-header,
   body.home > main > section:not(.hero),
   body.home > .site-footer { animation: none; }
@@ -336,7 +335,7 @@ main > .section:first-child { padding-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-plus, .photo-plus::before, .cv-toggle-icon, .skill-cert summary::after, .pf-close::after { transition: none; }
+  .hero-mark, .photo-mark::before, .cv-toggle-icon, .skill-cert summary::after, .pf-close::after { transition: none; }
 }
 
 .statement { max-width: 12em; text-wrap: balance; }
@@ -378,8 +377,8 @@ main > .section:first-child { padding-top: 0; }
   color: var(--accent);
 }
 .skill-cert summary::-webkit-details-marker { display: none; }
-.skill-cert summary::after { content: ""; --bar: 2px; width: 8px; height: 8px; }
-.skill-cert[open] summary::after { --v: 0%; }
+.skill-cert summary::after { content: ""; width: 9px; }
+.skill-cert[open] summary::after { transform: scaleY(-1); }
 .skill-cert summary:hover { color: var(--fg); }
 .skill-cert summary:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
 .skill-cert p { margin-top: 4px; }
@@ -667,8 +666,8 @@ main > .section:first-child { padding-top: 0; }
 }
 .cv-toggle:hover { color: var(--fg); }
 .cv-toggle:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
-/* Aus dem Plus wird beim Aufklappen ein Minus */
-.cv-toggle[aria-expanded="true"] .cv-toggle-icon { --v: 0%; }
+/* Das Dreieck klappt beim Öffnen um */
+.cv-toggle[aria-expanded="true"] .cv-toggle-icon { transform: scaleY(-1); }
 @media (prefers-reduced-motion: reduce) {
   .tc-cv.is-shown { animation: none; }
 }
@@ -685,10 +684,15 @@ main > .section:first-child { padding-top: 0; }
   .tc-head { margin-top: -14px; }
 }
 
-/* Plus unten rechts im Foto: öffnet den Lebenslauf */
-.photo { position: relative; }
-.photo-plus {
+/* Dreieck unten rechts im Foto: öffnet den Lebenslauf */
+.photo { position: relative; isolation: isolate; }
+/* Lila-Weiß: Foto in Graustufen, dahinter die Farbe der Seite. Schatten werden
+   lila, Licht bleibt weiß. Folgt automatisch --accent.                    */
+.photo { background: var(--accent); }
+.photo .portrait { filter: grayscale(1); mix-blend-mode: screen; }
+.photo-mark {
   position: absolute;
+  z-index: 1;
   right: 0;
   bottom: 0;
   display: grid;
@@ -701,11 +705,11 @@ main > .section:first-child { padding-top: 0; }
   color: #fff;
   cursor: pointer;
 }
-.photo-plus::before { content: ""; --bar: 6px; width: 22px; height: 22px; }
-.photo-plus[aria-expanded="true"]::before { --v: 0%; }
-.photo-plus:focus-visible { outline: 2px solid var(--bg); outline-offset: -6px; }
-.photo-plus:hover::before { transform: rotate(90deg); }
-.photo-plus[aria-expanded="true"]:hover::before { transform: none; }
+.photo-mark::before { content: ""; width: 24px; }
+.photo-mark[aria-expanded="true"]::before { transform: scaleY(-1); }
+.photo-mark:focus-visible { outline: 2px solid var(--bg); outline-offset: -6px; }
+.photo-mark:hover::before { transform: scale(1.2); }
+.photo-mark[aria-expanded="true"]:hover::before { transform: scale(1.2, -1.2); }
 .tc-head h2 { font-size: var(--text-l); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
 .tc-head .member-meta { margin-top: 6px; }
 .tc-block h3.label { padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
@@ -800,7 +804,7 @@ html.pf-open { overflow: hidden; }
   white-space: nowrap;
 }
 .pf-close { display: inline-flex; align-items: center; gap: 8px; }
-.pf-close::after { content: ""; transform: rotate(45deg); }   /* gedrehtes Plus = Schließen */
+.pf-close::after { content: ""; transform: rotate(45deg); }   /* gedrehtes Kreuz = Schließen */
 .pf-close:hover { color: var(--fg); }
 .pf-close:hover::after { transform: rotate(135deg); }
 .pf-dialog .pv-book { width: min(100%, calc((100vh - 220px) * 2)); }
