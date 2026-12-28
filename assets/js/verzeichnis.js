@@ -13,7 +13,7 @@
   var index = document.getElementById("verzeichnis");
   if (!index) return;
   var openers = document.querySelectorAll("[data-index-open]");
-  var closer = index.querySelector(".index-link");
+  index.tabIndex = -1;
   var behind = document.querySelectorAll("body > header, body > main, body > footer");
   var isOpen = false;
   var lastFocus = null;
@@ -149,7 +149,7 @@
     root.classList.toggle("has-index", open);
     for (var i = 0; i < behind.length; i++) behind[i].inert = open;
     if (open) {
-      closer.focus({ preventScroll: true });
+      index.focus({ preventScroll: true });     /* nicht auf „Schließen“, sonst zeigt Safari dort einen Rahmen */
     } else if (lastFocus) {
       lastFocus.focus({ preventScroll: true });
       lastFocus = null;

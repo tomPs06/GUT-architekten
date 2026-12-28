@@ -4,10 +4,10 @@ Website von Gilbert, Usslar und Tomschin. Reines HTML + CSS, kein Build-Schritt.
 JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js`) und das Verzeichnis
 (`assets/js/verzeichnis.js`), ohne externe Bibliotheken. Das Verzeichnis ersetzt die Menüleiste: Das Dreieck oben
 links vor „GUT Studio“ öffnet es. Es steht in einer eigenen freien Spalte (`--rail`), rollt beim Scrollen darin nach unten und ist am Seitenende unten (nur auf der Startseite bleibt es oben neben „GUT Studio“): Das Dreieck wächst, bis es die ganze Seite füllt.
-Auf der Startseite wandert das große GUT beim Scrollen in die Kopfzeile (`assets/js/start.js`). Daneben (am Handy darunter) stehen groß die drei Seiten: „GUT gemacht“ (Projekte), „GUT gedacht“ (Büro), „GUT besetzt“ (Team).
+Auf der Startseite wandert das große GUT beim Scrollen in die Kopfzeile (`assets/js/start.js`). Daneben (am Handy darunter) stehen groß die drei Seiten: „GUT gemacht“ (Projekte), „GUT gedacht“ (Idee), „GUT besetzt“ (Team).
 Auf der Projekte-Seite steht das Jahr groß in der Mitte und wechselt beim Scrollen (`assets/js/projekte.js`),
 es kommt aus `.year` in der jeweiligen Kachel.
-Hell und dunkel: `assets/js/modus.js` folgt der Einstellung des Geräts, Mond bzw. Sonne oben rechts
+Hell und dunkel: `assets/js/modus.js` folgt der Einstellung des Geräts, ein kleiner halber Kreis (Mond) bzw. Kreis (Sonne) oben rechts
 schaltet um. Die dunklen Farben stehen oben in `style.css` unter `[data-theme="dark"]`.
 
 **Arbeitsweise:** Änderungen im Branch `entwicklung` machen und testen. Erst danach in `main`
@@ -19,9 +19,10 @@ Die Dateien lassen sich direkt bei jedem Hoster hochladen (z. B. GitHub Pages od
 ```
 index.html            Startseite
 projekte.html         Übersicht aller Projekte
-buero.html            Haltung und Kontakt
+idee.html             Haltung und Kontakt
 team.html             Personen, Lebensläufe, Portfolios
-kontakt.html          Nur Weiterleitung (Kontakt steht auf der Büro-Seite)
+buero.html            Nur Weiterleitung auf idee.html (alter Name der Seite)
+kontakt.html          Nur Weiterleitung (Kontakt steht auf der Seite „Idee“)
 impressum.html        Impressum und darunter die Datenschutzerklärung
 projekte/
   vorlage.html        Vorlage für eine Projektseite
@@ -72,7 +73,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=55`, `modus.js?v=6`, `verzeichnis.js?v=14`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=60`, `modus.js?v=8`, `verzeichnis.js?v=17`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

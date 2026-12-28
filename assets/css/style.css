@@ -75,6 +75,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100svh;            /* Fußzeile bleibt am Handy über der Browserleiste */
 }
 
 main { flex: 1; }
@@ -189,21 +190,24 @@ body > .site-header .index-mark > span {
 body > .site-header.is-sticky .index-mark { will-change: translate; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1); }
 .is-scrolled .wrap > :not(.index-mark) { opacity: 0; visibility: hidden; }
 
-/* Sonne oder Mond, kommt aus modus.js. Der Rand gehört zum Knopf. */
+/* Hell und dunkel, kommt aus modus.js: Kreis = Sonne, halber Kreis = Mond. Klein, grau und
+   nur als Linie, damit das Dreieck fürs Verzeichnis die Hauptsache bleibt. */
 .mode {
   align-self: center;
   flex: none;
-  margin: -14px calc(-1 * var(--gutter)) -14px auto;
-  padding: 14px var(--gutter) 14px 14px;
+  margin: -18px calc(-1 * var(--gutter)) -18px auto;
+  padding: 18px var(--gutter) 18px 20px;   /* kleines Zeichen, große Fläche zum Tippen */
   border: 0;
   background: none;
   color: var(--muted);
   cursor: pointer;
   transition: color 0.15s;
 }
-.mode svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.mode svg { display: block; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linejoin: round; }
 .mode:hover { color: var(--fg); }
 .mode:focus-visible { outline: 1px solid currentColor; outline-offset: -6px; }
+.index-link:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
+.index:focus { outline: none; }
 .index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* --- Verzeichnis ---------------------------------------------------------
@@ -345,7 +349,7 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s backwards; }
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
-/* Menü neben GUT, so liest man „GUT gemacht (Projekte), GUT gedacht (Büro),
+/* Menü neben GUT, so liest man „GUT gemacht (Projekte), GUT gedacht (Idee),
    GUT besetzt (Team)“: das erste Wort
    auf der Oberkante von GUT, das letzte auf der Grundlinie. Am Handy eine Zeile darunter. */
 .hero-menu {
@@ -402,7 +406,7 @@ body[data-gut] .hero-word {
 }
 /* Unter dem Einstieg folgt genau ein Bildschirm: Kopfzeile, Bild, Fußzeile. Die Seite hält
    so, dass Dreieck und „GUT Studio“ über dem Bild stehen bleiben (68px = Kopfzeile, --end = Fußzeile).
-   Rechts ist derselbe Rand wie links beim Dreieck.                        */
+   Rechts läuft das Bild bis an den Rand.                                  */
 body.home { --end: 60px; }
 .start {
   display: flex;
@@ -410,11 +414,11 @@ body.home { --end: 60px; }
   height: calc(100vh - var(--end));
   height: calc(max(100svh, 100lvh - 68px) - var(--end));   /* am Handy klappt die Browserleiste ein */
   min-height: 300px;
-  padding: 68px var(--rail) 0;
+  padding: 68px 0 0 var(--rail);
 }
 .start-image { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #9db5a8; }   /* Wassergrün, bis das Bild da ist */
 .start-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.start .credit { padding-top: 10px; }
+.start .credit { padding: 10px var(--gutter) 0 0; }
 /* Schwarze Schrift auf den Wellen, auch im Dunkelmodus. Drei kurze Zeilen,
    damit sie links auf dem hellen Schaum bleibt; auf dunklem Wasser sieht man sie nicht. */
 .start-text {
@@ -429,11 +433,11 @@ body.home { --end: 60px; }
   color: #000;
 }
 body.home > .site-footer { height: var(--end); margin-top: 0; padding-top: 16px; }
-body.home > .site-footer .wrap { padding-right: var(--rail); padding-bottom: 20px; }
+body.home > .site-footer .wrap { padding-bottom: 20px; }
 /* Hochkant: Ausschnitt so weit nach links unten, dass der helle Schaum hinter der Schrift liegt */
 @media (max-aspect-ratio: 1/1) { .start-image img { position: absolute; bottom: 0; height: 126%; object-position: 4% 50%; } }
 @media (max-width: 760px) {
-  .start-text { padding: 14px; font-size: min(calc((100vw - 2 * var(--rail) - 28px) / 13.2), 2.25rem); }
+  .start-text { padding: 14px; font-size: min(calc((100vw - var(--rail) - 28px) / 13.2), 2.25rem); }
   body.home > .site-footer .wrap { font-size: var(--text-xs); gap: 12px; }
 }
 @media (max-width: 360px) { body.home { --end: 84px; } }
@@ -566,6 +570,7 @@ main > .section:first-child { padding-top: 0; }
 .credit { font-size: var(--text-xs); line-height: 16px; color: var(--muted); text-align: right; }
 .bleed + .credit { padding-top: 10px; }
 .split figcaption { padding: 10px 0; }
+a[href^="mailto:"] { white-space: nowrap; }   /* Mailadressen brechen nicht mitten im Wort um */
 .split { display: grid; grid-template-columns: 1fr 1fr; padding-left: var(--rail); }
 .split img { display: block; width: 100%; height: calc(100svh - 104px); min-height: 420px; object-fit: cover; }
 .split-text {
@@ -579,6 +584,7 @@ main > .section:first-child { padding-top: 0; }
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; }
   .split img { height: auto; min-height: 0; aspect-ratio: 1; }
+  .split figcaption { padding-right: var(--gutter); }
   .split-text { padding-top: 20px; padding-left: 0; }
 }
 
@@ -958,9 +964,9 @@ main > .section:first-child { padding-top: 0; }
 /* Lila-Weiß: Foto in Graustufen, dahinter ein gedecktes Lila. Schatten werden
    lila, Licht bleibt weiß. --contrast und --bright stehen
    je Foto in team.html und gleichen die drei Aufnahmen einander an.       */
-.photo { background: #8a72c2; }   /* gedecktes Lila: ruhiger als --fill, damit die Fotos nicht leuchten */
-.photo .portrait { filter: grayscale(1) contrast(var(--contrast, 0.8)) brightness(calc(var(--bright, 1.05) * var(--dim, 1))); mix-blend-mode: screen; }
-:root[data-theme="dark"] .photo { --dim: 0.82; }   /* auf dunklem Grund blenden helle Fotos sonst */
+.photo { background: #6a4bb0; }   /* gedecktes Lila: ruhiger als --fill, aber dunkel genug für klare Gesichter */
+.photo .portrait { filter: grayscale(1) contrast(var(--contrast, 1.05)) brightness(calc(var(--bright, 1) * var(--dim, 1))); mix-blend-mode: screen; }
+:root[data-theme="dark"] .photo { --dim: 0.88; }   /* auf dunklem Grund blenden helle Fotos sonst */
 .photo-mark {
   position: absolute;
   z-index: 1;
@@ -1089,7 +1095,7 @@ html.pf-open { overflow: hidden; }
 }
 
 /* --- Footer -------------------------------------------------------------- */
-/* Nur das Nötigste, klein und grau. Kontakt steht auf der Büro-Seite. */
+/* Nur das Nötigste, klein und grau. Kontakt steht auf der Seite „Idee“. */
 .site-footer { margin-top: var(--section); }
 .site-footer .wrap {
   display: flex;
