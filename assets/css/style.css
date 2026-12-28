@@ -83,12 +83,19 @@ main { flex: 1; }
 .wordmark { font-weight: 700; letter-spacing: -0.01em; }
 .here { color: var(--muted); }
 a.here:hover { color: var(--accent); }
-.index-link { color: var(--accent); }
+/* Rechte Ecke, dahinter das Dreieck: Spitze oben = zu, Spitze unten = auf */
+.index-link { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; color: var(--accent); }
+.index-link::after { content: ""; }
+.index .index-link::after { transform: scaleY(-1); }
+/* Startseite: dort ist das große Dreieck hinter GUT gemeint */
+body.home > .site-header .index-link::after { display: none; }
 .index-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* --- Verzeichnis ---------------------------------------------------------
-   Klappt von oben über die ganze Seite auf (verzeichnis.js): links die Bereiche in
-   großer Schrift, rechts ihr Inhalt. Weiß auf der einen Farbe.            */
+   Das Dreieck wächst, bis es die ganze Seite füllt, und zieht sich beim Schließen
+   wieder an seinen Platz zurück. verzeichnis.js misst dafür das Dreieck auf der
+   Seite (--tri) und wie groß es werden muss (--full). Ohne JavaScript klappt die
+   Fläche von oben auf. Weiß auf der einen Farbe.                          */
 .index {
   position: fixed;
   inset: 0;
@@ -100,15 +107,16 @@ a.here:hover { color: var(--accent); }
   background: var(--accent);
   color: #fff;
   visibility: hidden;
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.52s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.52s;
+  clip-path: var(--tri, inset(0 0 100% 0));
+  transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.7s;
 }
 .index.is-open,
 .index:target {
   visibility: visible;
-  clip-path: inset(0);
+  clip-path: var(--full, inset(0));
   transition-delay: 0s;
 }
+.index.is-full { clip-path: none; transition: none; }   /* fertig gewachsen */
 .has-index { overflow: hidden; }
 .index-list {
   display: flex;
@@ -158,6 +166,7 @@ a.here:hover { color: var(--accent); }
    klein an allem, was sich auf- und zuklappen lässt: Spitze oben = zu,
    Spitze unten = auf. Gleichseitig, Farbe = Textfarbe.                    */
 .hero-mark > span,
+.index-link::after,
 .photo-mark::before,
 .cv-toggle-icon,
 .skill-cert summary::after {
@@ -179,13 +188,19 @@ a.here:hover { color: var(--accent); }
     linear-gradient(currentColor, currentColor) center / 100% var(--bar) no-repeat,
     linear-gradient(currentColor, currentColor) center / var(--bar) var(--v) no-repeat;
 }
-.hero-mark { transform-origin: 50% 66.7%; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1); }
-@media (hover: hover) { .hero-mark:hover { transform: rotate(120deg); } }   /* eine Ecke weiter */
+/* Das große Dreieck und „Verzeichnis“ gehören zusammen: Zeigt man auf eins,
+   reagieren beide – das Dreieck setzt schon zum Wachsen an.               */
+.hero-mark { transform-origin: 50% 100%; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1); }
+@media (hover: hover) {
+  .hero-mark:hover,
+  body.home:has(.index-link:hover) .hero-mark { transform: scale(1.14); }
+  body.home:has(.hero-mark:hover) > .site-header .index-link { text-decoration: underline; text-underline-offset: 3px; }
+}
 .hero-mark:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 
 /* --- Startseite: großes GUT mit Dreieck ----------------------------------
    Füllt die Breite des Inhaltsbereichs; der Teiler entspricht der Laufweite
-   von „GUT“ in Helvetica Bold plus dem kleinen Dreieck (0.27em). */
+   von „GUT“ in Helvetica Bold mit dem Dreieck unter dem Arm vom T. */
 .hero {
   display: flex;
   align-items: flex-end;
@@ -212,7 +227,7 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
   display: flex;
   align-items: flex-end;
   margin: 0;
-  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.31);
+  font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.24);
   font-weight: 700;
   line-height: 0.78;
   letter-spacing: -0.045em;
@@ -228,9 +243,9 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s both; }
 .hero-mask:nth-child(3) > span { animation-delay: 0.16s; }
 @keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }
 
-/* Das Dreieck sitzt klein auf der Grundlinie, wo ein Punkt stünde: Es
+/* Das Dreieck sitzt auf der Grundlinie unter dem Arm vom T, wo ein Punkt stünde: Es
    erscheint auch so klein wie ein Punkt und wächst dann mit einer Drehung. */
-.hero-mark { flex: none; display: block; color: var(--accent); width: 0.27em; margin: 0 0 0.051em 0.064em; }
+.hero-mark { flex: none; display: block; color: var(--accent); width: 0.4em; margin: 0 0 0.051em -0.136em; }
 .hero-mark > span { display: block; width: 100%; transform-origin: 50% 66.7%; animation: mark-grow 1.3s 0.3s both; }
 @keyframes mark-grow {
   0% { opacity: 0; transform: scale(0.3); }
