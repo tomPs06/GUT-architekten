@@ -160,34 +160,32 @@ body.home > .site-header .index-mark::after { animation: mark-hint 3.6s 2.4s cub
 .index-link { margin-left: auto; }   /* „Schließen“ */
 
 /* Beim Scrollen rollt das Dreieck in seiner Spalte nach unten bis zum Seitenende,
-   der Rest der Kopfzeile verschwindet (Klassen und Winkel aus verzeichnis.js). */
+   der Rest der Kopfzeile verschwindet (Klassen, Weg und Winkel aus verzeichnis.js). */
 body > .site-header.is-sticky { position: sticky; top: 0; z-index: 10; pointer-events: none; }
 body.home > .site-header.is-sticky { position: fixed; }
-/* Zwei Drehungen: rotate folgt dem Scrollen, --rest rollt beim Anhalten gerade aus (verzeichnis.js) */
+/* Rollt immer von einer geraden Stellung in die nächste (--roll aus verzeichnis.js) und
+   bleibt so nie schief stehen                                              */
 body > .site-header .index-mark > span {
   transform-origin: 50% 33.3%;   /* dreht sich um seine Mitte */
-  transform: rotate(var(--rest, 0deg)) scale(var(--grow, 1));
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
-  will-change: rotate, transform;
+  transform: rotate(var(--roll, 0deg)) scale(var(--grow, 1));
+  transition: transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
 }
-/* Direkt ans Scrollen gekoppelt: vom Anfang bis zum Ende der Seite um --path nach unten und --turns gedreht */
+/* Der Weg ist direkt ans Scrollen gekoppelt: vom Anfang bis zum Ende der Seite um --path nach unten */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    body > .site-header .index-mark > span {
-      animation: mark-spin auto linear both;
-      animation-timeline: scroll(root block);
-    }
     body > .site-header.is-sticky .index-mark {
       animation: mark-walk auto linear both;
       animation-timeline: scroll(root block);
     }
   }
 }
-@media (prefers-reduced-motion: reduce) { body > .site-header .index-mark > span { transition: none; } }
+/* Seite wird länger oder kürzer: die ganze Zeile gleitet an die neue Stelle, statt zu springen */
+body > .site-header.is-sticky { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1); }
+body > .site-header.is-jump { transition: none; }
+@media (prefers-reduced-motion: reduce) { body > .site-header.is-sticky, body > .site-header .index-mark > span { transition: none; } }
 @keyframes mark-walk { from { translate: 0 0; } to { translate: 0 var(--path, 0px); } }
-@keyframes mark-spin { from { rotate: 0deg; } to { rotate: var(--turns, 0deg); } }
 .is-sticky .wrap > * { pointer-events: auto; transition: opacity 0.25s, visibility 0.25s; }
-body > .site-header.is-sticky .index-mark { will-change: translate; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1); }
+body > .site-header.is-sticky .index-mark { will-change: translate; transition: none; }
 .is-scrolled .wrap > :not(.index-mark) { opacity: 0; visibility: hidden; }
 
 /* Hell und dunkel, kommt aus modus.js: Kreis = Sonne, halber Kreis = Mond. Klein, grau und

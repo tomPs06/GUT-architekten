@@ -21,71 +21,57 @@
   var mark = document.querySelector("body > .site-header .index-mark > span");
 
   /* Beim Scrollen wandert das Dreieck in seiner Spalte nach unten und zeigt, wie
-     weit man ist: am Anfang der Seite oben, am Ende unten. Dabei rollt es in ganzen
-     Drittelumdrehungen (etwa alle 480 px eine), steht also oben und unten gerade.
-     Die Bewegung macht der Browser selbst (mark-walk und mark-spin in style.css),
-     nur ältere brauchen sie von hier. Hält man unterwegs an, rollt es in die
-     nächste gerade Stellung aus (rest) und dreht später von dort weiter.     */
+     weit man ist: am Anfang der Seite oben, am Ende unten. Den Weg macht der Browser
+     selbst (mark-walk in style.css), nur ältere brauchen ihn von hier.
+     Unterwegs rollt es etwa alle 360 px eine Drittelumdrehung weiter, immer von
+     gerade zu gerade. Der letzte Schritt liegt vor dem Seitenende: unten steht es also. */
   var header = document.querySelector("body > .site-header");
   var knob = mark.parentNode;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var native = window.CSS && CSS.supports("animation-timeline: scroll()");
-  var length = 0, turns = 0, path = 0, rest = 0, lastY = window.scrollY, down = true, pause = 0;
+  var length = 0, steps = 0, path = 0, step = 0, rolled = 0;
+  var lastY = window.scrollY, lastTime = 0;
   var wide = 0, high = 0, tall = 0;
 
   function part() { return length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0; }
-  function spin() { return part() * turns; }     /* Drehung durch das Scrollen, in Grad */
-  function angle() { return calm.matches ? 0 : spin() + rest; }
-  function setRest(deg) {
-    rest = deg;
-    mark.style.setProperty("--rest", deg.toFixed(2) + "deg");
-  }
-
-  function settle() {
-    if (calm.matches) return;
-    var over = ((angle() % 120) + 120) % 120;    /* so weit ist es über die letzte gerade Stellung hinaus */
-    if (over < 0.5 || over > 119.5) return;
-    /* am liebsten in Scrollrichtung weiter, kleine Reste zurück */
-    var forward = down ? over >= 40 : over > 80;
-    setRest(rest + (forward ? 120 - over : -over));
-  }
 
   function follow() {
-    var y = window.scrollY;
-    if (y !== lastY) down = y > lastY;
-    lastY = y;
-    header.classList.toggle("is-scrolled", y > 12);
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
     knob.classList.toggle("is-low", !calm.matches && part() * path > tall - 210);   /* Wort über statt unter dem Dreieck */
-    if (!native && !calm.matches) {
-      mark.style.rotate = spin() + "deg";
-      knob.style.translate = "0 " + part() * path + "px";
-    }
-    clearTimeout(pause);
-    pause = setTimeout(settle, 130);
+    if (!native && !calm.matches) knob.style.translate = "0 " + part() * path + "px";
+    var now = performance.now(), speed = Math.abs(window.scrollY - lastY) / Math.max(1, now - lastTime);
+    lastY = window.scrollY;
+    lastTime = now;
+    if (speed < 0.06) return;     /* rollt die Seite nur noch aus, fängt es keine neue Drehung an (px je ms) */
+    var at = part() * steps;
+    if (calm.matches || Math.abs(at - step) < 0.55) return;   /* etwas mehr als halb, damit es an der Grenze nicht hin und her kippt */
+    rolled += Math.round(at) - step;
+    step = Math.round(at);
+    mark.style.setProperty("--roll", rolled * 120 + "deg");
   }
 
   /* Seite wird länger oder kürzer (Lebenslauf, Fenstergröße): neu einteilen, ohne
-     dass das Dreieck springt. Die Browserleiste am Handy zählt nicht.      */
+     dass das Dreieck springt. Auch wenn die Browserleiste am Handy ein- oder
+     ausklappt, damit es am Ende wirklich ganz unten neben der Fußzeile steht. */
   function divide() {
-    var w = window.innerWidth, h = root.clientHeight, all = root.scrollHeight;
-    if (w === wide && all === high && Math.abs(h - tall) < 120) return;
+    if (window.visualViewport && Math.abs(visualViewport.scale - 1) > 0.01) return;   /* hineingezoomt */
+    var w = window.innerWidth, h = window.innerHeight, all = root.scrollHeight;
+    if (w === wide && all === high && h === tall) return;
     wide = w; high = all; tall = h;
-    var turned = spin(), walked = part() * path;
+    var walked = part() * path;
     length = all - h;
-    turns = length > 12 ? Math.max(1, Math.round(length / 480)) * 120 : 0;
+    steps = length > 12 ? Math.max(1, Math.round(length / 360)) : 0;
+    step = Math.round(part() * steps);     /* neu gezählt, gedreht wird dafür nicht */
     path = Math.max(0, Math.min(h - 68, length * 1.4));   /* auf kurzen Seiten nicht bis unten, sonst saust es */
     if (document.body.classList.contains("home")) path = 0;   /* Startseite: bleibt oben neben „GUT Studio“ */
-    header.style.setProperty("--turns", turns + "deg");
     header.style.setProperty("--path", path + "px");
-    turned -= spin();
     walked -= part() * path;
-    if (!calm.matches && (Math.abs(turned) > 0.1 || Math.abs(walked) > 0.5)) {
-      mark.style.transition = knob.style.transition = "none";
-      setRest(rest + turned);
-      knob.style.transform = "translateY(" + walked + "px)";
-      mark.getBoundingClientRect();
-      mark.style.transition = knob.style.transition = "";
-      knob.style.transform = "";
+    if (!calm.matches && Math.abs(walked) > 0.5) {
+      header.classList.add("is-jump");
+      header.style.transform = "translateY(" + walked + "px)";
+      header.getBoundingClientRect();
+      header.classList.remove("is-jump");
+      header.style.transform = "";
     }
     follow();
   }
@@ -116,7 +102,8 @@
 
   function measure() {
     var p = place();
-    var turn = ((angle() + 60) % 120 + 120) % 120 - 60;   /* nächste gerade Stellung: beim Wachsen dreht es sich gerade */
+    var m = new DOMMatrix(getComputedStyle(mark).transform);   /* rollt es gerade noch? Dann wächst es aus dieser Lage */
+    var turn = ((Math.atan2(m.b, m.a) * 180 / Math.PI + 60) % 120 + 120) % 120 - 60;
     var W = innerWidth, H = innerHeight, need = 0;
     /* Abstand der Seitenecken zu den drei Kanten: so groß muss der Innenkreis werden */
     [[0, 0], [W, 0], [0, H], [W, H]].forEach(function (c) {
