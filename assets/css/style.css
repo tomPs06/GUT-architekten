@@ -432,7 +432,7 @@ main > .section:first-child { padding-top: 0; }
 @media (min-width: 761px) { .bleed--title { aspect-ratio: auto; height: calc(100svh - 68px - 20px - var(--text-xl) - 28px); min-height: 320px; } }
 /* Übersicht: kleine quadratische Kacheln, am Desktop drei, am Handy zwei je Reihe */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); }
-.project-card { display: block; }
+.project-card { display: block; position: relative; }
 /* Kacheln in weichem Schwarz-Weiß: Foto in Graustufen über einem Dunkelgrau,
    dadurch gibt es kein Schwarz und alle Bilder wirken verwandt. --light gleicht
    einzelne Fotos an (über 1 = heller). In Farbe erst auf der Projektseite.  */
@@ -450,6 +450,24 @@ main > .section:first-child { padding-top: 0; }
 .project-card .year { display: block; margin-top: 6px; font-size: var(--text-s); color: var(--muted); }
 @media (hover: hover) { .project-card:hover .title { color: var(--accent); } }
 @media (max-width: 760px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } }
+/* Projekte-Seite: eine große Jahreszahl in der Mitte des Fensters (projekte.js),
+   sie beginnt mit der letzten Spalte. Die Jahre in den Kacheln sind dann nur noch
+   für Screenreader da.                                                    */
+.year-now {
+  position: fixed;
+  z-index: 5;
+  top: 50%;
+  left: var(--rail);
+  right: var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.year-now span { grid-column: -2; margin-left: -0.04em; font-size: clamp(34px, 3.4vw, 60px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+.has-year-now .year { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) { .year-now { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
 .project-line {
   display: flex;
   flex-wrap: wrap;
