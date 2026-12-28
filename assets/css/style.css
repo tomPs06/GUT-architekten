@@ -379,7 +379,7 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s backwards; }
   .hero { --part: 1; --row: calc(var(--wide) / 12.4); --foot: calc(28px + var(--row) * 1.6); }
   .hero-menu { left: var(--rail); right: var(--gutter); bottom: 28px; flex-direction: row; align-items: flex-end; height: auto; --word: var(--row); }
 }
-/* start.js: big = unterwegs, landed = steht in der Kopfzeile, gone = der Inhalt ist oben angekommen */
+/* start.js: big = unterwegs, landed = steht in der Kopfzeile und bleibt dort */
 body[data-gut] .hero-word {
   position: fixed;
   z-index: 5;
@@ -401,8 +401,44 @@ body[data-gut] .hero-word {
   from { transform: translate(0px, 0px) scale(1); }
   to { transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1)); }
 }
-/* Der Rest der Seite füllt mindestens einen Bildschirm: So läuft GUT im Tempo des Fingers nach oben */
-body.home[data-gut] { min-height: calc(200vh - 68px); min-height: calc(100svh + 100lvh - 68px); }
+/* Unter dem Einstieg folgt genau ein Bildschirm: Kopfzeile, Bild, Fußzeile. Die Seite hält
+   so, dass Dreieck und „GUT Studio“ über dem Bild stehen bleiben (68px = Kopfzeile, --end = Fußzeile).
+   Rechts ist derselbe Rand wie links beim Dreieck.                        */
+body.home { --end: 60px; }
+.start {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--end));
+  height: calc(max(100svh, 100lvh - 68px) - var(--end));   /* am Handy klappt die Browserleiste ein */
+  min-height: 300px;
+  padding: 68px var(--rail) 0;
+}
+.start-image { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.start-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.start .credit { padding-top: 10px; }
+/* Linienschrift: nur der schwarze Umriss, die Wellen scheinen durch. Drei kurze Zeilen,
+   damit sie links auf dem hellen Schaum bleibt; auf dunklem Wasser sieht man sie nicht. */
+.start-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: clamp(16px, 1.8vw, 32px);
+  font-size: clamp(1.375rem, 0.9rem + 1.9vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: transparent;
+  -webkit-text-stroke: 0.035em #000;
+}
+body.home > .site-footer { height: var(--end); margin-top: 0; padding-top: 16px; }
+body.home > .site-footer .wrap { padding-right: var(--rail); padding-bottom: 20px; }
+/* Hochkant: Ausschnitt so weit nach links unten, dass der helle Schaum hinter der Schrift liegt */
+@media (max-aspect-ratio: 1/1) { .start-image img { position: absolute; bottom: 0; height: 126%; object-position: 4% 50%; } }
+@media (max-width: 760px) {
+  .start-text { padding: 14px; font-size: min(calc((100vw - 2 * var(--rail) - 28px) / 13.2), 2.25rem); -webkit-text-stroke-width: 0.045em; }
+  body.home > .site-footer .wrap { font-size: var(--text-xs); gap: 12px; }
+}
+@media (max-width: 360px) { body.home { --end: 84px; } }
 body[data-gut]:not([data-gut="big"]) .hero-word { opacity: 0; transition: opacity 0.2s; }
 body[data-gut="big"] > .site-header .wordmark { opacity: 0; visibility: hidden; transition: none; }
 body[data-gut="landed"] > .site-header .wrap > * { opacity: 1; visibility: visible; }
@@ -477,9 +513,6 @@ main > .section:first-child { padding-top: 0; }
    Bilder laufen randlos über die ganze Breite, darunter der Titel.
    .bleed ist so hoch, dass der Titel auf dem Laptop noch zu sehen ist.    */
 .bleed { display: block; width: calc(100% - var(--rail)); margin-left: var(--rail); aspect-ratio: 3 / 2; object-fit: cover; }
-/* Startseite: am Laptop ganz im Fenster zu sehen, am Handy hochkant */
-.bleed--start { max-height: calc(100svh - 120px); min-height: 320px; }
-@media (max-width: 760px) { .bleed--start { aspect-ratio: 4 / 5; max-height: none; } }
 @media (min-width: 761px) { .bleed--title { aspect-ratio: auto; height: calc(100svh - 68px - 20px - var(--text-xl) - 28px); min-height: 320px; } }
 /* Übersicht: kleine quadratische Kacheln, am Desktop drei, am Handy zwei je Reihe */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); }

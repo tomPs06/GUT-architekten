@@ -14,7 +14,6 @@
   var hero = document.querySelector(".hero");
   var word = hero && hero.querySelector(".hero-word");
   var logo = document.querySelector("body > .site-header .wordmark");
-  var next = hero && hero.nextElementSibling;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (!word || !logo) return;
 
@@ -23,7 +22,7 @@
   var screen = document.createElement("div");   /* misst das Fenster bei eingeklappter Browserleiste */
   screen.style.cssText = "position:absolute;visibility:hidden;width:0;height:100vh;height:100lvh";
   body.appendChild(screen);
-  var stage, size, from, to, way, reach;   /* Start, Ziel, Scrollweg bis zum Ziel, ab hier erreicht der Inhalt die Kopfzeile */
+  var stage, size, from, to, way;   /* Start, Ziel, Scrollweg bis zum Ziel */
 
   /* Linke Kante, Grundlinie und Schriftgröße; top = Oberkante der Zeile */
   function line(el, top) {
@@ -45,9 +44,7 @@
     to = line(logo, logo.getBoundingClientRect().top);
     word.style.transformOrigin = "0 " + (from.y - word.getBoundingClientRect().top) + "px";
     var most = document.documentElement.scrollHeight - Math.max(screen.offsetHeight, window.innerHeight);
-    var text = next.firstElementChild.getBoundingClientRect().top + window.scrollY;
     way = Math.max(1, Math.min(hero.offsetHeight - 68, most));
-    reach = Math.max(way, text - 56);
     word.style.setProperty("--x", to.x - from.x + "px");
     word.style.setProperty("--y", to.y - from.y + "px");
     word.style.setProperty("--s", to.size / from.size);
@@ -61,7 +58,7 @@
     if (!from) return;
     var y = Math.max(0, window.scrollY), p = Math.min(1, y / way);
     if (!native) word.style.transform = "translate(" + p * (to.x - from.x) + "px, " + p * (to.y - from.y) + "px) scale(" + (1 + p * (to.size / from.size - 1)) + ")";
-    var now = y < way - 2 ? "big" : y <= reach ? "landed" : "gone";
+    var now = y < way - 2 ? "big" : "landed";
     if (now !== stage) body.dataset.gut = stage = now;   /* nur beim Wechsel, sonst rechnet der Browser jedes Mal alles neu */
   }
 
