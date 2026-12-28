@@ -152,7 +152,7 @@ body > .site-header.is-sticky { position: sticky; top: 0; z-index: 10; pointer-e
 body.home > .site-header.is-sticky { position: fixed; }
 /* Zwei Drehungen: rotate folgt dem Scrollen, --rest rollt beim Anhalten gerade aus (verzeichnis.js) */
 body > .site-header .index-mark > span {
-  transform-origin: 50% 66.7%;   /* dreht sich um seine Mitte */
+  transform-origin: 50% 33.3%;   /* dreht sich um seine Mitte */
   transform: rotate(var(--rest, 0deg)) scale(var(--grow, 1));
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
   will-change: rotate, transform;
@@ -267,8 +267,8 @@ body > .site-header.is-scrolled .index-mark::after { display: none; }   /* das W
 
 /* --- Das Dreieck ---------------------------------------------------------
    Drei Ecken, drei Personen. Vor „GUT Studio“ (öffnet das Verzeichnis)
-   und an allem, was sich auf- und zuklappen lässt: Spitze oben = zu,
-   Spitze unten = auf. Gleichseitig, Farbe = Textfarbe.                    */
+   und an allem, was sich auf- und zuklappen lässt: Spitze unten = zu,
+   Spitze oben = auf. Gleichseitig, Farbe = Textfarbe.                    */
 .index-mark > span,
 .photo-mark::before,
 .cv-toggle-icon,
@@ -277,7 +277,7 @@ body > .site-header.is-scrolled .index-mark::after { display: none; }   /* das W
   width: 11px;
   aspect-ratio: 1 / 0.866;
   background: currentColor;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 .index-mark > span { width: var(--mark); }   /* der Knopf fürs Verzeichnis ist das größte */
@@ -299,6 +299,10 @@ body > .site-header.is-scrolled .index-mark::after { display: none; }   /* das W
 .hero {
   --part: 0.72;
   --foot: clamp(24px, 4vw, 56px);
+  --wide: calc(min(100vw, var(--max)) - var(--rail) - var(--gutter));
+  /* flaches Fenster: nur so groß, dass GUT unter die Kopfzeile passt */
+  --gut: min(var(--wide) * var(--part) / 1.94, (100svh - 72px - var(--foot)) / 0.775);
+  position: relative;
   display: flex;
   align-items: flex-end;
   min-height: 100vh;
@@ -324,15 +328,42 @@ body.home > .site-footer { animation: intro-fade 0.8s ease 1.5s backwards; }
   display: flex;
   align-items: flex-end;
   margin: 0 0 0 -0.038em;
-  font-size: calc((min(100vw, var(--max)) - var(--rail) - var(--gutter)) * var(--part) / 1.94);
-  /* flaches Fenster: nur so groß, dass GUT unter die Kopfzeile passt */
-  font-size: min((min(100vw, var(--max)) - var(--rail) - var(--gutter)) * var(--part) / 1.94, (100svh - 72px - var(--foot)) / 0.775);
+  font-size: var(--gut);
   font-weight: 700;
   line-height: 0.78;
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
-@media (max-width: 600px) { .hero { --part: 1; } }
+/* Menü neben GUT, so liest man „GUT Projekte, GUT Büro, GUT Team“: das erste Wort
+   auf der Oberkante von GUT, das letzte auf der Grundlinie. Am Handy eine Zeile darunter. */
+.hero-menu {
+  position: absolute;
+  left: calc(var(--rail) + var(--gut) * 2.02);
+  bottom: calc(var(--foot) + var(--gut) * 0.055);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: calc(var(--gut) * 0.715);
+  font-size: calc(var(--gut) * 0.165);
+  font-weight: 700;
+  line-height: 0.72;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.hero-menu a { position: relative; animation: intro-fade 0.7s ease 0.7s backwards; }
+.hero-menu a::before { content: ""; position: absolute; inset: -0.4em -0.25em; }   /* größere Fläche zum Tippen */
+.hero-menu a:nth-child(2) { animation-delay: 0.85s; }
+.hero-menu a:nth-child(3) { animation-delay: 1s; }
+@media (hover: hover) { .hero-menu a:hover { color: var(--accent); } }
+@supports (animation-timeline: scroll()) {
+  .hero-menu { animation: menu-fade auto linear both; animation-timeline: scroll(root block); animation-range: 0px 45vh; }
+}
+@keyframes menu-fade { to { opacity: 0; } }
+@media (max-width: 600px) {
+  .hero { --part: 1; --row: calc(var(--wide) / 9.6); --foot: calc(28px + var(--row) * 1.5); }
+  .hero-menu { left: var(--rail); right: var(--gutter); bottom: 28px; flex-direction: row; align-items: flex-end; height: auto; font-size: var(--row); }
+}
 /* start.js: big = unterwegs, landed = steht in der Kopfzeile, gone = der Inhalt ist oben angekommen */
 body[data-gut] .hero-word {
   position: fixed;
@@ -368,6 +399,8 @@ body[data-gut="landed"] > .site-header .wrap > * { opacity: 1; visibility: visib
 
 @media (prefers-reduced-motion: reduce) {
   .hero-mask > span,
+  .hero-menu,
+  .hero-menu a,
   body.home > .site-header,
   body.home > .site-header .index-mark::after,
   body.home > main > section:not(.hero),

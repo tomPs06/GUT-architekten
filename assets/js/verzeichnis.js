@@ -101,13 +101,13 @@
     var r = mark.parentNode.getBoundingClientRect();
     var w = mark.offsetWidth, h = w * 0.866;
     var left = r.left + parseFloat(getComputedStyle(mark.parentNode).paddingLeft);
-    return { x: left + w / 2, y: r.top + r.height / 2 + h / 6, w: w };
+    return { x: left + w / 2, y: r.top + r.height / 2 - h / 6, w: w };
   }
 
-  /* Gleichseitiges Dreieck mit Kantenlänge w um den Schwerpunkt (x, y), um turn Grad gedreht */
+  /* Gleichseitiges Dreieck, Spitze unten, mit Kantenlänge w um den Schwerpunkt (x, y), um turn Grad gedreht */
   function triangle(p, w, turn) {
     var radius = w * 0.866 * 2 / 3;
-    return "polygon(" + [-90, 30, 150].map(function (corner) {
+    return "polygon(" + [90, 210, 330].map(function (corner) {
       var a = (corner + turn) * Math.PI / 180;
       return (p.x + radius * Math.cos(a)).toFixed(1) + "px " + (p.y + radius * Math.sin(a)).toFixed(1) + "px";
     }).join(", ") + ")";
@@ -115,12 +115,12 @@
 
   function measure() {
     var p = place();
-    var turn = ((angle() + 60) % 120 + 120) % 120 - 60;   /* nächste aufrechte Stellung: beim Wachsen dreht es sich gerade */
+    var turn = ((angle() + 60) % 120 + 120) % 120 - 60;   /* nächste gerade Stellung: beim Wachsen dreht es sich gerade */
     var W = innerWidth, H = innerHeight, need = 0;
     /* Abstand der Seitenecken zu den drei Kanten: so groß muss der Innenkreis werden */
     [[0, 0], [W, 0], [0, H], [W, H]].forEach(function (c) {
       var dx = c[0] - p.x, dy = c[1] - p.y;
-      need = Math.max(need, dy, 0.866 * Math.abs(dx) - 0.5 * dy);
+      need = Math.max(need, -dy, 0.866 * Math.abs(dx) + 0.5 * dy);
     });
     index.style.setProperty("--tri", triangle(p, p.w, turn));
     index.style.setProperty("--full", triangle(p, need * 3.4642 + 40, 0));
