@@ -313,6 +313,25 @@ main > .section:first-child { padding-top: 0; }
 }
 .project-card:hover .title { color: var(--accent); }
 
+/* Hochformat: Bild füllt die linke Hälfte bis zum Rand, Titel und Text rechts.
+   Der Ausschnitt lässt sich je Bild mit object-position verschieben.      */
+.split { display: grid; grid-template-columns: 1fr 1fr; }
+.split img { display: block; width: 100%; height: calc(100svh - 68px); min-height: 420px; object-fit: cover; }
+.split-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 0 var(--gutter) 28px;
+}
+.project-card:hover .split .title { color: var(--accent); }
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+  .split img { height: auto; min-height: 0; aspect-ratio: 1; }
+  .split-text { padding-top: 20px; }
+  .project-card .split-text { flex-direction: row; align-items: baseline; padding-bottom: 0; }
+}
+
 /* Zwei Spalten: links Angaben, rechts Text */
 .project-body {
   display: grid;

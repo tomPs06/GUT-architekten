@@ -38,6 +38,7 @@ Es gibt genau **eine Farbe** (`--accent` oben in `style.css`). Sie markiert alle
 4. In `projekte.html` ein neues `<li>` nach dem Muster der vorhandenen anlegen und das Projekt im
    Verzeichnis (`<nav class="index">`, steht am Ende **jeder** Seite gleich) eintragen.
    Das neueste Projekt kommt auch auf die Startseite.
+5. Hochformatige Bilder: statt `bleed` die geteilte Ansicht `split` nehmen, siehe `projekte/projekt-2.html`.
 5. Große Originalfotos nicht in dieses Projekt legen (das Repository ist öffentlich), nur die
    verkleinerten JPGs: `01.jpg` (2400 px) und `01-klein.jpg` (1000 px fürs Handy).
 
@@ -66,7 +67,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=23`, `verzeichnis.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=24`, `verzeichnis.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 
