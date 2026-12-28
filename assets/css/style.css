@@ -320,10 +320,10 @@ main > .section:first-child { padding-top: 0; }
 /* Übersicht: kleine quadratische Kacheln, am Desktop drei, am Handy zwei je Reihe */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); }
 .project-card { display: block; }
-/* Kacheln in hellem Schwarz-Weiß: Foto in Graustufen über einem Mittelgrau,
+/* Kacheln in weichem Schwarz-Weiß: Foto in Graustufen über einem Dunkelgrau,
    dadurch gibt es kein Schwarz und alle Bilder wirken verwandt. --light gleicht
    einzelne Fotos an (über 1 = heller). In Farbe erst auf der Projektseite.  */
-.project-thumb { display: block; aspect-ratio: 1; overflow: hidden; isolation: isolate; background: #858585; }
+.project-thumb { display: block; aspect-ratio: 1; overflow: hidden; isolation: isolate; background: #555; }
 .project-thumb img {
   display: block;
   width: calc(100% + 1px);
