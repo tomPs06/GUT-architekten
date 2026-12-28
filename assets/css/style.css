@@ -912,12 +912,12 @@ main > .section:first-child { padding-top: 0; }
 
 /* Dreieck unten rechts im Foto: öffnet den Lebenslauf */
 .photo { position: relative; isolation: isolate; }
-/* Lila-Weiß: Foto in Graustufen, dahinter die Farbe der Seite. Schatten werden
-   lila, Licht bleibt weiß. Folgt automatisch --fill. --contrast und --bright stehen
+/* Lila-Weiß: Foto in Graustufen, dahinter ein gedecktes Lila. Schatten werden
+   lila, Licht bleibt weiß. --contrast und --bright stehen
    je Foto in team.html und gleichen die drei Aufnahmen einander an.       */
-.photo { background: var(--fill); }
+.photo { background: #8a72c2; }   /* gedecktes Lila: ruhiger als --fill, damit die Fotos nicht leuchten */
 .photo .portrait { filter: grayscale(1) contrast(var(--contrast, 0.8)) brightness(calc(var(--bright, 1.05) * var(--dim, 1))); mix-blend-mode: screen; }
-:root[data-theme="dark"] .photo { --dim: 0.95; }   /* auf dunklem Grund blenden helle Fotos sonst */
+:root[data-theme="dark"] .photo { --dim: 0.82; }   /* auf dunklem Grund blenden helle Fotos sonst */
 .photo-mark {
   position: absolute;
   z-index: 1;
