@@ -140,6 +140,25 @@ body.home > .site-header .index-mark::after { animation: mark-hint 3.6s 2.4s cub
 .index .index-mark:hover > span { transform: scale(1.12, -1.12); }
 .index-mark:focus-visible { outline: 1px solid currentColor; outline-offset: -4px; }
 .index-link { margin-left: auto; }   /* „Schließen“ */
+
+/* Beim Scrollen bleibt das Dreieck stehen, der Rest der Kopfzeile verschwindet
+   (Klassen aus verzeichnis.js). Hinter dem Dreieck liegt dann eine Ecke in der
+   Farbe der Seite, damit man es auch über Fotos sieht.                    */
+body > .site-header.is-sticky { position: sticky; top: 0; z-index: 10; pointer-events: none; }
+body.home > .site-header.is-sticky { position: fixed; }
+.is-sticky .wrap > * { pointer-events: auto; transition: opacity 0.25s, visibility 0.25s; }
+.is-sticky .index-mark { position: relative; isolation: isolate; }
+.is-sticky .index-mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -11px -4px 0 0;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.is-scrolled .index-mark::before { opacity: 1; }
+.is-scrolled .wrap > :not(.index-mark) { opacity: 0; visibility: hidden; }
 /* „Dunkel“ oder „Hell“, kommt aus modus.js */
 .mode {
   margin: 0 0 0 auto;
@@ -775,7 +794,7 @@ main > .section:first-child { padding-top: 0; }
   .tc-cv.is-shown { animation: none; }
 }
 .tc-photo .portrait { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.tc-head { scroll-margin-top: 32px; }
+.tc-head { scroll-margin-top: 72px; }
 @media (min-width: 761px) {
   /* Fotos sitzen unten im Fenster, darunter nur Name und Studium. Kontakt und
      alles Weitere beginnt erst unter dem Bildschirmrand.

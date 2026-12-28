@@ -21,6 +21,13 @@
   var grown = 0;
   var mark = document.querySelector("body > .site-header .index-mark > span");
 
+  /* Beim Scrollen wandert nur das Dreieck mit, so ist das Verzeichnis immer erreichbar */
+  var header = document.querySelector("body > .site-header");
+  function follow() { header.classList.toggle("is-scrolled", window.scrollY > 12); }
+  header.classList.add("is-sticky");
+  window.addEventListener("scroll", follow, { passive: true });
+  follow();
+
   /* Wo steht das Dreieck gerade? */
   function place() {
     var r = mark.getBoundingClientRect();
