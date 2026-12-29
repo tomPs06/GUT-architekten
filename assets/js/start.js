@@ -1,7 +1,7 @@
 /* ==========================================================================
    GUT STUDIO – Startseite
    Das große GUT wird beim Scrollen kleiner und wandert nach oben, bis es neben
-   dem Dreieck als „GUT Studio“ in der Kopfzeile steht. Seine Unterkante läuft
+   dem Dreieck klein in der Kopfzeile steht. Seine Unterkante läuft
    dabei immer über dem Inhalt, der von unten kommt, und verdeckt ihn nie.
    Hier wird nur einmal gemessen. Die Bewegung selbst macht der Browser (gut-fly in
    style.css), damit sie auch am Handy flüssig läuft; ältere Browser bekommen sie von hier.
