@@ -41,7 +41,7 @@ Es gibt genau **eine Farbe** (`--accent` oben in `style.css`). Sie markiert alle
 2. Bilder nach `assets/img/projekte/hanghaus-binz/` legen.
 3. In der neuen Datei Titel, Metadaten und Text ersetzen; jede `<div class="ph …"></div>` durch
    `<img src="../assets/img/projekte/hanghaus-binz/01.jpg" alt="Beschreibung">` ersetzen.
-4. In `projekte.html` ein neues `<li>` (quadratische Kachel, wird automatisch schwarz-weiß; dunkle Fotos mit `--light` über 1 aufhellen) nach dem Muster der vorhandenen anlegen (das erste Projekt eines Jahres mit `class="new-year"`, es beginnt eine neue Reihe) und das Projekt im
+4. In `projekte.html` ein neues `<li>` (quadratische Kachel, wird automatisch schwarz-weiß; dunkle Fotos mit `--light` über 1 aufhellen; kleine Objekte wie der Carabiner freigestellt als WebP mit durchsichtigem Hintergrund und `class="project-thumb project-thumb--cut"`) nach dem Muster der vorhandenen anlegen (das erste Projekt eines Jahres mit `class="new-year"`, es beginnt eine neue Reihe) und das Projekt im
    Verzeichnis (`<nav class="index">`, steht am Ende **jeder** Seite gleich) eintragen.
    Auf der Startseite steht statt der Projekte ein großes Bild (`assets/img/start/`).
 5. Hochformatige Bilder: statt `bleed` die geteilte Ansicht `split` nehmen, siehe `projekte/carabiner.html`.
@@ -74,7 +74,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=77`, `modus.js?v=8`, `verzeichnis.js?v=20`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=5` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=78`, `modus.js?v=8`, `verzeichnis.js?v=20`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=5` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 
