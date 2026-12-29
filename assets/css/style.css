@@ -1116,8 +1116,8 @@ html.pf-open { overflow: hidden; }
 }
 
 /* --- Footer -------------------------------------------------------------- */
-/* Nur das Nötigste, klein und grau. Kontakt steht auf der Seite „Idee“. */
-.site-footer { margin-top: var(--section); }
+/* Nur auf der Startseite. Auf allen Seiten stehen Impressum und Datenschutz im Verzeichnis. */
+body:not(.home) > main { padding-bottom: 36px; }
 .site-footer .wrap {
   display: flex;
   justify-content: space-between;

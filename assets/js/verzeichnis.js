@@ -2,7 +2,7 @@
    GUT STUDIO – Verzeichnis
    Das Dreieck ist der Knopf und die Fläche zugleich: Beim Öffnen wächst es über
    die ganze Seite, beim Schließen zieht es sich an seinen Platz zurück.
-   Geöffnet wird über das Dreieck vor „GUT Studio“, geschlossen
+   Geöffnet wird über das Dreieck vor GUT, geschlossen
    über das Dreieck, „Schließen“ oder die Esc-Taste.
    Ohne JavaScript öffnet der Link dieselbe Liste (:target in style.css).
    ========================================================================== */
@@ -74,7 +74,7 @@
     length = all - h;
     turns = length > 12 ? Math.max(1, Math.round(length / 480)) * 120 : 0;
     path = Math.max(0, Math.min(h - 68, length * 1.4));   /* auf kurzen Seiten nicht bis unten, sonst saust es */
-    if (document.body.classList.contains("home")) path = 0;   /* Startseite: bleibt oben neben „GUT Studio“ */
+    if (document.body.classList.contains("home")) path = 0;   /* Startseite: bleibt oben neben GUT */
     header.style.setProperty("--turns", turns + "deg");
     header.style.setProperty("--path", path + "px");
     turned -= spin();
