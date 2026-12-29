@@ -105,11 +105,13 @@ main { flex: 1; }
   line-height: 20px;
   white-space: nowrap;
 }
-/* Nur GUT: kräftig, aber kleiner als das Dreieck, damit das Dreieck vorne steht */
-.wordmark { font-size: 20px; font-weight: 700; letter-spacing: -0.035em; }
-/* Wortspiel mit dem Seitennamen: GUT es Team, GUT e Projekte, GUT e Idee */
-.ending { margin-left: 0.22em; color: var(--accent); }
-.here { color: var(--muted); }
+/* GUT und Seitenname: kräftig, aber kleiner als das Dreieck, damit das Dreieck vorne steht */
+.wordmark, .here { font-size: 20px; font-weight: 700; letter-spacing: -0.035em; }
+/* Wortspiel mit dem Seitennamen: GUT es Team, GUT e Projekte, GUT e Idee.
+   Die Endung steht näher am Namen als an GUT, damit beides zusammengehört. */
+.ending { margin-left: 0.36em; color: var(--accent); }
+.here { margin-left: calc(0.2em - 14px); color: var(--muted); }   /* 14px = Abstand in der Kopfzeile */
+.wordmark:not(:has(.ending)) + .here { margin-left: calc(0.3em - 14px); }
 a.here:hover { color: var(--accent); }
 /* Dreieck vor GUT: öffnet das Verzeichnis. Spitze unten = zu, oben = auf.
    Beim Drüberfahren springt darunter das Wort VERZEICHNIS auf, Buchstabe unter Buchstabe. Der Rand
