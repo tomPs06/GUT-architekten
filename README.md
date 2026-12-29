@@ -19,10 +19,10 @@ Die Dateien lassen sich direkt bei jedem Hoster hochladen (z. B. GitHub Pages od
 ```
 index.html            Startseite
 projekte.html         Übersicht aller Projekte
-idee.html             Haltung und Kontakt
+idee.html             Haltung
 team.html             Personen, Lebensläufe, Portfolios
 buero.html            Nur Weiterleitung auf idee.html (alter Name der Seite)
-kontakt.html          Nur Weiterleitung (Kontakt steht auf der Seite „Idee“)
+kontakt.html          Nur Weiterleitung (Kontakt steht im Impressum)
 impressum.html        Impressum und darunter die Datenschutzerklärung
 projekte/
   vorlage.html        Vorlage für eine Projektseite
@@ -74,7 +74,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=70`, `modus.js?v=8`, `verzeichnis.js?v=19`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=71`, `modus.js?v=8`, `verzeichnis.js?v=19`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=1` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 
