@@ -91,7 +91,7 @@ main { flex: 1; }
 .site-header .wrap {
   display: flex;
   align-items: baseline;
-  height: 68px;                  /* fest, damit GUT und Dreieck überall auf gleicher Höhe sitzen */
+  height: 68px;                  /* fest, damit GUT und Dreieck überall gleich sitzen */
   gap: 14px;
   padding-top: 24px;
   padding-bottom: 24px;
@@ -105,8 +105,8 @@ main { flex: 1; }
   line-height: 20px;
   white-space: nowrap;
 }
-/* Nur GUT: so hoch wie das Dreieck (Großbuchstaben = 0.714 der Schriftgröße) und so eng wie das große GUT */
-.wordmark { font-size: calc(var(--mark) * 0.866 / 0.714); font-weight: 700; letter-spacing: -0.045em; }
+/* Nur GUT: kräftig, aber kleiner als das Dreieck, damit das Dreieck vorne steht */
+.wordmark { font-size: 20px; font-weight: 700; letter-spacing: -0.035em; }
 .here { color: var(--muted); }
 a.here:hover { color: var(--accent); }
 /* Dreieck vor GUT: öffnet das Verzeichnis. Spitze unten = zu, oben = auf.
