@@ -404,15 +404,15 @@ body[data-gut] .hero-word {
   from { transform: translate(0px, 0px) scale(1); }
   to { transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1)); }
 }
-/* Unter dem Einstieg folgt genau ein Bildschirm: Kopfzeile, Bild, Fußzeile. Die Seite hält
+/* Unter dem Einstieg folgt genau ein Bildschirm: das Bild, darauf Kopf- und Fußzeile. Die Seite hält
    so, dass Dreieck und „GUT Studio“ über dem Bild stehen bleiben (--end = Fußzeile).
    Das Bild geht über die ganze Breite und taucht oben weich aus der Seite auf, ohne harte Kante. */
-body.home { --end: 60px; }
+body.home { --end: 52px; position: relative; }
 .start {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--end));
-  height: calc(max(100svh, 100lvh - 68px) - var(--end));   /* am Handy klappt die Browserleiste ein */
+  height: 100vh;
+  height: max(100svh, 100lvh - 68px);   /* am Handy klappt die Browserleiste ein */
   min-height: 300px;
 }
 .start-image {
@@ -426,13 +426,13 @@ body.home { --end: 60px; }
 }
 .start-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Unten wird das Wasser etwas dunkler, damit die weißen Namen auf jedem Schaum lesbar sind */
-.start-image::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(4, 30, 24, 0.7)); }
+.start-image::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(4, 30, 24, 0.65) 70%, rgba(4, 30, 24, 0.8)); }
 /* Unsere Namen in einer Zeile ganz unten, am Handy untereinander. Beim Scrollen steigen sie nacheinander auf. */
 .start-names {
   position: absolute;
   z-index: 1;
   left: var(--rail);
-  bottom: clamp(10px, 1.2vw, 20px);
+  bottom: calc(var(--end) + 4px);
   display: flex;
   gap: 0.24em;
   font-size: min(6.2vw, 15vh);
@@ -453,15 +453,18 @@ body.home { --end: 60px; }
   }
 }
 @keyframes name-rise { from { transform: translateY(100%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0); } }
-body.home > .site-footer { height: var(--end); margin-top: 0; padding-top: 16px; }
-body.home > .site-footer .wrap { padding-bottom: 20px; }
+/* Copyright, Impressum und Datenschutz liegen weiß auf dem Wasser */
+body.home > .site-footer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: var(--end); margin-top: 0; padding-top: 10px; }
+body.home > .site-footer a { color: inherit; }
+body.home > .site-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+body.home > .site-footer .wrap { padding-bottom: 20px; color: rgba(255, 255, 255, 0.85); }
 /* Hochkant: Ausschnitt weiter links unten */
 @media (max-aspect-ratio: 1/1) { .start-image img { position: absolute; bottom: 0; height: 126%; object-position: 4% 50%; } }
 @media (max-width: 760px) {
-  .start-names { flex-direction: column; gap: 0; bottom: 14px; font-size: min(13vw, 9vh); }
+  .start-names { flex-direction: column; gap: 0; font-size: min(13vw, 9vh); }
   body.home > .site-footer .wrap { font-size: var(--text-xs); gap: 12px; }
 }
-@media (max-width: 360px) { body.home { --end: 84px; } }
+@media (max-width: 360px) { body.home { --end: 78px; } }
 body[data-gut]:not([data-gut="big"]) .hero-word { opacity: 0; transition: opacity 0.2s; }
 body[data-gut="big"] > .site-header .wordmark { opacity: 0; visibility: hidden; transition: none; }
 body[data-gut="landed"] > .site-header .wrap > * { opacity: 1; visibility: visible; }
