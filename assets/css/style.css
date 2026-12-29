@@ -405,8 +405,8 @@ body[data-gut] .hero-word {
   to { transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1)); }
 }
 /* Unter dem Einstieg folgt genau ein Bildschirm: Kopfzeile, Bild, Fußzeile. Die Seite hält
-   so, dass Dreieck und „GUT Studio“ über dem Bild stehen bleiben (68px = Kopfzeile, --end = Fußzeile).
-   Rechts läuft das Bild bis an den Rand.                                  */
+   so, dass Dreieck und „GUT Studio“ über dem Bild stehen bleiben (--end = Fußzeile).
+   Das Bild geht über die ganze Breite und taucht oben weich aus der Seite auf, ohne harte Kante. */
 body.home { --end: 60px; }
 .start {
   display: flex;
@@ -414,33 +414,51 @@ body.home { --end: 60px; }
   height: calc(100vh - var(--end));
   height: calc(max(100svh, 100lvh - 68px) - var(--end));   /* am Handy klappt die Browserleiste ein */
   min-height: 300px;
-  padding: 68px 0 0 var(--rail);
 }
-.start-image { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #9db5a8; }   /* Wassergrün, bis das Bild da ist */
+.start-image {
+  --mist: linear-gradient(transparent 5%, rgba(0, 0, 0, 0.35) 22%, #000 52%);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  -webkit-mask-image: var(--mist);
+  mask-image: var(--mist);
+}
 .start-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Unsere Namen auf den Wellen, senkrecht wie das Wort VERZEICHNIS. Schwarz auch im Dunkelmodus
-   und links, wo der helle Schaum ist; auf dunklem Wasser sieht man sie nicht. */
+/* Unten wird das Wasser etwas dunkler, damit die weißen Namen auf jedem Schaum lesbar sind */
+.start-image::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(4, 30, 24, 0.7)); }
+/* Unsere Namen in einer Zeile ganz unten, am Handy untereinander. Beim Scrollen steigen sie nacheinander auf. */
 .start-names {
   position: absolute;
-  top: 0;
-  left: 0;
+  z-index: 1;
+  left: var(--rail);
+  bottom: clamp(10px, 1.2vw, 20px);
   display: flex;
-  gap: 0.55em;
-  padding: clamp(14px, 1.8vw, 32px);
-  font-size: min(4.6vw, 8.2vh, 80px);
+  gap: 0.24em;
+  font-size: min(6.2vw, 15vh);
   font-weight: 700;
-  line-height: 0.98;
-  text-align: center;
-  text-transform: uppercase;
-  color: #000;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: #fff;
 }
-.start-names span { width: 0.86em; }
+.start-names span { display: block; overflow: hidden; padding: 0 0.06em 0.16em 0; margin-bottom: -0.16em; clip-path: inset(0); }
+.start-names a:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; }
+.start-names a:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .start-names span { animation: name-rise auto cubic-bezier(0.2, 0.7, 0.1, 1) both; animation-timeline: scroll(root block); animation-range: 62% 84%; }
+    .start-names span:nth-child(2) { animation-range: 70% 92%; }
+    .start-names span:nth-child(3) { animation-range: 78% 100%; }
+  }
+}
+@keyframes name-rise { from { transform: translateY(100%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0); } }
 body.home > .site-footer { height: var(--end); margin-top: 0; padding-top: 16px; }
 body.home > .site-footer .wrap { padding-bottom: 20px; }
-/* Hochkant: Ausschnitt so weit nach links unten, dass der helle Schaum hinter der Schrift liegt */
+/* Hochkant: Ausschnitt weiter links unten */
 @media (max-aspect-ratio: 1/1) { .start-image img { position: absolute; bottom: 0; height: 126%; object-position: 4% 50%; } }
 @media (max-width: 760px) {
-  .start-names { font-size: min(10vw, 6.4vh); }
+  .start-names { flex-direction: column; gap: 0; bottom: 14px; font-size: min(13vw, 9vh); }
   body.home > .site-footer .wrap { font-size: var(--text-xs); gap: 12px; }
 }
 @media (max-width: 360px) { body.home { --end: 84px; } }
