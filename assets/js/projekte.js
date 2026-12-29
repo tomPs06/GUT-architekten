@@ -1,9 +1,9 @@
 /* ==========================================================================
    GUT STUDIO – Projekte
-   Eine große Jahreszahl steht rechts neben den Projekten, genau auf Höhe der
-   Bilder ihres Jahres. Beim Scrollen blendet sie aus und neben der nächsten
-   Reihe mit deren Jahr wieder ein. Die Jahre stehen in projekte.html in jeder Kachel (.year); ohne
-   JavaScript sind sie dort zu sehen.
+   Eine große Jahreszahl steht fest im Fenster und läuft so beim Scrollen mit,
+   die Projekte ziehen an ihr vorbei. Sobald die Bilder des nächsten Jahres auf
+   ihrer Höhe ankommen, schaltet sie um. Die Jahre stehen in projekte.html in
+   jeder Kachel (.year); ohne JavaScript sind sie dort zu sehen.
    ========================================================================== */
 (function () {
   "use strict";
@@ -21,53 +21,32 @@
   list.after(box);
 
   var SCROLL = 0.4;                             /* so weit lässt sich die Seite mindestens scrollen, in Fensterhöhen */
-  var rows = [], length = 0, air = 0, current = -1, swap = 0;
+  var INSIDE = 40;                              /* so weit liegt die Zahl mindestens neben einem Bild, in Pixeln */
+  var height = 0, air = 0;
 
-  /* Mitte der Bilder und Jahr je Reihe. Auf kurzen Seiten kommt unten etwas Luft
-     dazu, damit sich zur letzten Reihe scrollen lässt; deren Bilder bleiben ganz sichtbar. */
+  function thumb(card) { return card.querySelector(".project-thumb").getBoundingClientRect(); }
+
+  /* Die Zahl steht in der Mitte des Fensters, auf schmalen Bildschirmen höher, damit
+     sie ganz oben neben dem ersten Bild steht. Auf kurzen Seiten kommt unten etwas
+     Luft dazu, damit auch die letzte Reihe bis zu ihr kommt.                   */
   function measure() {
-    var root = document.documentElement, tall = root.clientHeight;
-    var content = list.getBoundingClientRect().bottom + window.scrollY - air
+    var root = document.documentElement, tall = root.clientHeight, y = window.scrollY;
+    var last = thumb(cards[cards.length - 1]).top + y;
+    height = Math.round(Math.min(tall / 2, thumb(cards[0]).bottom + y - INSIDE));
+    var content = list.getBoundingClientRect().bottom + y - air
       + parseFloat(getComputedStyle(list.parentNode).paddingBottom);
-    var top = cards[cards.length - 1].getBoundingClientRect().top + window.scrollY;
-    air = Math.max(0, Math.ceil(tall + Math.min(tall * SCROLL, top - 84) - content));
+    var way = Math.max(Math.min(tall * SCROLL, last - 84), last + INSIDE - height);
+    air = Math.max(0, Math.ceil(tall + way - content));
     list.style.paddingBottom = air ? air + "px" : "";
-    length = root.scrollHeight - tall;
-    rows = [];
-    cards.forEach(function (card) {
-      var r = card.querySelector(".project-thumb").getBoundingClientRect();
-      var y = Math.round(r.top + r.height / 2 + window.scrollY);
-      if (!rows.length || y - rows[rows.length - 1].y > 4) rows.push({ y: y, year: card.querySelector(".year").textContent });
-    });
-    current = nearest();
-    place();
-  }
-
-  function place() {
-    clearTimeout(swap);
-    now.textContent = rows[current].year;
-    box.style.translate = "0 " + rows[current].y + "px";
-    box.classList.remove("is-changing");
-  }
-
-  /* Ganz oben gilt die erste, ganz unten die letzte Reihe, dazwischen die nächstgelegene */
-  function nearest() {
-    var part = length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0;
-    var first = rows[0].y, last = rows[rows.length - 1].y - length;
-    var line = first + (last - first) * part + window.scrollY, best = 0;
-    rows.forEach(function (row, i) {
-      if (Math.abs(row.y - line) < Math.abs(rows[best].y - line)) best = i;
-    });
-    return best;
+    box.style.top = height + "px";
+    show();
   }
 
   function show() {
-    var next = nearest();
-    if (next === current) return;
-    current = next;
-    box.classList.add("is-changing");           /* ausblenden, dann neben der neuen Reihe einblenden */
-    clearTimeout(swap);
-    swap = setTimeout(place, 160);
+    var card = cards[0], half = now.offsetHeight / 2;
+    cards.forEach(function (next) { if (thumb(next).top <= height + half) card = next; });
+    var year = card.querySelector(".year").textContent;
+    if (now.textContent !== year) now.textContent = year;
   }
 
   window.addEventListener("scroll", show, { passive: true });
