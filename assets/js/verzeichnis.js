@@ -69,11 +69,19 @@
   function divide() {
     var w = window.innerWidth, h = root.clientHeight, all = root.scrollHeight;
     if (w === wide && all === high && Math.abs(h - tall) < 120) return;
+    /* Lässt sich die Seite nur ein kleines Stück scrollen, kommt unten Luft dazu: Das Dreieck
+       läuft immer bis ganz unten und würde sonst sausen (Projekte: macht projekte.js selbst) */
+    if (roomy) {
+      var over = all - air - h;
+      air = over > 0 ? Math.max(0, Math.ceil(h * 0.4 - over)) : 0;
+      main.style.setProperty("--air", air + "px");
+      all = root.scrollHeight;
+    }
     wide = w; high = all; tall = h;
     var turned = spin(), walked = part() * path;
     length = all - h;
     turns = length > 12 ? Math.max(1, Math.round(length / 480)) * 120 : 0;
-    path = Math.max(0, Math.min(h - 68, length * 1.4));   /* auf kurzen Seiten nicht bis unten, sonst saust es */
+    path = length > 12 ? h - 68 : 0;              /* bis ganz unten */
     if (document.body.classList.contains("home")) path = 0;   /* Startseite: bleibt oben neben GUT */
     header.style.setProperty("--turns", turns + "deg");
     header.style.setProperty("--path", path + "px");
@@ -91,6 +99,8 @@
   }
 
   header.classList.add("is-sticky");
+  var main = document.querySelector("main"), air = 0;
+  var roomy = main && !document.body.classList.contains("home") && !document.querySelector(".projects");
   divide();
   window.addEventListener("scroll", follow, { passive: true });
   window.addEventListener("resize", divide);

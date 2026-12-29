@@ -17,9 +17,11 @@
   box.className = "year-now";
   box.setAttribute("aria-hidden", "true");      /* das Jahr steht weiter in jeder Kachel */
   box.appendChild(now);
+  list.classList.add("has-year-now");
   list.after(box);
 
-  var pointed = null, length = 0, from = 0, to = 0;
+  var SCROLL = 0.4;                             /* so weit lässt sich die Seite mindestens scrollen, in Fensterhöhen */
+  var pointed = null, length = 0, from = 0, to = 0, air = 0;
   /* Wo möglich, bewegt der Browser die Zahl selbst (style.css), sonst dieses Skript */
   var native = window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()");
 
@@ -27,18 +29,17 @@
     var r = card.querySelector(".project-thumb").getBoundingClientRect();
     return r.top + r.height / 2 + window.scrollY;
   }
-  /* Mitte der ersten Reihe ganz oben, Mitte der letzten Reihe ganz unten auf der Seite */
+  /* Mitte der ersten Reihe ganz oben, Mitte der letzten Reihe ganz unten auf der Seite.
+     Auf kurzen Seiten kommt unten etwas Luft dazu, damit die Zahl Platz zum Gleiten hat. */
   function measure() {
-    list.classList.add("has-year-now");
-    box.hidden = false;
-    length = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+    var root = document.documentElement, tall = root.clientHeight;
+    var content = list.getBoundingClientRect().bottom + window.scrollY - air
+      + parseFloat(getComputedStyle(list.parentNode).paddingBottom);
+    air = Math.max(0, Math.ceil(tall * (1 + SCROLL) - content));
+    list.style.paddingBottom = air ? air + "px" : "";
+    length = root.scrollHeight - tall;
     from = middle(cards[0]);
     to = middle(cards[cards.length - 1]) - length;
-    if (to - from > length * 5 || !length) {   /* kaum etwas zu scrollen: Jahr unter jedem Projekt, sonst saust die Zahl */
-      list.classList.remove("has-year-now");
-      box.hidden = true;
-      return;
-    }
     box.style.setProperty("--from", from.toFixed(1) + "px");
     box.style.setProperty("--to", to.toFixed(1) + "px");
     show();
