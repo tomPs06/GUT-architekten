@@ -7,7 +7,7 @@
   <meta name="description" content="Projekte von GUT Studio: Gilbert, Usslar, Tomschin.">
   <link rel="icon" href="assets/img/favicon.svg?v=8" type="image/svg+xml">
   <script src="assets/js/modus.js?v=8"></script>
-  <link rel="stylesheet" href="assets/css/style.css?v=72">
+  <link rel="stylesheet" href="assets/css/style.css?v=73">
 </head>
 <body>
 
@@ -21,18 +21,27 @@
 
   <main>
     <h1 class="visually-hidden">Projekte</h1>
-    <!-- Ein <li> je Projekt, das neueste zuerst -->
+    <!-- Ein <li> je Projekt, das neueste zuerst. Das erste Projekt eines Jahres bekommt class="new-year"
+         und beginnt damit eine neue Reihe. -->
     <ul class="projects wrap">
-      <li>
+      <!-- Platzhalter: durch das erste Projekt aus 2027 ersetzen (Muster darunter) -->
+      <li class="new-year">
+        <div class="project-card">
+          <span class="project-thumb project-thumb--soon"></span>
+          <span class="title">Coming soon</span>
+          <span class="year">2027</span>
+        </div>
+      </li>
+      <li class="new-year">
         <a class="project-card" href="projekte/carabiner.html">
-          <span class="project-thumb" style="--light: 0.82"><img src="assets/img/projekte/carabiner/01-klein.jpg" srcset="assets/img/projekte/carabiner/01-klein.jpg 900w, assets/img/projekte/carabiner/01.jpg 1800w" sizes="(max-width: 760px) 50vw, 33vw" width="1800" height="2700" alt=""></span>
+          <span class="project-thumb" style="--light: 0.82"><img src="assets/img/projekte/carabiner/01-klein.jpg" srcset="assets/img/projekte/carabiner/01-klein.jpg 900w, assets/img/projekte/carabiner/01.jpg 1800w" sizes="(max-width: 760px) 60vw, 33vw" width="1800" height="2700" alt=""></span>
           <span class="title">Carabiner</span>
           <span class="year">2026</span>
         </a>
       </li>
       <li>
         <a class="project-card" href="projekte/reflektor.html">
-          <span class="project-thumb" style="--light: 2"><img src="assets/img/projekte/reflektor/01-klein.jpg" srcset="assets/img/projekte/reflektor/01-klein.jpg 1000w, assets/img/projekte/reflektor/01.jpg 2400w" sizes="(max-width: 760px) 75vw, 50vw" width="2400" height="1600" alt=""></span>
+          <span class="project-thumb" style="--light: 2"><img src="assets/img/projekte/reflektor/01-klein.jpg" srcset="assets/img/projekte/reflektor/01-klein.jpg 1000w, assets/img/projekte/reflektor/01.jpg 2400w" sizes="(max-width: 760px) 90vw, 50vw" width="2400" height="1600" alt=""></span>
           <span class="title">Reflektor</span>
           <span class="year">2026</span>
         </a>
@@ -80,6 +89,6 @@
   </nav>
 
   <script src="assets/js/verzeichnis.js?v=19" defer></script>
-  <script src="assets/js/projekte.js?v=1" defer></script>
+  <script src="assets/js/projekte.js?v=2" defer></script>
 </body>
 </html>

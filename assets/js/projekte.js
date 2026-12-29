@@ -1,8 +1,8 @@
 /* ==========================================================================
    GUT STUDIO – Projekte
-   Eine große Jahreszahl steht in der Mitte des Fensters, die Projekte laufen
-   darunter durch. Sie zeigt das Jahr der Reihe, die gerade in der Mitte ist,
-   und beim Darüberfahren das Jahr des Projekts. Die Jahre stehen in projekte.html
+   Eine große Jahreszahl steht rechts neben den Projekten, etwa in der Mitte des
+   Fensters. Beim Scrollen gleitet sie von der ersten zur letzten Reihe und zeigt
+   immer das Jahr der Reihe neben ihr, beim Darüberfahren das Jahr des Projekts. Die Jahre stehen in projekte.html
    in jeder Kachel (.year); ohne JavaScript sind sie dort zu sehen.
    ========================================================================== */
 (function () {
@@ -17,16 +17,39 @@
   box.className = "year-now";
   box.setAttribute("aria-hidden", "true");      /* das Jahr steht weiter in jeder Kachel */
   box.appendChild(now);
-  list.classList.add("has-year-now");
   list.after(box);
 
-  var pointed = null;
+  var pointed = null, length = 0, from = 0, to = 0;
+  /* Wo möglich, bewegt der Browser die Zahl selbst (style.css), sonst dieses Skript */
+  var native = window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()");
+
+  function middle(card) {
+    var r = card.querySelector(".project-thumb").getBoundingClientRect();
+    return r.top + r.height / 2 + window.scrollY;
+  }
+  /* Mitte der ersten Reihe ganz oben, Mitte der letzten Reihe ganz unten auf der Seite */
+  function measure() {
+    list.classList.add("has-year-now");
+    box.hidden = false;
+    length = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+    from = middle(cards[0]);
+    to = middle(cards[cards.length - 1]) - length;
+    if (to - from > length * 5 || !length) {   /* kaum etwas zu scrollen: Jahr unter jedem Projekt, sonst saust die Zahl */
+      list.classList.remove("has-year-now");
+      box.hidden = true;
+      return;
+    }
+    box.style.setProperty("--from", from.toFixed(1) + "px");
+    box.style.setProperty("--to", to.toFixed(1) + "px");
+    show();
+  }
+
   function show() {
-    var card = pointed, middle = window.innerHeight / 2;
-    var left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-    if (!card && window.scrollY > 0 && left < 4) card = cards[cards.length - 1];   /* ganz unten: das älteste */
+    var part = length ? Math.min(1, Math.max(0, window.scrollY / length)) : 0;
+    var line = from + (to - from) * part, card = pointed;
+    if (!native) box.style.translate = "0 " + line + "px";
     for (var i = 0; !card && i < cards.length; i++) {
-      if (cards[i].getBoundingClientRect().bottom >= middle) card = cards[i];
+      if (cards[i].getBoundingClientRect().bottom >= line) card = cards[i];
     }
     var year = (card || cards[cards.length - 1]).querySelector(".year").textContent;
     if (now.textContent !== year) now.textContent = year;
@@ -41,6 +64,7 @@
     });
   });
   window.addEventListener("scroll", show, { passive: true });
-  window.addEventListener("resize", show);
-  show();
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
+  measure();
 })();
