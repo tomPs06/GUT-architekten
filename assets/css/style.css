@@ -565,8 +565,18 @@ main > .section:first-child { padding-top: 0; }
    .bleed ist so hoch, dass der Titel auf dem Laptop noch zu sehen ist.    */
 .bleed { display: block; width: calc(100% - var(--rail)); margin-left: var(--rail); aspect-ratio: 3 / 2; object-fit: cover; }
 @media (min-width: 761px) { .bleed--title { aspect-ratio: auto; height: calc(100svh - 68px - 20px - var(--text-xl) - 28px); min-height: 320px; } }
-/* Übersicht: kleine quadratische Kacheln, am Desktop drei je Reihe, am Handy eine, rechts bleibt Platz für das Jahr */
-.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); }
+/* Übersicht: kleine Bilder mit viel Luft. --cols Spalten, die letzte bleibt frei für das Jahr:
+   am Desktop drei Projekte je Reihe, am Tablet zwei, am Handy eins.       */
+.projects, .year-now { --cols: 4; --air-x: 7vw; }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(calc(var(--cols) - 1), minmax(0, 1fr));
+  gap: clamp(48px, 5.5vw, 96px) var(--air-x);
+  padding-top: clamp(0px, 3vw - 12px, 48px);
+  padding-right: calc(var(--gutter) + var(--air-x) + (100% - var(--rail) - var(--gutter) - (var(--cols) - 1) * var(--air-x)) / var(--cols));
+}
+@media (max-width: 1000px) { .projects, .year-now { --cols: 3; } }
+@media (max-width: 760px) { .projects, .year-now { --cols: 2; } }
 .projects .new-year { grid-column-start: 1; }   /* jedes Jahr beginnt eine neue Reihe */
 .project-card { display: block; position: relative; }
 /* Kacheln in weichem Schwarz-Weiß: Foto in Graustufen über einem Dunkelgrau,
@@ -583,15 +593,14 @@ main > .section:first-child { padding-top: 0; }
   mix-blend-mode: screen;
 }
 /* Freigestellte Objekte: ohne Feld, ganz zu sehen, direkt auf dem Seitenhintergrund, bündig mit dem Titel */
-.project-thumb--cut { background: none; }
-.project-thumb--cut img { width: 100%; height: 100%; object-fit: contain; object-position: left bottom; filter: grayscale(1) brightness(var(--light, 1)); mix-blend-mode: normal; }
+.project-thumb--cut { display: flex; align-items: flex-end; background: none; }
+.project-thumb--cut img { width: 100%; height: 84%; object-fit: contain; object-position: left bottom; filter: grayscale(1) brightness(var(--light, 1)); mix-blend-mode: normal; }
 /* Platzhalter „Coming soon“: Feld im Grundton vom Carabiner, unser Dreieck in Weiß */
 .project-thumb--soon { display: grid; place-items: center; background: #d8d8d8; }
 .project-thumb--soon::before { content: ""; width: 16%; aspect-ratio: 1 / 0.866; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.project-card .title { display: block; margin-top: 14px; font-size: var(--text-l); line-height: 1.1; letter-spacing: -0.03em; }
+.project-card .title { display: block; margin-top: 12px; font-size: var(--text-m); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
 .project-card .year { display: block; margin-top: 6px; font-size: var(--text-s); color: var(--muted); }
 @media (hover: hover) { a.project-card:hover .title { color: var(--accent); } }
-@media (max-width: 760px) { .projects { gap: 40px 14px; } .projects > li { grid-column: 1 / span 2; } }
 /* Projekte-Seite: eine große Jahreszahl steht fest im Fenster, die Projekte ziehen an ihr vorbei
    (projekte.js setzt Höhe und Jahr). Sie beginnt mit der letzten Spalte. Die Jahre in den Kacheln
    sind dann nur noch für Screenreader da.                                 */
@@ -602,14 +611,13 @@ main > .section:first-child { padding-top: 0; }
   left: var(--rail);
   right: var(--gutter);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--air-x);
   transform: translateY(-50%);
   pointer-events: none;
 }
-.year-now span { grid-column: -2; margin-left: -0.04em; font-size: clamp(34px, 3.4vw, 60px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+.year-now span { grid-column: -2; margin-left: -0.04em; font-size: clamp(30px, 2.7vw, 48px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .has-year-now .year { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 760px) { .year-now { gap: 14px; } }
 .project-line {
   display: flex;
   flex-wrap: wrap;
