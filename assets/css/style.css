@@ -406,11 +406,12 @@ body[data-gut] .hero-word {
   from { transform: translate(0px, 0px) scale(1); }
   to { transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1)); }
 }
-/* Unter dem Einstieg folgt genau ein Bildschirm: das Bild, darauf Kopf- und Fußzeile. Die Seite hält
+/* Unter dem Einstieg folgt genau ein Bildschirm: der Reflektor, darauf Kopf- und Fußzeile. Die Seite hält
    so, dass Dreieck und GUT über dem Bild stehen bleiben (--end = Fußzeile).
-   Das Bild geht über die ganze Breite und taucht oben weich aus der Seite auf, ohne harte Kante. */
+   Das Metall geht über die ganze Breite und taucht oben weich aus der Seite auf, ohne harte Kante. */
 body.home { --end: 52px; position: relative; }
 .start {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -418,7 +419,7 @@ body.home { --end: 52px; position: relative; }
   min-height: 300px;
 }
 .start-image {
-  --mist: linear-gradient(transparent 5%, rgba(0, 0, 0, 0.35) 22%, #000 52%);
+  --mist: linear-gradient(transparent 20px, rgba(0, 0, 0, 0.2) min(62px, 13vh), #000 min(125px, 22vh));
   position: relative;
   flex: 1;
   min-height: 0;
@@ -426,44 +427,60 @@ body.home { --end: 52px; position: relative; }
   -webkit-mask-image: var(--mist);
   mask-image: var(--mist);
 }
-.start-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Unten wird das Wasser etwas dunkler, damit die weißen Namen auf jedem Schaum lesbar sind */
-.start-image::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(4, 30, 24, 0.65) 70%, rgba(4, 30, 24, 0.8)); }
-/* Unsere Namen in einer Zeile ganz unten, am Handy untereinander. Beim Scrollen steigen sie nacheinander auf. */
+/* Quer liegt der Reflektor, hochkant steht er. Beim Scrollen gleitet er der Länge nach und das Licht wandert mit
+   (--from = Anfang, --to = wo er stehen bleibt; nur transform, damit es am Handy flüssig läuft). */
+.start-image img {
+  --from: translateX(-30%);
+  --to: translateX(-0.7%);
+  display: block;
+  width: auto;
+  min-width: 145%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: var(--to);
+}
+/* Unten etwas dunkler, damit die Fußzeile lesbar ist */
+.start-image::after { content: ""; position: absolute; inset: auto 0 0; height: 110px; background: linear-gradient(transparent, rgba(10, 6, 8, 0.78) 70%); }
+/* Unsere Namen, jeder in seiner Rinne. Beim Scrollen steigen sie nacheinander auf. */
 .start-names {
-  position: absolute;
-  z-index: 1;
-  left: var(--rail);
-  bottom: calc(var(--end) + 4px);
-  display: flex;
-  gap: 0.24em;
-  font-size: min(6.2vw, 15vh);
+  font-size: min(15.5vh, 11vw);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
   white-space: nowrap;
   color: #fff;
 }
-.start-names span { display: block; overflow: hidden; padding: 0 0.06em 0.16em 0; margin-bottom: -0.16em; clip-path: inset(0); }
+.start-names span { position: absolute; z-index: 1; left: var(--rail); top: 21%; overflow: hidden; padding-right: 0.1em; transform: translateY(-50%); }
+.start-names span:nth-child(2) { top: 50%; }
+.start-names span:nth-child(3) { top: 82%; }
+.start-names a { --below: translateY(110%); display: block; }
 .start-names a:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; }
 .start-names a:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+@media (max-aspect-ratio: 1/1) {
+  .start-image img { --from: translateY(-36%); --to: translateY(-11%); width: 100%; min-width: 0; height: auto; }
+  .start-names { font-size: min(14.5vw, 10vh); }
+  .start-names span { left: 17.5%; top: auto; bottom: calc(var(--end) + 10px); padding: 0; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); }
+  .start-names span:nth-child(2) { left: 49.5%; top: auto; }
+  .start-names span:nth-child(3) { left: 79.5%; top: auto; }
+  .start-names a { --below: translateY(-110%); }
+}
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .start-names span { animation: name-rise auto cubic-bezier(0.2, 0.7, 0.1, 1) both; animation-timeline: scroll(root block); animation-range: 62% 84%; }
-    .start-names span:nth-child(2) { animation-range: 70% 92%; }
-    .start-names span:nth-child(3) { animation-range: 78% 100%; }
+    .start-image img { animation: metal-glide auto linear both; animation-timeline: scroll(root block); }
+    .start-names a { animation: name-rise auto cubic-bezier(0.2, 0.7, 0.1, 1) both; animation-timeline: scroll(root block); animation-range: 58% 84%; }
+    .start-names span:nth-child(2) a { animation-range: 66% 92%; }
+    .start-names span:nth-child(3) a { animation-range: 74% 100%; }
   }
 }
-@keyframes name-rise { from { transform: translateY(100%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0); } }
-/* Copyright, Impressum und Datenschutz liegen weiß auf dem Wasser */
+@keyframes metal-glide { from { transform: var(--from); } to { transform: var(--to); } }
+@keyframes name-rise { from { transform: var(--below); } to { transform: none; } }
+/* Copyright, Impressum und Datenschutz liegen weiß auf dem Metall */
 body.home > .site-footer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: var(--end); margin-top: 0; padding-top: 10px; }
 body.home > .site-footer a { color: inherit; }
 body.home > .site-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 body.home > .site-footer .wrap { padding-bottom: 20px; color: rgba(255, 255, 255, 0.85); }
-/* Hochkant: Ausschnitt weiter links unten */
-@media (max-aspect-ratio: 1/1) { .start-image img { position: absolute; bottom: 0; height: 126%; object-position: 4% 50%; } }
 @media (max-width: 760px) {
-  .start-names { flex-direction: column; gap: 0; font-size: min(13vw, 9vh); }
   body.home > .site-footer .wrap { font-size: var(--text-xs); gap: 12px; }
 }
 @media (max-width: 360px) { body.home { --end: 78px; } }
