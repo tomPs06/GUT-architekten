@@ -5,7 +5,7 @@ JavaScript gibt es nur für den Portfolio-Viewer (`assets/js/portfolio-viewer.js
 (`assets/js/verzeichnis.js`), ohne externe Bibliotheken. Das Verzeichnis ersetzt die Menüleiste: Das Dreieck oben
 links vor „GUT Studio“ öffnet es. Es steht in einer eigenen freien Spalte (`--rail`), rollt beim Scrollen darin nach unten und ist am Seitenende unten (nur auf der Startseite bleibt es oben neben „GUT Studio“): Das Dreieck wächst, bis es die ganze Seite füllt.
 Auf der Startseite wandert das große GUT beim Scrollen in die Kopfzeile (`assets/js/start.js`). Daneben (am Handy darunter) stehen groß die drei Seiten: „GUT gemacht“ (Projekte), „GUT gedacht“ (Idee), „GUT besetzt“ (Team).
-Auf der Projekte-Seite steht das Jahr groß neben den Projekten, gleitet beim Scrollen mit und wechselt (`assets/js/projekte.js`),
+Auf der Projekte-Seite steht das Jahr groß auf Höhe der Bilder und rückt beim Scrollen zur nächsten Reihe (`assets/js/projekte.js`),
 es kommt aus `.year` in der jeweiligen Kachel.
 Hell und dunkel: `assets/js/modus.js` folgt der Einstellung des Geräts, ein kleiner halber Kreis (Mond) bzw. Kreis (Sonne) oben rechts
 schaltet um. Die dunklen Farben stehen oben in `style.css` unter `[data-theme="dark"]`.
@@ -74,7 +74,7 @@ an dessen `src` erhöhen.
 
 ## Nach Änderungen an CSS oder JavaScript
 
-Alle Seiten laden `style.css?v=75`, `modus.js?v=8`, `verzeichnis.js?v=20`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=3` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
+Alle Seiten laden `style.css?v=76`, `modus.js?v=8`, `verzeichnis.js?v=20`, (nur Startseite) `start.js?v=3`, (nur Projekte) `projekte.js?v=4` und (nur Team) `portfolio-viewer.js?v=6`. Wer eine
 dieser Dateien ändert, zählt die Nummer in **allen** HTML-Dateien hoch (`?v=3` usw.).
 Sonst sehen Besucher, die die Seite schon kennen, noch die alte Datei aus ihrem Browser-Speicher.
 

@@ -589,11 +589,11 @@ main > .section:first-child { padding-top: 0; }
 .project-card .year { display: block; margin-top: 6px; font-size: var(--text-s); color: var(--muted); }
 @media (hover: hover) { a.project-card:hover .title { color: var(--accent); } }
 @media (max-width: 760px) { .projects { gap: 40px 14px; } .projects > li { grid-column: 1 / span 2; } }
-/* Projekte-Seite: eine große Jahreszahl neben den Projekten (projekte.js), sie beginnt mit
-   der letzten Spalte und gleitet beim Scrollen von der ersten zur letzten Reihe. Die Jahre in den Kacheln sind dann nur noch
-   für Screenreader da.                                                    */
+/* Projekte-Seite: eine große Jahreszahl auf Höhe der Bilder ihres Jahres (projekte.js), sie beginnt mit
+   der letzten Spalte und blendet beim Wechsel zur nächsten Reihe um. Die Jahre in den Kacheln sind dann
+   nur noch für Screenreader da.                                           */
 .year-now {
-  position: fixed;
+  position: absolute;
   z-index: 5;
   top: 0;
   left: var(--rail);
@@ -601,14 +601,11 @@ main > .section:first-child { padding-top: 0; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
-  translate: 0 var(--from, 50vh);
   transform: translateY(-50%);
+  transition: opacity 0.16s;
   pointer-events: none;
 }
-@supports (animation-timeline: scroll()) {
-  .year-now { animation: year-walk auto linear both; animation-timeline: scroll(root block); }
-}
-@keyframes year-walk { from { translate: 0 var(--from, 50vh); } to { translate: 0 var(--to, 50vh); } }
+.year-now.is-changing { opacity: 0; }
 .year-now span { grid-column: -2; margin-left: -0.04em; font-size: clamp(34px, 3.4vw, 60px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .has-year-now .year { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 760px) { .year-now { gap: 14px; } }
