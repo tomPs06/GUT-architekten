@@ -582,8 +582,8 @@ main > .section:first-child { padding-top: 0; }
   filter: grayscale(1) brightness(var(--light, 1));
   mix-blend-mode: screen;
 }
-/* Platzhalter „Coming soon“: graues Feld mit unserem Dreieck in Weiß */
-.project-thumb--soon { display: grid; place-items: center; background: #b4b4b4; }
+/* Platzhalter „Coming soon“: Feld im Grundton vom Carabiner, unser Dreieck in Weiß */
+.project-thumb--soon { display: grid; place-items: center; background: #d8d8d8; }
 .project-thumb--soon::before { content: ""; width: 16%; aspect-ratio: 1 / 0.866; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .project-card .title { display: block; margin-top: 14px; font-size: var(--text-l); line-height: 1.1; letter-spacing: -0.03em; }
 .project-card .year { display: block; margin-top: 6px; font-size: var(--text-s); color: var(--muted); }
